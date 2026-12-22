@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gutter Funk</title>
+<meta name="description" content="A free browser bowling game with real physics and far too much furniture on the lane.">
+<meta property="og:title" content="Gutter Funk">
+<meta property="og:description" content="Bowling with real physics and far too much furniture on the lane.">
+<meta name="theme-color" content="#120818">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:Bangers;src:url(bangers.woff2) format("woff2");font-display:swap}
+:root{--ink:#120818;--yel:#ffe600;--mag:#ff1f8f;--lime:#b6ff1a;--cy:#12d8f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font:400 20px/1.45 Bangers,"Comic Sans MS",sans-serif;letter-spacing:.03em}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px 60px;text-align:center;background:linear-gradient(#12081833,#12081800 40%,var(--ink)),url(hero.jpg) center/cover}
+.hero img{width:min(820px,92vw);max-height:58vh;object-fit:contain}
+.hero p{margin:0;font-size:clamp(22px,3vw,36px);line-height:1.1;max-width:22em;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;text-wrap:balance}
+.btn{display:inline-block;color:#fff;text-decoration:none;border:6px solid var(--ink);background:var(--mag);font-size:clamp(34px,5vw,58px);line-height:1;padding:14px 46px 16px;transform:skewX(-8deg) rotate(-2deg);box-shadow:9px 9px 0 var(--ink);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;transition:translate .12s,box-shadow .12s}
+.btn:hover{translate:-3px -3px;box-shadow:13px 13px 0 var(--ink)}.btn:active{translate:5px 5px;box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible,video:focus-visible{outline:5px solid var(--cy);outline-offset:4px}
+.go{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;margin-top:12px}
+.sub{color:var(--yel);font-size:26px;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
+main{max-width:1120px;margin:auto;padding:0 20px 80px}
+h2{font-weight:400;font-size:clamp(40px,6vw,70px);line-height:1;margin:90px 0 26px;color:var(--yel)}
+video{display:block;width:100%;aspect-ratio:16/9;border:6px solid #fff;background:#000}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.modes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:5px solid #fff}
+h3{font-weight:400;font-size:38px;line-height:1;margin:16px 0 6px}.modes p{margin:0;font-size:21px;color:#e9dcf5}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0;font-size:24px}dt{color:var(--lime)}dd{margin:0}
+.end{margin-top:90px;text-align:center}
+footer{padding:0 20px 40px;text-align:center;color:#b9a6cc;font-size:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1 style="margin:0"><img src="logo.png" alt="Gutter Funk" width="1280" height="880"></h1>
+  <p>Bowling with real physics. And a chair in the way.</p>
+  <div class="go"><a class="btn" href="play.html">PLAY FREE</a><a class="sub" href="#trailer">Watch the trailer</a></div>
+</header>
+<main>
+  <h2 id="trailer">The official rules</h2>
+  <video controls preload="none" playsinline poster="poster.jpg" src="trailer.mp4"></video>
+  <h2>Three ways to lose your dignity</h2>
+  <div class="modes">
+    <section><img src="turf.jpg" alt="Pins flying during a Turf War match" loading="lazy"><h3>Turf War</h3><p>Beat 8 rivals, one after another. Kevin is the easy one.</p></section>
+    <section><img src="dares.jpg" alt="A ball that just flew through a hoop in Dares" loading="lazy"><h3>Dares</h3><p>43 short challenges with three stars each. Hoops, ramps, black holes.</p></section>
+    <section><img src="duel.jpg" alt="The two player results board" loading="lazy"><h3>2 Players</h3><p>One computer, taking turns. Both get the same amount of trouble.</p></section>
+  </div>
+  <h2>How to throw</h2>
+  <dl><dt>Aim</dt><dd>Point at the lane</dd><dt>Charge</dt><dd>Press and hold</dd><dt>Curve</dt><dd>Slide left or right while holding</dd><dt>Throw</dt><dd>Let go</dd><dt>Move</dt><dd>Drag the ball sideways</dd><dt>Cards</dt><dd>Click one, or press 1, 2 or 3</dd></dl>
+  <div class="end"><a class="btn" href="play.html">PLAY FREE</a></div>
+</main>
+<footer>A game by Remco Consten. Runs in your browser, best on a computer with a graphics card.</footer>
+</body>
+</html>
