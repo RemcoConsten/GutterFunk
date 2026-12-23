@@ -22,6 +22,8 @@ const WORD = rot13('fuvg fuvgf fuvggl fuvggre fug shx shxf shxvat shxre shxxre s
   'crqb crqbf cnrqb pyvg xhg xhhg xhgwr xhgwrf xhggra yhy yhyyra ubre ubrera ubregwr ubregwrf ubrevt fyrg fyrgwr fyrggra cvx cvxxra' + ' ' +
   'grevat arhx arhxra arhxre arhxg syvxxre syvxxref ubzb ubzbf avxxre avxxref artre artref artreva gehg grrs trvy trvyr zbatbby' + ' ' +
   'zbatbbygwr xxe xbyrer xnssre xnssref gvrg gvrgra orssra orsxhg');
+// with a double letter these are, or look like, normal words
+const SHORT = new Set(rot13('nany nffrf grevat ubzbf yhy cravf encr encrq encrf fyrg fyrgwr'));
 // these may stick to a bad word without hiding it
 const BEFORE = 'x+|big|fat|mr|de|my|dikke|vieze|vuile|stomme|super|mega', AFTER = 'x+|boy|lord|face|head|kop|hoofd';
 
@@ -48,18 +50,18 @@ const one = (c, more = '') => { const s = (LEET[c] || c) + more; return s.length
 
 // repeated letters count as one, gaps as nothing
 const loose = (word, gap) => word.match(/(.)\1*/g).map(run => { const c = one(run[0], run[0] === 'i' ? 'ly' : ''); return (c + gap).repeat(run.length - 1) + c + '+'; }).join(gap);
-// once, or three times and more. Twice can be another word: "sleet", "rapper"
+// stretched letters are found too ("fuuuck"), except in words where a double letter makes another, normal word
 const strict = word => {
-  const parts = word.match(/(.)\1*/g), make = f => parts.map((run, i) => run.length > 1 ? `${f(run[0], i)}(?: ?${f(run[0], i)})+` : `${f(run[0], i)}(?:${f(run[0], i)}{2,})?`).join(' ?');
+  const careful = SHORT.has(word), parts = word.match(/(.)\1*/g);                  // careful: a letter once, or three times and more, but not twice
+  const make = f => parts.map((run, i) => { const c = f(run[0], i); return run.length > 1 ? `${c} ?`.repeat(run.length - 1) + c + '+' : careful ? `${c}(?:${c}{2,})?` : c + '+'; }).join(' ?');
   if (word.length > 3) return make(c => one(c));
   // three letters: at most one digit, so that "Player 455" and "T17" stay possible
-  return parts.length < 3 ? make(c => c) + (word[0] in LEET || word[1] in LEET ? '|' + parts.map((_, k) => make((c, i) => i === k ? one(c) : c)).join('|') : '')
-    : parts.map((_, k) => make((c, i) => i === k ? one(c) : c)).join('|');
+  return (parts.length < 3 ? [make(c => c)] : []).concat(parts.map((_, k) => make((c, i) => i === k ? one(c) : c))).join('|');
 };
 export const PART = `^.*(?:${[...ANYWHERE.map(w => loose(w, ' ?')), ...INSIDE.map(w => loose(w, ''))].join('|')}|(?:^|[^0-9])14 ?88(?:[^0-9]|$)).*$`;
 // a word starts and ends where no letter touches it, also not with digits in between: "ass99" is a word, "T1T4N" is not
-// Google allows 4,096 characters per pattern, so this is a list of patterns
-const pack = (list, max) => list.reduce((l, w) => { const last = l.at(-1); if (last && last.length + w.length < max) l[l.length - 1] = last + '|' + w; else l.push(w); return l; }, []);
+// Google allows 4,096 characters and 100 groups per pattern, so this is a list of patterns, with as few brackets as possible
+const pack = (list, max) => list.reduce((l, w) => { const last = l.at(-1); if (last && last.length + w.length < max && (last + w).split('(').length < 90) l[l.length - 1] = last + '|' + w; else l.push(w); return l; }, []);
 export const WHOLE = pack([...INSIDE, ...WORD].map(strict), 3800).map(part => `^(?:.* )?[0-9!]*(?:${BEFORE})?(?:${part})(?:${AFTER})?[0-9!]*(?: .*)?$`);
 
 // ---- the same steps as nameOk() in the rules
