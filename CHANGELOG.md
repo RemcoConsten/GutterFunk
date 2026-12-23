@@ -2,7 +2,7 @@
 
 ## Not released yet
 
-- The game now has a license: MIT
+- The game now has a license: CC BY-NC 4.0. Share and change it with credit, but not for money
 
 ## 1.0.0-rc.1, 23 December 2026
 

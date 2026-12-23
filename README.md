@@ -17,7 +17,7 @@ Runs in your browser, on a computer or a phone. Free, no account, no ads, one du
 <br>
 <a href="https://threejs.org"><img alt="three.js: 0.170" src="https://img.shields.io/badge/three.js-0.170-000000?style=flat-square&logo=threedotjs&logoColor=white"></a>
 <a href="https://github.com/pmndrs/cannon-es"><img alt="cannon-es: 0.20" src="https://img.shields.io/badge/cannon--es-0.20-8a4b08?style=flat-square"></a>
-<a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-2f6fde?style=flat-square"></a>
+<a href="LICENSE"><img alt="license: CC BY-NC 4.0" src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-2f6fde?style=flat-square"></a>
 <img alt="tracking: none" src="https://img.shields.io/badge/tracking-none-1fa54e?style=flat-square">
 <img alt="ducks: 1" src="https://img.shields.io/badge/ducks-1-ffb800?style=flat-square">
 <img alt="chairs: in the way" src="https://img.shields.io/badge/chairs-in%20the%20way-c9762e?style=flat-square">
@@ -156,7 +156,7 @@ For example: `play.html?xmas=0&lane=MOON`
 
 ## License
 
-[MIT](LICENSE). Use it, change it, translate it, share it. Just keep the copyright notice in. The libraries and the font keep their own licenses, see above.
+[CC BY-NC 4.0](LICENSE). Play it, change it, translate it, share it. Two rules: give credit to Remco Consten with a link to this page and say what you changed, and do not make money with it. The libraries and the font keep their own licenses, see above.
 
 ## Credits
 
