@@ -29,7 +29,7 @@ html:not(.xmas) .x,.xmas .n{display:none!important}
 .bulbs i:nth-child(2n){animation-delay:-.7s}@keyframes lamp{from{filter:brightness(1.25)}to{filter:brightness(.45)}}
 .warn{position:relative;z-index:3;background:repeating-linear-gradient(-45deg,#ffe600 0 34px,#120818 34px 68px);padding:9px}
 .warn b{display:block;width:fit-content;margin:auto;background:#120818;color:#ffe600;font-weight:400;font-size:clamp(19px,2.6vw,30px);line-height:1.15;padding:7px 22px;text-align:center}
-.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 20px 70px;text-align:center;background:linear-gradient(transparent 60%,var(--bg)),var(--hero) center/cover}
+.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 20px 128px;text-align:center;background:linear-gradient(transparent 60%,var(--bg)),var(--hero) center/cover}
 .hero h1{margin:0}.hero h1 img{display:block;width:min(760px,90vw);max-height:52vh;height:auto;object-fit:contain}
 .hero p{margin:0;font-size:clamp(22px,3vw,36px);line-height:1.1;max-width:24em;text-wrap:balance}
 .btn{display:inline-block;color:#fff;text-decoration:none;border:6px solid var(--ink);background:var(--btn);font:inherit;font-size:clamp(34px,5vw,58px);line-height:1;padding:14px 46px 16px;cursor:pointer;transform:skewX(-8deg) rotate(-2deg);box-shadow:9px 9px 0 var(--ink);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;transition:translate .12s,box-shadow .12s}
@@ -39,7 +39,8 @@ html:not(.xmas) .x,.xmas .n{display:none!important}
 :is(a,button,video):focus-visible{outline:5px solid var(--focus);outline-offset:4px}
 .go{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;margin-top:12px}
 .sub{color:#ffe600;font-size:26px}
-#mode{position:fixed;z-index:20;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;color:#fff;background:var(--ink);border:4px solid #fff;font:inherit;font-size:21px;line-height:1;padding:9px 12px 9px 17px;cursor:pointer}
+#mode{position:absolute;z-index:20;right:14px;bottom:44px;display:flex;align-items:center;gap:12px;color:#fff;background:var(--ink);border:4px solid #fff;font:inherit;font-size:21px;line-height:1;padding:9px 12px 9px 17px;cursor:pointer}
+#mode.low{position:fixed;bottom:14px}
 #mode i{position:relative;width:74px;height:38px;border-radius:19px;border:4px solid #fff;background:#7a2bff}
 .xmas #mode i{background:#1fa54e}
 #mode i::after{content:"";position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;background:var(--ball);transition:left .3s cubic-bezier(.4,1.5,.6,1),rotate .3s}
@@ -90,6 +91,8 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
 .wish{position:fixed;z-index:12;pointer-events:none;color:#fff;background:#e3122f;border:5px solid #fff;box-shadow:0 0 0 5px var(--ink);padding:5px 18px 7px;font-size:clamp(20px,3vw,38px);line-height:1;white-space:nowrap}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 @media(max-width:600px){#chair[aria-pressed=true] svg{translate:-95px 0}#roll{width:96px;height:96px}#mode{font-size:18px}}
+@media(max-height:1000px) and (min-width:761px){.hero h1 img{max-height:41vh}}
+@media(max-height:820px) and (min-width:761px){.hero{padding-top:20px;gap:10px}.hero h1 img{max-height:33vh}.hero p{font-size:26px}.go{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}#snow{display:none}}
 </style>
 </head>
@@ -100,6 +103,7 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
   <h1><img class="x" src="xlogo.png" alt="Jingle Funk" width="1280" height="880"><img class="n" src="logo.png" alt="Gutter Funk" width="1280" height="880"></h1>
   <p class="out"><span class="x">Bowling with real physics. Santa is standing, we used his chair.</span><span class="n">Bowling with real physics. And a chair in the way.</span></p>
   <div class="go"><a class="btn play" href="play.html?xmas=1"><span class="x">UNWRAP AND PLAY</span><span class="n">PLAY FREE</span></a><a class="sub out" href="#trailer">Watch the rules first</a></div>
+  <button id="mode" type="button" role="switch" aria-checked="true"><span>CHRISTMAS</span><i></i></button>
 </header>
 <main>
 <section class="band dark" id="trailer"><div class="in">
@@ -170,7 +174,7 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
 </main>
 <footer><button id="duck" type="button" aria-label="A duck. Press to talk to it."><svg viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path stroke="#ff7a1a" d="M26 44v9h7M36 44v9h7"/><path fill="#ffd21a" d="M6 26q8 4 16 0 6-5 14-4 2-16 14-16 11 1 10 12 0 8-6 12 0 16-22 16Q10 46 6 26z"/><path fill="#ff7a1a" d="M59 15l5 4-6 4z"/><path fill="#ffb800" d="M20 30q10-5 18 1-6 9-16 6z"/><path fill="#120818" d="M50 14h.5"/></svg></button>Gutter Funk, a game by Remco Consten. Runs in your browser, happiest on a computer with a graphics card. No pins were asked.<br><small>Code by Claude Opus 5.6, which has never held a bowling ball. It shows.</small><br><a href="https://github.com/RemcoConsten/GutterFunk#readme">Manual</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk#every-way-to-play">Downloads</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/releases">Releases</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/issues">Something broken?</a></footer>
 <a class="btn play" id="mini" href="play.html?xmas=1">PLAY</a>
-<button id="mode" type="button" role="switch" aria-checked="true"><span>CHRISTMAS</span><i></i></button>
+
 <div id="roll" aria-hidden="true"></div>
 <canvas id="snow" class="x" aria-hidden="true"></canvas>
 <script>
@@ -195,6 +199,7 @@ $('#mode').onclick=()=>{root.classList.toggle('xmas');store('gf-site',root.class
 $('#vp').onclick=()=>{$('#vp').hidden=true;vid.controls=true;vid.play().catch(()=>{});vid.focus({preventScroll:true})};
 // play stays within reach once the big button has scrolled away
 const near=new Set,eye=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));$('#mini').classList.toggle('on',!near.size)});all('.hero .btn,.end .btn').forEach(e=>eye.observe(e));
+new IntersectionObserver(l=>{const e=l[l.length-1];$('#mode').classList.toggle('low',!e.isIntersecting&&e.boundingClientRect.bottom<=0)}).observe($('.go'));
 // install as an app: the browser's own window where it has one, a short explanation where it does not
 let ask=null;const app=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
