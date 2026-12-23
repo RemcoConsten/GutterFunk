@@ -234,7 +234,7 @@ $('#inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();const c=awa
 if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 // the duck
 const QUACK=['QUACK.','I LIVE HERE.','NOT A PIN.','BREAD?','QUACK, BUT LOUDER.','KEVIN OWES ME MONEY.'];let quacks=0;
-$('#duck').onclick=()=>{const d=$('#duck').getBoundingClientRect(),e=document.createElement('div');e.className='wish out';e.textContent=QUACK[quacks++%QUACK.length];document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,d.left-20))+'px';e.style.top=d.top-70+'px';e.animate([{scale:0},{scale:1.15,offset:.1},{scale:1,offset:.18},{scale:1,offset:.85},{scale:0}],{duration:1800}).onfinish=()=>e.remove()};
+$('#duck').onclick=()=>{const d=$('#duck').getBoundingClientRect();shout(QUACK[quacks++%QUACK.length],(d.left+d.right)/2,d.top-($('#duck').classList.contains('big')?270:70),1800)};
 
 // the chair
 let fell=0,back=+store('gf-chair')||0;
@@ -278,14 +278,14 @@ $('#chair').addEventListener('click',()=>{if(fell&&fell%7===0&&$('#chair').ariaP
 // secret words, for people with a keyboard
 let typed='';addEventListener('keydown',e=>{if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;typed=(typed+e.key.toLowerCase()).slice(-12);const w=['kevin','chair','strike','snow','quack'].find(k=>typed.endsWith(k));if(!w)return;typed='';if(w==='kevin')name('KEVIN');if(w==='chair')chairs();if(w==='strike')$('#bowl').click();if(w==='snow'&&root.classList.contains('xmas')){window.blizzard?.();shout('YOU ASKED FOR IT.',innerWidth/2,innerHeight*.3)}if(w==='quack')bigduck()});
 // the duck has had enough
-function bigduck(){const d=$('#duck');d.classList.add('big');shout('QUACK.',innerWidth/2,innerHeight*.35,2400);setTimeout(()=>d.classList.remove('big'),9000)}
-$('#duck').addEventListener('click',()=>{if(quacks%7===0)bigduck()});
+let bigFor=0;function bigduck(){const d=$('#duck');if(ducked){setTimeout(bigduck,600);return}d.classList.add('big');shout('QUACK.',innerWidth/2,innerHeight*.35,2400);clearTimeout(bigFor);bigFor=setTimeout(function f(){if(ducked)bigFor=setTimeout(f,500);else d.classList.remove('big')},9000)}
+let row=0,lastClick=0;$('#duck').addEventListener('click',()=>{const t=performance.now();row=t-lastClick<900?row+1:1;lastClick=t;if(row===7){row=0;bigduck()}}); // seven quick ones in a row, not seven in a lifetime
 // the duck and heavy things. A ball drives it into the ground, a snowball makes it a snow duck. It recovers. It always recovers
 const OUCH=['I WAS WALKING HERE.','WHO TURNED OFF THE LIGHT?','NOT A PIN. WE DISCUSSED THIS.','IT IS NICE DOWN THERE.','I AM TELLING KEVIN.'],COLD=['BRRR.','I AM A SNOW DUCK NOW.','COLD. VERY COLD.','THIS IS NOT WATERPROOF.'];let ducked=false,hits=0,iced=0;
 window.duckBusy=()=>ducked;
 window.duckHit=what=>{ // answers 'bounce' when the ball should come back
   if(ducked)return'';const d=$('#duck'),s=d.querySelector('svg'),puff=n=>{const r=d.getBoundingClientRect();(root.classList.contains('xmas')?window.snowPuff:window.junkPuff)?.((r.left+r.right)/2,r.bottom+scrollY-4,n)},yell=(t,ms)=>{const r=d.getBoundingClientRect();shout(t,(r.left+r.right)/2,r.top-64,ms)},nap=ms=>new Promise(r=>setTimeout(r,ms));
-  if(d.classList.contains('big')){ducked=true;yell('NO.');setTimeout(()=>ducked=false,900);return'bounce'}
+  d.classList.remove('big'); // a giant duck goes down like any other
   if(what==='ball'&&d.classList.contains('safe')){ducked=true;d.classList.remove('safe');yell('HA. HELMET.');s.animate([{scale:'1 1'},{scale:'1.2 .6'},{scale:'1 1'}],{duration:320});setTimeout(()=>ducked=false,900);return'bounce'}
   duckBare(true);ducked=true;d.classList.add('held');
   (async()=>{
@@ -318,21 +318,21 @@ window.duckGets=k=>{if(ducked||!GETS[k])return false;const d=$('#duck'),s=d.quer
 // picking up the duck. It does not like it, and it is not a good flyer, but it gets there
 const DOWN2=['PUT ME DOWN.','I HAVE A WALK TO FINISH.','NOT THE FACE.','I AM CALLING KEVIN.'],LAND=['SEE? I CAN FLY.','NEVER AGAIN.','THAT WAS ON PURPOSE.','TEN OUT OF TEN LANDING.'];let lifts=0,carried=false;
 {const d=$('#duck'),s=d.querySelector('svg');let h=null,x=0,y=0,vx=0,vy=0,skip=false;
-const walk=()=>d.getAnimations().find(a=>a.animationName==='walk'),yell=(t,ms)=>{const r=d.getBoundingClientRect();shout(t,(r.left+r.right)/2,r.top-62,ms)},put=()=>{d.style.translate=`${x}px ${y}px`};
+const walk=()=>d.getAnimations().find(a=>a.animationName==='walk'),yell=(t,ms,fat=d.classList.contains('big'))=>{const r=d.getBoundingClientRect();shout(t,(r.left+r.right)/2,r.top-(fat?270:62),ms)},put=()=>{d.style.translate=`${x}px ${y}px`};
 const feather=n=>{if(calm)return;const r=d.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('i');e.className='feather';document.body.append(e);e.style.left=rnd(r.left,r.right)+'px';e.style.top=rnd(r.top,r.bottom-20)+'px';const w=rnd(20,46);e.animate([{translate:'0 0',rotate:'0deg'},{translate:`${w}px 40px`,rotate:'50deg'},{translate:`${-w}px 95px`,rotate:'-40deg'},{translate:`${w}px 150px`,rotate:'40deg'},{translate:'0 210px',rotate:'0deg',opacity:0}],{duration:rnd(1800,2800),easing:'ease-in-out'}).onfinish=()=>e.remove()}};
-d.addEventListener('pointerdown',e=>{if(e.button||ducked)return;const r=d.getBoundingClientRect();h={id:e.pointerId,px:e.clientX,py:e.clientY,cx:e.clientX,cy:e.clientY,sy:scrollY,on:false,t:performance.now()};d.setPointerCapture(e.pointerId)});
-d.addEventListener('pointermove',e=>{if(!h||e.pointerId!==h.id)return;h.cx=e.clientX;h.cy=e.clientY;if(!h.on&&Math.hypot(h.cx-h.px,h.cy-h.py)>6&&!ducked){h.on=carried=ducked=true;x=y=vx=vy=0;d.classList.add('up','panic');root.classList.add('grabbing');yell(DOWN2[lifts%DOWN2.length]);feather(5);let l=performance.now();
+d.addEventListener('pointerdown',e=>{skip=false;if(e.button||ducked)return;const r=d.getBoundingClientRect();h={id:e.pointerId,px:e.clientX,py:e.clientY,cx:e.clientX,cy:e.clientY,sy:scrollY,on:false,t:performance.now()};d.setPointerCapture(e.pointerId)});
+d.addEventListener('pointermove',e=>{if(!h||e.pointerId!==h.id)return;h.cx=e.clientX;h.cy=e.clientY;if(!h.on&&Math.hypot(h.cx-h.px,h.cy-h.py)>6&&!ducked){h.on=carried=ducked=true;x=y=vx=vy=0;d.classList.add('up','panic');root.classList.add('grabbing');yell(d.classList.contains('big')?'HEAVY, RIGHT?':DOWN2[lifts%DOWN2.length]);feather(5);let l=performance.now();
   const f=t=>{if(!h)return;const k=Math.max(.001,Math.min(.05,(t-l)/1000)),tx=h.cx-h.px,ty=Math.min(0,h.cy-h.py+scrollY-h.sy),a=1-Math.exp(-18*k),nx=(tx-x)*a,ny=(ty-y)*a;l=t;x+=nx;y+=ny;vx+=(nx/k-vx)*.25;vy+=(ny/k-vy)*.25;put();s.style.rotate=Math.max(-28,Math.min(28,vx*.04))+Math.sin(t/45)*4+'deg';requestAnimationFrame(f)};requestAnimationFrame(f)}});
-const drop=e=>{if(!h||e.pointerId!==h.id)return;const was=h.on;h=null;if(!was)return;skip=true;setTimeout(()=>skip=false,60);carried=false;root.classList.remove('grabbing');fly()};
+const drop=e=>{if(!h||e.pointerId!==h.id)return;const was=h.on;h=null;if(!was)return;skip=true;carried=false;root.classList.remove('grabbing');fly()};
 d.addEventListener('pointerup',drop);d.addEventListener('pointercancel',drop);
 addEventListener('click',e=>{if(skip&&e.detail&&e.target.closest?.('#duck')){skip=false;e.stopImmediatePropagation();e.preventDefault()}},true);
-function fly(){lifts++;d.classList.remove('panic');vx=Math.max(-700,Math.min(700,vx));vy=Math.max(-500,Math.min(160,vy));let l=performance.now(),age=0,shed=1.2;
-  const f=t=>{const k=Math.max(.001,Math.min(.05,(t-l)/1000));l=t;age+=k;const r=d.getBoundingClientRect(),far=r.top>innerHeight+80||r.bottom<-80,want=far?1100:78+Math.sin(age*7.5)*88;vy+=(want-vy)*(1-Math.exp(-(far?3:5)*k));vx*=Math.exp(-1.3*k);vx+=Math.sin(age*2.1)*46*k;
+function fly(){lifts++;const fat=d.classList.contains('big');d.classList.remove('panic');vx=Math.max(-700,Math.min(700,vx));vy=Math.max(-500,Math.min(160,vy));let l=performance.now(),age=0,shed=1.2;
+  const f=t=>{const k=Math.max(.001,Math.min(.05,(t-l)/1000));l=t;age+=k;const r=d.getBoundingClientRect(),far=r.top>innerHeight+80||r.bottom<-80,want=far?1100:fat?430:78+Math.sin(age*7.5)*88;vy+=(want-vy)*(1-Math.exp(-(far?3:5)*k));vx*=Math.exp(-1.3*k);vx+=Math.sin(age*2.1)*46*k;
     if(r.left<4&&vx<0||r.right>innerWidth-4&&vx>0)vx*=-.6;x+=vx*k;y+=vy*k;s.style.rotate=Math.max(-24,Math.min(24,vx*.05))+Math.sin(age*7.5)*5+'deg';if((shed-=k)<0&&!far){shed=rnd(.7,1.6);feather(1)}
     if(y<0){put();requestAnimationFrame(f);return}
     y=0;const left=d.getBoundingClientRect().left,a=walk(),W=innerWidth+90,back=vx<-12||(Math.abs(vx)<=12&&a&&a.currentTime%26000>13000);d.classList.remove('up');s.style.rotate='';
     if(a){a.currentTime=(back?.5+.499*Math.max(0,Math.min(1,(innerWidth+10-left)/W)):.499*Math.max(0,Math.min(1,(left+80)/W)))*26000;d.style.translate=''}else put();
-    s.animate([{scale:'1 1'},{scale:'1.22 .66'},{scale:'1 1'}],{duration:260});(root.classList.contains('xmas')?window.snowPuff:window.junkPuff)?.(left+30,d.getBoundingClientRect().bottom+scrollY-3,8);yell(LAND[(lifts-1)%LAND.length]);ducked=false};requestAnimationFrame(f)}}
+    if(fat){d.classList.remove('big');s.animate([{scale:'5 5'},{scale:'7 2.6',offset:.18},{scale:'5 5.4',offset:.4},{scale:'5 5',offset:.6},{scale:'1 1'}],{duration:1100});root.classList.contains('xmas')?window.snowJolt?.():window.junkJolt?.()}else s.animate([{scale:'1 1'},{scale:'1.22 .66'},{scale:'1 1'}],{duration:260});(root.classList.contains('xmas')?window.snowPuff:window.junkPuff)?.(left+30,d.getBoundingClientRect().bottom+scrollY-3,8);yell(fat?'THE DIET STARTS TOMORROW.':LAND[(lifts-1)%LAND.length],2200,fat);ducked=false};requestAnimationFrame(f)}}
 // the warning
 const WARN=['WARNING: THERE ARE NOW TWO CHAIRS.','WARNING: STOP PRESSING THE WARNING.','WARNING: KEVIN HAS SEEN THIS.','WARNING: THIS SIGN IS ALSO IN THE WAY.','WARNING: THERE IS A CHAIR ON THE LANE. WE KNOW.'];let warned=0;$('.warn').onclick=()=>{$('.warn b').textContent=WARN[warned++%WARN.length]};
 // leaving

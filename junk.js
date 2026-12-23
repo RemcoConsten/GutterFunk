@@ -198,6 +198,7 @@ window.dropJunk = async () => {
 };
 window.junkGive = (kind, x, y, vx) => { if (!running) return; const t = add(kind, x, y); t.kick = 2; t.b.velocity.set(vx, 9, 0); t.b.angularVelocity.set(0, 0, rnd(-6, 6)); };
 window.junkPuff = (x, y, n, col) => { for (let i = 0; i < n; i++) bits.push({ x: x + rnd(-24, 24), y: y - rnd(0, 14), r: rnd(2, 5), vx: rnd(-230, 230), vy: -rnd(90, 460), col: col || pick(['#8a5a30', '#a87040', '#6b4322']) }); };
+window.junkJolt = () => { if (running) for (const t of things) if (t !== hand?.t && Math.abs(Y(t) - T - H / 2) < H) { t.b.wakeUp(); t.b.velocity.y += rnd(9, 17); t.b.velocity.x += rnd(-3, 3); t.b.angularVelocity.z += rnd(-8, 8); } };
 window.junkState = () => ({ things, ledges, ball, hand, bits, state, throws, strikes, X, Y, A, C, add });
 if (!root.classList.contains('xmas') && !matchMedia('(prefers-reduced-motion:reduce)').matches) window.dropJunk();
 })();

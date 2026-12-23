@@ -348,6 +348,8 @@ function frame(t) {
 }
 window.letItSnow = () => { if (running) return; running = true; fit(); if (!ready) { ready = true; welcome(); document.fonts?.ready.then(() => running && fit()); addEventListener('load', () => running && fit()); } last = performance.now(); requestAnimationFrame(frame); };
 window.snowPuff = (x, y, n) => { for (let i = 0; i < n; i++) lump(x + rnd(-24, 24), y - rnd(0, 26), rnd(-210, 210), -rnd(80, 420), rnd(1.6, 4.2)); };
+const jolt = () => { if (running) for (const l of seen) { shed(l); for (const m of [...men]) if (m.l === l) crash(m, 0, -200); } };          // a giant duck lands
+window.snowJolt = jolt;
 window.blizzard = () => { storm = 7; };
 window.snowState = () => ({ iron, bits, men, loose, ledges, hand, lumps, flakes });
 })();
