@@ -3035,7 +3035,7 @@ function showBoard(news = '') {
     if (mine?.ok) { const s = btn(`SHARE MY BEST: ${mine.score}`, () => tell(mine.score, mine.rival, s)); b.append(s); } b.append(btn('BACK', shut));
     LB.board(boardTab).then(a => { if (!list.isConnected) return; const real = a.rows.filter(q => !q.house).length;
       note.textContent = news || (a.ok ? real ? 'Turf War scores. Kevin and friends live here.' : 'Nobody yet. Only the regulars.' : LB.explain(a) + '.');
-      a.rows.forEach(q => { const li = el_('li', '', q.me ? 'me' : q.house ? 'house' : ''), s = el_('span', q.name), t = q.house ? q.note : q.rival ? `against ${q.rival}` : ''; if (t) s.append(el_('small', t)); li.append(el_('em', q.rank ?? ''), s, el_('b', q.score)); list.append(li); });
+      a.rows.forEach(q => { const li = el_('li', '', q.me ? 'me' : q.house ? 'house' : ''), far = q.house && RIVALS.findIndex(v => v[0] === q.name) > SV.rival, s = el_('span', far ? '???' : q.name), t = far ? 'You have not met yet' : q.house ? q.note : q.rival ? `against ${q.rival}` : ''; if (t) s.append(el_('small', t)); li.append(el_('em', q.rank ?? ''), s, el_('b', q.score)); list.append(li); });
       $('sheet').scrollTop = 0; if (news) list.querySelector('.me')?.scrollIntoView({ block: 'center' });
     });
   });

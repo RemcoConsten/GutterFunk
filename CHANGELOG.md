@@ -3,7 +3,7 @@
 ## Not released yet
 
 **New**
-- Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want to post. Kevin and the other rivals are already on it
+- Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want to post. Kevin and the other rivals are already on it, but you only see their names once you have met them
 - Share your score with a friend
 - One MENU button during a match, instead of seven. The game waits while it is open, and you see more of the lane
 - Change your ball, trail and pin outfits during a match. With 2 players, each picks their own
