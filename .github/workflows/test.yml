@@ -1,0 +1,58 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    name: Windows exe
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: The included exe serves the game
+        shell: pwsh
+        run: .github/tests/exe.ps1 standalone/GutterFunk.exe
+      - name: The bat builds a fresh exe
+        shell: cmd
+        run: |
+          mkdir fresh
+          copy standalone\make-gutter-funk-exe.bat fresh
+          copy standalone\gutter-funk.html fresh
+          call fresh\make-gutter-funk-exe.bat < nul
+          cd /d "%GITHUB_WORKSPACE%"
+          if not exist fresh\GutterFunk.exe exit /b 1
+      - name: The fresh exe serves the game
+        shell: pwsh
+        run: .github/tests/exe.ps1 fresh/GutterFunk.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GutterFunk-exe
+          path: fresh/GutterFunk.exe
+  browsers:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux with Chromium, os: ubuntu-latest, browser: chromium }
+          - { name: Linux with Firefox, os: ubuntu-latest, browser: firefox }
+          - { name: Mac with Safari engine, os: macos-latest, browser: webkit }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.49 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node .github/tests/play.mjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: picture-${{ matrix.browser }}
+          path: result-*.png
+          if-no-files-found: ignore
