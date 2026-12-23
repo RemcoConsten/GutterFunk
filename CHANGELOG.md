@@ -19,8 +19,10 @@
 
 **Better**
 - The steps of a throw are numbered above the bars, and the one you are doing lights up. The right mouse button now curves the ball
-- Everything explains itself: point at a card or at something on the lane (tap it on a phone) to read what it does. On a phone you tap a card once to read it and again to use it. An active power-up or power-down stays on screen
+- Everything explains itself: point at a card or at something on the lane (tap it on a phone) to read what it does. On a phone you tap a card to use it, and hold it to read it. An active power-up or power-down stays on screen
 - Saving your score and telling a friend are now two clearly different buttons
+- The shop sells things that do something: five insides for your ball, each with a good and a bad side, and ten pranks for your next rival. The prettiest things cost more, the cheap ones do not. What you own stays yours
+- A TOUR button, on the main menu and during a match
 - Almost 200 random names, most of them from films that deserve better. No repeats until you have seen them all
 - START stays in view in a low window
 - A short walkthrough in your first match shows what is what. You see it once, and How to play brings it back. Power-ups wiggle until you have played one
