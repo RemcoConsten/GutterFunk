@@ -77,7 +77,7 @@ div.three{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
 #chair svg{display:block;width:230px;height:auto;transform-origin:88% 96%;transition:rotate .45s cubic-bezier(.5,0,.9,.6)}
 #chair[aria-pressed=true] svg{rotate:88deg;translate:-165px 0}
 .say{flex:1 1 320px;max-width:640px;padding:22px 28px}.say::before{content:"";position:absolute;left:-31px;top:50%;width:30px;height:34px;background:var(--ink);clip-path:polygon(100% 0,100% 100%,0 50%)}.card.say p{margin:0 0 8px;font-size:clamp(26px,3vw,38px);line-height:1.15;min-height:2.3em;text-wrap:balance}.say small{font-size:21px;color:#c40d27}
-.take{display:flex;flex-wrap:wrap;gap:34px 56px;align-items:center;justify-content:center}.take img{width:min(270px,60vw);height:auto;rotate:-5deg;filter:drop-shadow(9px 9px 0 var(--ink))}.take .card{flex:0 1 620px;padding:24px 30px 28px}.take h3{font-size:clamp(38px,5vw,60px);margin-bottom:10px}.take p{font-size:23px}.take .btn{margin:22px 0 4px}#how:not(:empty){margin-top:18px;color:#c40d27}
+.take{display:flex;flex-wrap:wrap;gap:34px 56px;align-items:center;justify-content:center}.take img{width:min(270px,60vw);height:auto;rotate:-5deg;filter:drop-shadow(9px 9px 0 var(--ink))}.take .card{flex:0 1 620px;padding:24px 30px 28px}.take h3{font-size:clamp(38px,5vw,60px);margin-bottom:10px}.take p{font-size:23px}.take .btn{margin:22px 0 4px}.take p.gh{margin-top:16px;padding-top:14px;border-top:4px dotted #12081844;font-size:20px}.gh a{color:#c40d27;text-underline-offset:3px}footer a{color:inherit;text-underline-offset:3px}footer a:hover{color:#fff}#how:not(:empty){margin-top:18px;color:#c40d27}
 .fun{margin-top:60px;display:flex;flex-wrap:wrap;gap:30px;align-items:center}
 .end .in{text-align:center;padding-top:34px}
 footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--soft);font-size:18px}
@@ -151,7 +151,7 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
 <section class="band six"><div class="in">
   <div class="take">
     <img class="k" src="icon-512.png" alt="The app icon: a chair standing on a bowling ball" width="512" height="512" loading="lazy">
-    <div class="card k"><h3>Take it home</h3><p>Install the game as an app. It gets its own icon, fills the whole screen and also works without internet: in the train, on a plane, at a boring party.</p><button class="btn s" id="inst" type="button">INSTALL THE GAME</button><p id="how" role="status"></p></div>
+    <div class="card k"><h3>Take it home</h3><p>Install the game as an app. It gets its own icon, fills the whole screen and also works without internet: in the train, on a plane, at a boring party.</p><button class="btn s" id="inst" type="button">INSTALL THE GAME</button><p id="how" role="status"></p><p class="gh">Rather have files? The Windows exe, an offline version for Mac and Linux, both trailers and the manual are on <a href="https://github.com/RemcoConsten/GutterFunk">GitHub</a>.</p></div>
   </div>
 </div></section>
 
@@ -168,7 +168,7 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
 
 <section class="band dark end" id="end"><div class="in"><a class="btn play" href="play.html?xmas=1">FINE, I WILL PLAY</a></div></section>
 </main>
-<footer><button id="duck" type="button" aria-label="A duck. Press to talk to it."><svg viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path stroke="#ff7a1a" d="M26 44v9h7M36 44v9h7"/><path fill="#ffd21a" d="M6 26q8 4 16 0 6-5 14-4 2-16 14-16 11 1 10 12 0 8-6 12 0 16-22 16Q10 46 6 26z"/><path fill="#ff7a1a" d="M59 15l5 4-6 4z"/><path fill="#ffb800" d="M20 30q10-5 18 1-6 9-16 6z"/><path fill="#120818" d="M50 14h.5"/></svg></button>Gutter Funk, a game by Remco Consten. Runs in your browser, happiest on a computer with a graphics card. No pins were asked.<br><small>Code by Claude Opus 5.6, which has never held a bowling ball. It shows.</small></footer>
+<footer><button id="duck" type="button" aria-label="A duck. Press to talk to it."><svg viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path stroke="#ff7a1a" d="M26 44v9h7M36 44v9h7"/><path fill="#ffd21a" d="M6 26q8 4 16 0 6-5 14-4 2-16 14-16 11 1 10 12 0 8-6 12 0 16-22 16Q10 46 6 26z"/><path fill="#ff7a1a" d="M59 15l5 4-6 4z"/><path fill="#ffb800" d="M20 30q10-5 18 1-6 9-16 6z"/><path fill="#120818" d="M50 14h.5"/></svg></button>Gutter Funk, a game by Remco Consten. Runs in your browser, happiest on a computer with a graphics card. No pins were asked.<br><small>Code by Claude Opus 5.6, which has never held a bowling ball. It shows.</small><br><a href="https://github.com/RemcoConsten/GutterFunk#readme">Manual</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk#every-way-to-play">Downloads</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/releases">Releases</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/issues">Something broken?</a></footer>
 <a class="btn play" id="mini" href="play.html?xmas=1">PLAY</a>
 <button id="mode" type="button" role="switch" aria-checked="true"><span>CHRISTMAS</span><i></i></button>
 <div id="roll" aria-hidden="true"></div>

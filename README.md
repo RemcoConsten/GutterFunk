@@ -144,7 +144,7 @@ For example: `play.html?xmas=0&lane=MOON`
 - The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
 - All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
 - The font is Bangers, under the SIL Open Font License
-- Every change is tested on real Windows, Mac and Linux machines: the exe is built and started, and a ball is thrown in three browser engines. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml)
+- Every change is tested on real machines: Windows builds and starts the exe, and balls are thrown in Chromium and Firefox on Windows and in Safari's engine on a Mac. Linux gets a start check. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml)
 
 ## Something broken?
 

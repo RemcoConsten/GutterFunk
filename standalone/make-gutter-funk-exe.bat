@@ -67,11 +67,11 @@ static class Program {
       c.ReceiveTimeout = 5000; NetworkStream n = c.GetStream(); StreamReader r = new StreamReader(n, Encoding.ASCII);
       string first = r.ReadLine(); if (first == null) return;
       string line; while ((line = r.ReadLine()) != null && line.Length > 0) { }
-      string[] q = first.Split(' '); string path = q.Length > 1 ? Uri.UnescapeDataString(q[1].Split('?')[0]) : "/";
+      string[] q = first.Split(new char[] { ' ' }); string path = q.Length > 1 ? Uri.UnescapeDataString(q[1].Split(new char[] { '?' })[0]) : "/";
       byte[] body = path == "/" ? Res("game.html") : null;
       string head = "HTTP/1.1 " + (body == null ? "404 Not Found" : "200 OK") + "\r\nContent-Type: " + "text/html" + "; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: " + (body == null ? 0 : body.Length) + "\r\nConnection: close\r\n\r\n";
       byte[] h = Encoding.ASCII.GetBytes(head); n.Write(h, 0, h.Length); if (body != null) n.Write(body, 0, body.Length); n.Flush();
-    } catch (IOException) { } catch (SocketException) { }
+    } catch (Exception) { }                     // a visitor that hangs up must never stop the game
   }
   static string Browser() {
     string[] roots = { Environment.GetEnvironmentVariable("ProgramFiles(x86)"), Environment.GetEnvironmentVariable("ProgramFiles"), Environment.GetEnvironmentVariable("LOCALAPPDATA") };
@@ -79,17 +79,27 @@ static class Program {
       foreach (string root in roots) if (!string.IsNullOrEmpty(root) && File.Exists(Path.Combine(root, exe))) return Path.Combine(root, exe);
     return null;
   }
+  static bool AlreadyRunning() {
+    try { using (WebClient w = new WebClient()) { w.Proxy = null; return w.DownloadString("http://127.0.0.1:" + Port + "/").Contains("GUTTER FUNK"); } } catch (Exception) { return false; }
+  }
+  static Process Open(string browser, string url) {
+    string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GutterFunk");
+    ProcessStartInfo p = new ProcessStartInfo(browser, "--app=" + url + " --user-data-dir=\"" + data + "\" --no-first-run --no-default-browser-check --autoplay-policy=no-user-gesture-required --start-maximized"); p.UseShellExecute = false;
+    return Process.Start(p);
+  }
   [STAThread] static void Main(string[] args) {
+    string b = Browser(), url = "http://127.0.0.1:" + Port + "/";
     TcpListener l = new TcpListener(IPAddress.Loopback, Port);
-    try { l.Start(); } catch (SocketException) { l = new TcpListener(IPAddress.Loopback, 0); l.Start(); }
-    string url = "http://127.0.0.1:" + ((IPEndPoint)l.LocalEndpoint).Port + "/";
+    try { l.Start(); } catch (SocketException) {
+      if (AlreadyRunning()) { if (b == null) Process.Start(url); else Open(b, url).Dispose(); return; }   // second click: show the running game again
+      l = new TcpListener(IPAddress.Loopback, 0); l.Start(); url = "http://127.0.0.1:" + ((IPEndPoint)l.LocalEndpoint).Port + "/";
+    }
     Thread t = new Thread(delegate() { while (true) { TcpClient c = l.AcceptTcpClient(); ThreadPool.QueueUserWorkItem(Serve, c); } }); t.IsBackground = true; t.Start();
     if (args.Length > 0 && args[0] == "/serve") { Console.WriteLine(url); Thread.Sleep(Timeout.Infinite); }
-    string b = Browser();
     if (b == null) { Process.Start(url); MessageBox.Show("Gutter Funk is running in your browser.\nClick OK when you are done playing.", "Gutter Funk"); return; }
-    string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GutterFunk");
-    ProcessStartInfo p = new ProcessStartInfo(b, "--app=" + url + " --user-data-dir=\"" + data + "\" --no-first-run --no-default-browser-check --autoplay-policy=no-user-gesture-required --start-maximized"); p.UseShellExecute = false;
-    using (Process w = Process.Start(p)) w.WaitForExit();
+    DateTime start = DateTime.UtcNow;
+    using (Process w = Open(b, url)) w.WaitForExit();
+    if ((DateTime.UtcNow - start).TotalSeconds < 5) Thread.Sleep(30000);   // the browser passed the page on to a window that was still open: give it time to load
   }
 }
 ::END CS
