@@ -19,7 +19,7 @@ function ledge(el, kind, cap) {
 }
 function survey() {                                            // on load and after a resize
   const old = new Map(ledges.map(l => [l.el, l]));
-  ledges = [['.top', 'shelf', small() ? 19 : 25], ['footer', 'ground', 20], ['.hero .btn,.end .btn', '', 13], ['main h2,main .card,.tv', '', 16]].flatMap(([q, k, cap]) => [...document.querySelectorAll(q)].filter(e => e.offsetWidth).map(e => {
+  ledges = [['.top', 'shelf', small() ? 15 : 19], ['footer', 'ground', 20], ['.hero .btn,.end .btn', '', 13], ['main h2,main .card,.tv', '', 16]].flatMap(([q, k, cap]) => [...document.querySelectorAll(q)].filter(e => e.offsetWidth).map(e => {
     const was = old.get(e), l = ledge(e, k, cap);
     if (was) { for (let i = 0; i < l.n; i++) l.h[i] = was.h[Math.min(was.n - 1, i * was.n / l.n | 0)]; for (const m of men) if (m.l === was) m.l = l; for (const b of hand ? [...loose, hand.b] : loose) if (b.l === was) b.l = l; }
     return l;
@@ -117,7 +117,7 @@ function say(text, x, y, ms = 1900) {
   e.animate([{ scale: 0 }, { scale: 1.12, offset: .08 }, { scale: 1, offset: .14 }, { scale: 1, offset: .9 }, { scale: 0 }], { duration: ms }).onfinish = () => e.remove();
 }
 function pose(m) {                                             // where every ball of a stack is right now
-  const x = m.l.x0 + m.u * m.l.w; let y = line(m.l, x) - Math.min(deep(m.l, x), m.balls[0].r * .5) * .5 + 1, up = 0, s = Math.sin(clock * 1.7 + m.u * 40) * .012 + (m.doom ? Math.sin(clock * 19) * (.05 + .16 * (1 - m.doom)) : 0) + m.sway * Math.sin(clock * 13);
+  const x = m.l.x0 + m.u * m.l.w; let y = line(m.l, x) - Math.max(Math.min(deep(m.l, x), m.balls[0].r * .5) * .5, deep(m.l, x) - m.balls[0].r * .7) + 1, up = 0, s = Math.sin(clock * 1.7 + m.u * 40) * .012 + (m.doom ? Math.sin(clock * 19) * (.05 + .16 * (1 - m.doom)) : 0) + m.sway * Math.sin(clock * 13);
   m.balls.forEach((b, i) => { up += i ? (m.balls[i - 1].r + b.r) * .82 : b.r * .95; b.x = x + Math.sin(s) * up * (i ? 1 : 0); b.y = y - up; });
 }
 function crash(m, vx = 0, vy = 0, text, by, slow) {               // by: the ball that did it. No ball: it falls apart by itself
