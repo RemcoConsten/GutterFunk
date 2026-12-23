@@ -81,7 +81,7 @@ div.three{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
 .take{display:flex;flex-wrap:wrap;gap:34px 56px;align-items:center;justify-content:center}.take img{width:min(270px,60vw);height:auto;rotate:-5deg;filter:drop-shadow(9px 9px 0 var(--ink))}.take .card{flex:0 1 620px;padding:24px 30px 28px}.take h3{font-size:clamp(38px,5vw,60px);margin-bottom:10px}.take p{font-size:23px}.take .btn{margin:22px 0 4px}.take p.gh{margin-top:16px;padding-top:14px;border-top:4px dotted #12081844;font-size:20px}.gh a{color:#c40d27;text-underline-offset:3px}footer a{color:inherit;text-underline-offset:3px}footer a:hover{color:#fff}#how:not(:empty){margin-top:18px;color:#c40d27}
 .fun{margin-top:60px;display:flex;flex-wrap:wrap;gap:30px;align-items:center}
 .end .in{text-align:center;padding-top:34px}
-footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--soft);font-size:18px}
+footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:center;color:var(--soft);font-size:18px}
 #duck{position:absolute;left:0;top:-34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);animation:walk 26s linear infinite}#duck svg{display:block;width:62px;animation:wad .36s ease-in-out infinite alternate}
 @keyframes walk{0%{transform:translateX(-80px)}49.9%{transform:translateX(calc(100vw + 10px))}50%{transform:translateX(calc(100vw + 10px)) scaleX(-1)}99.9%{transform:translateX(-80px) scaleX(-1)}}@keyframes wad{from{rotate:-7deg}to{rotate:7deg}}
 #mini{position:fixed;z-index:20;left:16px;bottom:16px;font-size:30px;padding:8px 24px 10px;border-width:5px;box-shadow:5px 5px 0 var(--ink),0 0 0 4px #fff;translate:0 140px;transition:translate .3s cubic-bezier(.4,1.5,.6,1)}#mini.on{translate:0 0}
@@ -89,7 +89,12 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
 @media(max-width:760px){.how .card:nth-child(2){order:-1}div.three,.bits,.how{grid-template-columns:1fr}h2{margin-bottom:32px}.say::before{display:none}.band{padding-block:calc(5vw + 34px) calc(5vw + 48px)}#mini{font-size:24px;padding:7px 18px 9px}}
 #roll{position:fixed;z-index:15;left:0;top:0;width:150px;height:150px;border-radius:50%;border:6px solid var(--ink);background:var(--ball);box-shadow:0 0 0 4px #fff;display:none;pointer-events:none}
 .wish{position:fixed;z-index:12;pointer-events:none;color:#fff;background:#e3122f;border:5px solid #fff;box-shadow:0 0 0 5px var(--ink);padding:5px 18px 7px;font-size:clamp(20px,3vw,38px);line-height:1;white-space:nowrap}
-#snow{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#snow{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
+.grab,.grab *{cursor:grab!important}.grabbing,.grabbing *{cursor:grabbing!important;user-select:none!important}.wish.snowsay{font-size:clamp(18px,1.8vw,24px);padding:4px 13px 6px;border-width:4px;box-shadow:0 0 0 4px var(--ink)}
+.bulbs i{cursor:pointer}.bulbs i.off{background:#39405c;animation:none;filter:none}.bits .card,.warn,.hero h1{cursor:default}
+.cat{position:absolute;right:24px;bottom:100%;width:90px;height:60px;overflow:hidden;pointer-events:none}.cat svg{display:block;animation:peek 4.2s both}@keyframes peek{0%,100%{translate:0 100%}12%,86%{translate:0 6%}40%{translate:0 0}}
+.rain{position:fixed;z-index:14;top:0;width:clamp(70px,9vw,130px);height:auto;pointer-events:none}
+#duck svg{transition:scale .5s cubic-bezier(.4,1.6,.6,1);transform-origin:50% 100%}#duck.big{z-index:5}#duck.big svg{scale:5}
 @media(max-width:600px){#chair[aria-pressed=true] svg{translate:-95px 0}#roll{width:96px;height:96px}#mode{font-size:18px}}
 @media(max-height:1000px) and (min-width:761px){.hero h1 img{max-height:41vh}}
 @media(max-height:820px) and (min-width:761px){.hero{padding-top:20px;gap:10px}.hero h1 img{max-height:33vh}.hero p{font-size:26px}.go{margin-top:4px}}
@@ -186,6 +191,7 @@ footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--s
 
 <div id="roll" aria-hidden="true"></div>
 <canvas id="snow" class="x" aria-hidden="true"></canvas>
+<script src="snow.js"></script>
 <script>
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
@@ -200,7 +206,7 @@ function dress(){
   all('.play').forEach(a=>a.href='play.html?xmas='+(x?1:0)+(a.dataset.q||''));vid.controls=false;$('#vp').hidden=false;
   $('#mode').setAttribute('aria-checked',x);$('#mode').setAttribute('aria-label','Christmas mode');$('#mode span').textContent=x?'CHRISTMAS':'NORMAL-ISH';
   document.title=x?'Merry Christmas 2026 from Remco':'Gutter Funk';$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
-  if(x&&!calm)flakes();
+  if(x&&!calm)window.letItSnow?.();
 }
 $('#mode').onclick=()=>{root.classList.toggle('xmas');store('gf-site',root.classList.contains('xmas')?'xmas':'normal');dress()};
 
@@ -243,12 +249,36 @@ let wishes=0;
 $('#stop').onclick=()=>{const n=Math.min(9,1+(wishes>>1));for(let i=0;i<n;i++)setTimeout(()=>{const e=document.createElement('div');e.className='wish out x';e.setAttribute('aria-hidden','true');e.textContent=++wishes%7===0?'STILL CHRISTMAS':`MERRY CHRISTMAS #${wishes}`;document.body.append(e);e.style.left=rnd(0,Math.max(0,innerWidth-e.offsetWidth-8))+'px';e.style.top=rnd(10,innerHeight-90)+'px';e.animate([{scale:0,rotate:rnd(-30,30)+'deg'},{scale:1.15,offset:.08},{scale:1,rotate:rnd(-9,9)+'deg',offset:.14},{scale:1,rotate:rnd(-9,9)+'deg',offset:.9},{scale:0}],{duration:3600}).onfinish=()=>e.remove()},i*130);
   $('#stop').textContent=['NO, REALLY, STOP','I SAID STOP','WHO MADE THIS','STOP IT, REMCO','OK, ONE MORE'][Math.min(4,wishes>>2)]};
 
-// snow
-let snowing=false;
-function flakes(){if(snowing)return;snowing=true;const c=$('#snow'),g=c.getContext('2d');let W,H;const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
-  const F=Array.from({length:Math.min(110,innerWidth/9)},()=>({x:Math.random(),y:Math.random(),r:rnd(1.5,4.5),v:rnd(.03,.09),p:rnd(0,6)}));let l=performance.now();
-  const f=t=>{const d=Math.min(.05,(t-l)/1000);l=t;if(!root.classList.contains('xmas')){g.clearRect(0,0,W,H);snowing=false;removeEventListener('resize',fit);return}
-    g.clearRect(0,0,W,H);g.fillStyle='#fff';g.beginPath();for(const q of F){q.y+=q.v*d;if(q.y>1.02){q.y=-.02;q.x=Math.random()}const x=q.x*W+Math.sin(t/1400+q.p)*18,y=q.y*H;g.moveTo(x+q.r,y);g.arc(x,y,q.r,0,7)}g.globalAlpha=.65;g.fill();requestAnimationFrame(f)};requestAnimationFrame(f)}
+// more things that should not be here. Do not read on if you want to find them yourself.
+const shout=(t,x,y,ms=1900)=>{const e=document.createElement('div');e.className='wish out';e.setAttribute('aria-hidden','true');e.textContent=t;document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,x-e.offsetWidth/2))+'px';e.style.top=Math.max(6,Math.min(innerHeight-e.offsetHeight-6,y))+'px';e.animate([{scale:0},{scale:1.15,offset:.08},{scale:1,offset:.14},{scale:1,offset:.9},{scale:0}],{duration:ms}).onfinish=()=>e.remove()};
+const mid=e=>{const r=e.getBoundingClientRect();return[(r.left+r.right)/2,r.top-20]};
+// the lights
+$('.bulbs').onclick=e=>{const b=e.target.closest('i');if(!b||b.classList.contains('off'))return;b.classList.add('off');const l=all('.bulbs i'),n=l.filter(i=>i.classList.contains('off')).length;if(n===1)shout('WHO DID THAT?',...mid(b));if(n===l.length){shout('YOU TURNED OFF CHRISTMAS.',innerWidth/2,innerHeight*.3,2600);setTimeout(()=>{l.forEach((i,k)=>setTimeout(()=>i.classList.remove('off'),k*60));shout('NICE TRY.',innerWidth/2,innerHeight*.3)},3200)}};
+// the logo
+let pokes=0;$('.hero h1').onclick=()=>{const h=$('.hero h1');if(h.dataset.gone)return;pokes++;if(pokes%5){if(!calm)h.animate([{rotate:'0deg'},{rotate:pokes%2?'-5deg':'5deg'},{rotate:'0deg'}],{duration:260});if(pokes%5===3)shout('IT IS NOT A BUTTON.',...mid(h));return}h.dataset.gone=1;const a=h.animate(calm?[{opacity:0},{opacity:0}]:[{translate:'0 0',rotate:'0deg',easing:'cubic-bezier(.5,0,1,.6)'},{translate:'30px 110vh',rotate:'50deg',offset:.3},{translate:'0 -110vh',rotate:'0deg',offset:.7,easing:'cubic-bezier(.2,1.4,.5,1)'},{translate:'0 0',rotate:'0deg'}],{duration:3000});setTimeout(()=>shout('NOW LOOK.',innerWidth/2,innerHeight*.3),900);a.onfinish=()=>{delete h.dataset.gone}};
+// the numbers
+const bit=i=>all('.bits .card')[i];
+bit(2).onclick=()=>{if(bit(2).querySelector('.cat'))return;const k=document.createElement('div');k.className='cat';k.innerHTML='<svg viewBox="0 0 90 60" aria-hidden="true"><path fill="#120818" d="M8 60V8l20 14q17-7 34 0L82 8v52z"/><path fill="#ffe600" d="M24 36q7-9 14 0-7 8-14 0zM52 36q7-9 14 0-7 8-14 0z"/><path fill="#120818" d="M29 31h4v10h-4zM57 31h4v10h-4z"/><path fill="#ff8fb8" d="M41 45h8l-4 5z"/></svg>';bit(2).append(k);setTimeout(()=>k.remove(),4200)};
+bit(5).onclick=()=>{const b=bit(5).querySelector('b');if(b.textContent!=='0')return;b.textContent='1';shout('PUT IT BACK.',...mid(b));setTimeout(()=>{b.textContent='0'},2600)};
+bit(3).onclick=()=>name('KEVIN');
+// everybody is Kevin
+let named=false;function name(n){if(named)return;named=true;const l=all('main h3').map(e=>[e,e.textContent]);l.forEach(([e])=>e.textContent=n);setTimeout(()=>{l.forEach(([e,t])=>e.textContent=t);named=false},5000)}
+// it rains chairs
+let raining=false;function chairs(){if(raining)return;raining=true;setTimeout(()=>raining=false,4500);if(calm){shout('IMAGINE A LOT OF CHAIRS.',innerWidth/2,innerHeight*.4);return}for(let i=0;i<22;i++){const e=$('#chair svg').cloneNode(true);e.classList.add('rain');document.body.append(e);e.style.left=rnd(-4,94)+'vw';e.animate([{translate:'0 -40vh',rotate:rnd(-90,90)+'deg'},{translate:rnd(-90,90)+'px 125vh',rotate:rnd(-500,500)+'deg'}],{duration:rnd(1500,2600),delay:rnd(0,1500),easing:'cubic-bezier(.4,0,.9,.7)',fill:'both'}).onfinish=()=>e.remove()}}
+$('#chair').addEventListener('click',()=>{if(fell&&fell%7===0&&$('#chair').ariaPressed==='true')chairs()});
+// secret words, for people with a keyboard
+let typed='';addEventListener('keydown',e=>{if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;typed=(typed+e.key.toLowerCase()).slice(-12);const w=['kevin','chair','strike','snow','quack'].find(k=>typed.endsWith(k));if(!w)return;typed='';if(w==='kevin')name('KEVIN');if(w==='chair')chairs();if(w==='strike')$('#bowl').click();if(w==='snow'&&root.classList.contains('xmas')){window.blizzard?.();shout('YOU ASKED FOR IT.',innerWidth/2,innerHeight*.3)}if(w==='quack')bigduck()});
+// the duck has had enough
+function bigduck(){const d=$('#duck');d.classList.add('big');shout('QUACK.',innerWidth/2,innerHeight*.35,2400);setTimeout(()=>d.classList.remove('big'),9000)}
+$('#duck').addEventListener('click',()=>{if(quacks%7===0)bigduck()});
+// the warning
+const WARN=['WARNING: THERE ARE NOW TWO CHAIRS.','WARNING: STOP PRESSING THE WARNING.','WARNING: KEVIN HAS SEEN THIS.','WARNING: THIS SIGN IS ALSO IN THE WAY.','WARNING: THERE IS A CHAIR ON THE LANE. WE KNOW.'];let warned=0;$('.warn').onclick=()=>{$('.warn b').textContent=WARN[warned++%WARN.length]};
+// leaving
+let title='';document.addEventListener('visibilitychange',()=>{if(document.hidden){title=document.title;document.title='The chair misses you'}else if(title)document.title=title});
+// the day itself, and people who look late
+{const d=new Date(),m=d.getMonth(),n=d.getDate(),t=m===11&&(n===25||n===26)?'It is today. You may now open the chair.':m===11&&n===31?'Last game of the year. No pressure.':m===0&&n<15?'Yes, still up. So is your tree.':'';if(t)$('.top span').textContent=t}
+console.log('%cYou opened the console. Kevin also does that.','font-size:18px');
+
 dress();
 </script>
 </body>

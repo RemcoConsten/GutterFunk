@@ -9,6 +9,8 @@
 - Change your ball, trail and pin outfits during a match. With 2 players, each picks their own
 - Side quests are now visible on phones too, in that menu
 - Strikes and spares earn cans
+- The website has real snow. It lands, it piles up, and you can roll it into snowballs and stack them into a snowman. There is also a bowling ball. You see where this is going
+- The website also hides more things that should not be there. Some need a keyboard, some need patience
 
 **Better**
 - The first rivals are easier. Kevin said he had no skill, and now it is true
@@ -18,6 +20,7 @@
 
 **Fixed**
 - You are never called Kevin while you play against Kevin
+- On phones, the duck no longer pulls the website sideways
 - A name you typed yourself stays when you go back to the main menu
 - A finished side quest could get stuck in the list, and a prize could get lost, if you clicked on very quickly
 
