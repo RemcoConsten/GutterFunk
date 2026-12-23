@@ -4,7 +4,12 @@ $ErrorActionPreference = 'Stop'
 $p = Start-Process -FilePath (Resolve-Path $Exe).Path -PassThru
 'started'
 $page = $null
-foreach ($i in 1..20) { Start-Sleep 1; try { $page = Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 http://127.0.0.1:47813/; break } catch { "waiting: $($_.Exception.Message)" } }
+foreach ($i in 1..4) { Start-Sleep 1; try { $page = Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 http://127.0.0.1:47813/; break } catch { "waiting: $($_.Exception.Message)" } }
+if (-not $page) {
+  "exe has exited: $($p.HasExited)"
+  Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Gutter|WerFault|chrome|msedge' } | Select-Object -First 6 Name, CommandLine | Format-List | Out-String -Width 400
+  Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2 } -MaxEvents 4 -ErrorAction SilentlyContinue | Format-List ProviderName, Message | Out-String -Width 400
+}
 if (-not $page -or $page.Content -notmatch 'GUTTER FUNK') { throw 'the game is not served' }
 if ($page.Content -match 'cdn\.jsdelivr\.net') { throw 'the game still wants the internet' }
 "game served, $($page.RawContentLength) bytes"

@@ -2,9 +2,10 @@
 import * as pw from 'playwright';
 import { pathToFileURL } from 'node:url';
 const name = process.argv[2] || 'chromium', file = pathToFileURL('standalone/gutter-funk.html').href;
+const headless = !process.env.HEADED, angle = process.platform === 'win32' ? 'd3d11-warp' : headless ? 'swiftshader' : 'gl';
 const opts = {
-  chromium: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], executablePath: process.env.CHROME || undefined },
-  firefox: { firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true } },
+  chromium: { headless, args: ['--use-gl=angle', '--use-angle=' + angle, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-watchdog'], executablePath: process.env.CHROME || undefined },
+  firefox: { headless, firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true, 'webgl.angle.force-warp': process.platform === 'win32' } },
   webkit: {}
 }[name];
 const b = await pw[name].launch(opts), p = await b.newPage({ viewport: { width: 640, height: 400 } });
@@ -22,6 +23,8 @@ try {
   await p.mouse.click(320, 200);
   await step('match started', () => /off/.test(document.querySelector('#title').className), 180000);
   const text = () => see(() => document.querySelector('#board').innerText), before = await text(); let after = before;
+  const pace = await see(() => new Promise(r => { let n = 0; const t = performance.now(), f = () => { n++; performance.now() - t > 15000 ? r(n / 15) : requestAnimationFrame(f); }; f(); }));
+  console.log('pictures per second:', pace.toFixed(1));
   const hint = () => see(() => document.querySelector('#info').innerText.replace(/\s+/g, ' '));
   for (let i = 0; i < 8 && after === before; i++) {
     for (let k = 0; k < 60 && !/READY/.test(await hint()); k++) await p.waitForTimeout(1000);

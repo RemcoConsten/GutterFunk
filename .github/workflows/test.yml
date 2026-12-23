@@ -21,6 +21,7 @@ jobs:
         timeout-minutes: 4
         run: .github/tests/exe.ps1 standalone/GutterFunk.exe
       - name: The bat builds a fresh exe
+        if: always()
         shell: cmd
         timeout-minutes: 4
         run: |
@@ -31,6 +32,7 @@ jobs:
           cd /d "%GITHUB_WORKSPACE%"
           if not exist fresh\GutterFunk.exe exit /b 1
       - name: The fresh exe serves the game
+        if: always()
         shell: pwsh
         timeout-minutes: 4
         run: .github/tests/exe.ps1 fresh/GutterFunk.exe
@@ -47,6 +49,8 @@ jobs:
       matrix:
         include:
           - { name: Linux with Chromium, os: ubuntu-latest, browser: chromium }
+          - { name: Windows with Firefox, os: windows-latest, browser: firefox }
+          - { name: Windows with Chromium, os: windows-latest, browser: chromium }
           - { name: Linux with Firefox, os: ubuntu-latest, browser: firefox }
           - { name: Mac with Safari engine, os: macos-latest, browser: webkit }
     steps:
@@ -55,7 +59,15 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save playwright@1.49 && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node .github/tests/play.mjs ${{ matrix.browser }}
+      - name: Throw a ball
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 > /dev/null
+            HEADED=1 xvfb-run -a -s "-screen 0 1280x800x24" node .github/tests/play.mjs ${{ matrix.browser }}
+          else
+            node .github/tests/play.mjs ${{ matrix.browser }}
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
