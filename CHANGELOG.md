@@ -11,6 +11,7 @@
 - Strikes and spares earn cans
 - The website has real snow. It lands, it piles up, and you can roll it into snowballs and stack them into a snowman. There is also a bowling ball. You see where this is going
 - The normal website has no snow, so it has junk: pins on a lane, cans, melons, ducks and a chair. Pick it up, stack it, knock it over
+- The duck at the bottom of the website now has a dangerous life. It reacts to everything you throw at it, and you can pick it up. It can fly. A bit
 - The website also hides more things that should not be there. Some need a keyboard, some need patience
 
 **Better**

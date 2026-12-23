@@ -94,7 +94,14 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 .bulbs i{cursor:pointer}.bulbs i.off{background:#39405c;animation:none;filter:none}.bits .card,.warn,.hero h1{cursor:default}
 .cat{position:absolute;right:24px;bottom:100%;width:90px;height:60px;overflow:hidden;pointer-events:none}.cat svg{display:block;animation:peek 4.2s both}@keyframes peek{0%,100%{translate:0 100%}12%,86%{translate:0 6%}40%{translate:0 0}}
 .rain{position:fixed;z-index:14;top:0;width:clamp(70px,9vw,130px);height:auto;pointer-events:none}
-#duck svg{transition:scale .5s cubic-bezier(.4,1.6,.6,1);transform-origin:50% 100%}#duck.big{z-index:5}#duck.big svg{scale:5}
+#duck svg{transition:scale .5s cubic-bezier(.4,1.6,.6,1);transform-origin:50% 100%}#duck{clip-path:inset(-400px -400px 0 -400px)}#duck.held{animation-play-state:paused}#duck :is(.ko,.helm,.coat),.hole,.stars{display:none}#duck.dizzy .ko,#duck.safe .helm,#duck.iced .coat,#duck.dug .hole{display:block}#duck.dizzy .eye{display:none}
+.hole{position:absolute;left:2px;right:-6px;bottom:-9px;height:20px;border-radius:50%;border:3px solid #120818;background:#8a5a30}.xmas .hole{background:#dce9ff;border-width:2px}#duck.dizzy .stars{display:block}.stars{position:absolute;left:46px;top:14px;font-size:0}.stars i{position:absolute;font:normal 17px/1 sans-serif;color:#ffe600;-webkit-text-stroke:3px #120818;paint-order:stroke fill;animation:orbit 1.1s linear infinite}.stars i:nth-child(2){animation-delay:-.37s}.stars i:nth-child(3){animation-delay:-.74s}@keyframes orbit{0%,100%{translate:-30px 0;scale:.8}25%{translate:-8px 6px;scale:1.15}50%{translate:15px 0;scale:.8}75%{translate:-8px -5px;scale:.5}}
+#duck{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}#duck svg{overflow:visible}.fw{display:none;transform-origin:34px 32px}#duck.up .fw{display:block;animation:flap .17s ease-in-out infinite alternate}#duck.up .fw.far{animation-delay:-.05s}#duck.up .wing{display:none}#duck.up{z-index:6;animation-play-state:paused}#duck.up.panic .fw{animation-duration:.09s}#duck.up .legs{animation:kick .2s ease-in-out infinite alternate;transform-origin:32px 44px}
+@keyframes flap{from{transform:scale(1.2,1.4) rotate(16deg)}to{transform:scale(1.2,-1.05) rotate(-6deg)}}@keyframes kick{from{transform:skewX(16deg)}to{transform:skewX(-16deg)}}
+.feather{position:fixed;z-index:13;width:16px;height:7px;border:2px solid #120818;border-radius:90% 10%;background:#ffd21a;pointer-events:none}
+#duck .hat,#duck .seat{display:none}#duck.w-can .hat.can,#duck.w-cone .hat.cone,#duck.w-melon .hat.melon,#duck.sits .seat{display:block}#duck:is(.w-can,.w-cone,.w-melon) .helm{display:none}#duck .seat{position:absolute;left:2px;bottom:0;animation:none;z-index:-1}
+.note{position:fixed;z-index:13;font:400 30px/1 sans-serif;color:#b6ff1a;-webkit-text-stroke:5px #120818;paint-order:stroke fill;pointer-events:none}
+#duck.big{z-index:5}#duck.big svg{scale:5}
 @media(max-width:600px){#chair[aria-pressed=true] svg{translate:-95px 0}#roll{width:96px;height:96px}#mode{font-size:18px}}
 @media(max-height:1000px) and (min-width:761px){.hero h1 img{max-height:41vh}}
 @media(max-height:820px) and (min-width:761px){.hero{padding-top:20px;gap:10px}.hero h1 img{max-height:33vh}.hero p{font-size:26px}.go{margin-top:4px}}
@@ -186,7 +193,7 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 
 <section class="band dark end" id="end"><div class="in"><a class="btn play" href="play.html?xmas=1">FINE, I WILL PLAY</a></div></section>
 </main>
-<footer><button id="duck" type="button" aria-label="A duck. Press to talk to it."><svg viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path stroke="#ff7a1a" d="M26 44v9h7M36 44v9h7"/><path fill="#ffd21a" d="M6 26q8 4 16 0 6-5 14-4 2-16 14-16 11 1 10 12 0 8-6 12 0 16-22 16Q10 46 6 26z"/><path fill="#ff7a1a" d="M59 15l5 4-6 4z"/><path fill="#ffb800" d="M20 30q10-5 18 1-6 9-16 6z"/><path fill="#120818" d="M50 14h.5"/></svg></button>Gutter Funk, a game by Remco Consten. Runs in your browser, happiest on a computer with a graphics card. No pins were asked.<br><small>Code by Claude Opus 5.6, which has never held a bowling ball. It shows.</small><br><a href="https://github.com/RemcoConsten/GutterFunk#readme">Manual</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk#every-way-to-play">Downloads</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/releases">Releases</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/issues">Something broken?</a></footer>
+<footer><button id="duck" type="button" aria-label="A duck. Press to talk to it."><svg viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path class="legs" stroke="#ff7a1a" d="M26 44v9h7M36 44v9h7"/><path class="fw far" fill="#e8a200" d="M34 33Q16 30 4 10q-1-4 4-3 20 4 27 13 5 6 5 12z"/><path fill="#ffd21a" d="M6 26q8 4 16 0 6-5 14-4 2-16 14-16 11 1 10 12 0 8-6 12 0 16-22 16Q10 46 6 26z"/><path fill="#ff7a1a" stroke-width="3" d="M57 11.5l11 6-11 6.5z"/><path class="wing" fill="#ffb800" d="M20 30q10-5 18 1-6 9-16 6z"/><path class="fw " fill="#ffb800" d="M34 33Q16 30 4 10q-1-4 4-3 20 4 27 13 5 6 5 12z"/><path class="eye" stroke-width="5.5" stroke-linecap="round" d="M50 14h.1"/><path class="ko" stroke-width="2.6" d="M47 11l6 6M53 11l-6 6"/><path class="helm" fill="#ff7a1a" d="M34 12Q35-3 47-3T60 12zM30 12h34"/><path class="coat" fill="#fff" stroke-width="2.4" d="M3 52Q0 34 10 25q8-4 15-4 3-7 8-12 4-9 15-9 10 0 12 9l-3 4-9-1-2 6 5 5 8-1q-1 4-5 6 5 9 0 24z"/><g class="hat can"><path fill="#dfe6f2" d="M38-12l19-3 3 19-19 3z"/><path fill="#ff1f8f" stroke="none" d="M40.7-6l16-2.5 1.3 8.5-16 2.5z"/></g><g class="hat cone"><path fill="#ff7a1a" d="M34 8l28-3-1-5-7 1-9-22-3 23-8 1z"/><path fill="#fff" stroke="none" d="M43.500-7l7-1 2 5-9.500 1z"/></g><g class="hat melon"><path fill="#2f9e44" d="M31 13Q30-6 46-7t17 17q-4-5-9-3-4 5-9 1-6 6-14 5z"/><path stroke="#14602a" stroke-width="3" d="M40-3q-3 6-2 12M52-5q3 5 2 10"/><path fill="#ff4f5e" stroke="none" d="M36 14q1 8 3 0zM55 9q1 7 3 0z"/></g></svg><svg class="seat" viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="3" aria-hidden="true"><path fill="#c9762e" d="M12 4h6v52h-6zM44 32h6v24h-6z"/><path fill="#e3202f" d="M10 28h42v7H10z"/></svg><i class="hole"></i><b class="stars"><i>★</i><i>★</i><i>★</i></b></button>Gutter Funk, a game by Remco Consten. Runs in your browser, happiest on a computer with a graphics card. No pins were asked.<br><small>Code by Claude Opus 5.6, which has never held a bowling ball. It shows.</small><br><a href="https://github.com/RemcoConsten/GutterFunk#readme">Manual</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk#every-way-to-play">Downloads</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/releases">Releases</a> &nbsp; <a href="https://github.com/RemcoConsten/GutterFunk/issues">Something broken?</a></footer>
 <a class="btn play" id="mini" href="play.html?xmas=1">PLAY</a>
 
 <div id="roll" aria-hidden="true"></div>
@@ -200,14 +207,14 @@ const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localSto
 $('.bulbs').innerHTML=Array.from({length:innerWidth<700?10:22},(_,i)=>`<i style="--c:${['#ffc93a','#1fc45a','#4aa8ff','#ff5a78'][i%4]}"></i>`).join('');
 
 // the switch: colours, words, pictures, the video and the mode the game opens in
-const vid=$('video');
+const vid=$('video');let dressed=false;
 function dress(){
   const x=root.classList.contains('xmas');
   vid.pause();vid.poster=x?'xposter.jpg':'poster.jpg';vid.src=x?'xmas-trailer.mp4':'trailer.mp4';
   vid.setAttribute('aria-label',x?'The Christmas trailer':'The original trailer');
   all('.play').forEach(a=>a.href='play.html?xmas='+(x?1:0)+(a.dataset.q||''));vid.controls=false;$('#vp').hidden=false;
   $('#mode').setAttribute('aria-checked',x);$('#mode').setAttribute('aria-label','Christmas mode');$('#mode span').textContent=x?'CHRISTMAS':'NORMAL-ISH';
-  document.title=x?'Merry Christmas 2026 from Remco':'Gutter Funk';$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
+  if(x&&typeof duckBare==='function'&&dressed)duckBare();dressed=true;document.title=x?'Merry Christmas 2026 from Remco':'Gutter Funk';$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
   if(!calm)x?window.letItSnow?.():window.dropJunk?.();
 }
 $('#mode').onclick=()=>{root.classList.toggle('xmas');store('gf-site',root.classList.contains('xmas')?'xmas':'normal');dress()};
@@ -252,7 +259,7 @@ $('#stop').onclick=()=>{const n=Math.min(9,1+(wishes>>1));for(let i=0;i<n;i++)se
   $('#stop').textContent=['NO, REALLY, STOP','I SAID STOP','WHO MADE THIS','STOP IT, REMCO','OK, ONE MORE'][Math.min(4,wishes>>2)]};
 
 // more things that should not be here. Do not read on if you want to find them yourself.
-const shout=(t,x,y,ms=1900)=>{const e=document.createElement('div');e.className='wish out';e.setAttribute('aria-hidden','true');e.textContent=t;document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,x-e.offsetWidth/2))+'px';e.style.top=Math.max(6,Math.min(innerHeight-e.offsetHeight-6,y))+'px';e.animate([{scale:0},{scale:1.15,offset:.08},{scale:1,offset:.14},{scale:1,offset:.9},{scale:0}],{duration:ms}).onfinish=()=>e.remove()};
+let said=null;const shout=(t,x,y,ms=1900)=>{said?.remove();const e=said=document.createElement('div');e.className='wish out';e.setAttribute('aria-hidden','true');e.textContent=t;document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,x-e.offsetWidth/2))+'px';e.style.top=Math.max(6,Math.min(innerHeight-e.offsetHeight-6,y))+'px';e.animate([{scale:0},{scale:1.15,offset:.08},{scale:1,offset:.14},{scale:1,offset:.9},{scale:0}],{duration:ms}).onfinish=()=>e.remove()};
 const mid=e=>{const r=e.getBoundingClientRect();return[(r.left+r.right)/2,r.top-20]};
 // the lights
 $('.bulbs').onclick=e=>{const b=e.target.closest('i');if(!b||b.classList.contains('off'))return;b.classList.add('off');const l=all('.bulbs i'),n=l.filter(i=>i.classList.contains('off')).length;if(n===1)shout('WHO DID THAT?',...mid(b));if(n===l.length){shout('YOU TURNED OFF CHRISTMAS.',innerWidth/2,innerHeight*.3,2600);setTimeout(()=>{l.forEach((i,k)=>setTimeout(()=>i.classList.remove('off'),k*60));shout('NICE TRY.',innerWidth/2,innerHeight*.3)},3200)}};
@@ -273,6 +280,59 @@ let typed='';addEventListener('keydown',e=>{if(e.key.length!==1||e.ctrlKey||e.me
 // the duck has had enough
 function bigduck(){const d=$('#duck');d.classList.add('big');shout('QUACK.',innerWidth/2,innerHeight*.35,2400);setTimeout(()=>d.classList.remove('big'),9000)}
 $('#duck').addEventListener('click',()=>{if(quacks%7===0)bigduck()});
+// the duck and heavy things. A ball drives it into the ground, a snowball makes it a snow duck. It recovers. It always recovers
+const OUCH=['I WAS WALKING HERE.','WHO TURNED OFF THE LIGHT?','NOT A PIN. WE DISCUSSED THIS.','IT IS NICE DOWN THERE.','I AM TELLING KEVIN.'],COLD=['BRRR.','I AM A SNOW DUCK NOW.','COLD. VERY COLD.','THIS IS NOT WATERPROOF.'];let ducked=false,hits=0,iced=0;
+window.duckBusy=()=>ducked;
+window.duckHit=what=>{ // answers 'bounce' when the ball should come back
+  if(ducked)return'';const d=$('#duck'),s=d.querySelector('svg'),puff=n=>{const r=d.getBoundingClientRect();(root.classList.contains('xmas')?window.snowPuff:window.junkPuff)?.((r.left+r.right)/2,r.bottom+scrollY-4,n)},yell=(t,ms)=>{const r=d.getBoundingClientRect();shout(t,(r.left+r.right)/2,r.top-64,ms)},nap=ms=>new Promise(r=>setTimeout(r,ms));
+  if(d.classList.contains('big')){ducked=true;yell('NO.');setTimeout(()=>ducked=false,900);return'bounce'}
+  if(what==='ball'&&d.classList.contains('safe')){ducked=true;d.classList.remove('safe');yell('HA. HELMET.');s.animate([{scale:'1 1'},{scale:'1.2 .6'},{scale:'1 1'}],{duration:320});setTimeout(()=>ducked=false,900);return'bounce'}
+  duckBare(true);ducked=true;d.classList.add('held');
+  (async()=>{
+    if(what==='ball'){
+      hits++;d.classList.add('dizzy','dug');puff(18);
+      await s.animate([{translate:'0 0',scale:'1 1',rotate:'0deg'},{translate:'0 0',scale:'1.35 .4',rotate:'0deg',offset:.35},{translate:'0 58%',scale:'1.1 .8',rotate:'0deg',offset:.75},{translate:'0 46%',scale:'1 1',rotate:'0deg'}],{duration:330,fill:'forwards'}).finished;
+      await nap(850);
+      const no=[];for(let i=0;i<=8;i++)no.push({translate:(i&&i<8?(i%2?-5:5):0)+'px 46%',scale:(i%2?-1:1)+' 1',rotate:(i&&i<8?(i%2?-7:7):0)+'deg'});
+      await s.animate(no,{duration:950,fill:'forwards',easing:'steps(8,jump-none)'}).finished;d.classList.remove('dizzy');await nap(260);
+      const hop=s.animate([{translate:'0 46%',scale:'1 1',rotate:'0deg'},{translate:'0 66%',scale:'1.2 .75',rotate:'0deg',offset:.2,easing:'cubic-bezier(.1,.7,.4,1)'},{translate:'0 -110%',scale:'.9 1.15',rotate:'200deg',offset:.55,easing:'cubic-bezier(.6,0,.9,.4)'},{translate:'0 0',scale:'1 1',rotate:'360deg',offset:.85},{translate:'0 0',scale:'1.25 .7',rotate:'360deg',offset:.91},{translate:'0 0',scale:'1 1',rotate:'360deg'}],{duration:1000,fill:'forwards'});setTimeout(()=>puff(12),200);await hop.finished;
+      d.classList.remove('dug');if(hits%4===3)d.classList.add('safe');yell(hits%4===3?'I BOUGHT A HELMET.':OUCH[(hits-1)%OUCH.length],2300);
+    }else{
+      d.classList.add('iced');puff(14);
+      await s.animate([{translate:'0 0',scale:'1 1',rotate:'0deg'},{scale:'1.2 .8'},{translate:'0 0',scale:'1 1',rotate:'0deg'}],{duration:260,fill:'forwards'}).finished;await nap(700);yell(COLD[iced++%COLD.length]);
+      const brr=[];for(let i=0;i<=26;i++)brr.push({translate:(i%2?-1.5:1.5)*(1+i/12)+'px 0',rotate:(i<16?0:i%2?-11:11)+'deg',scale:'1 1'});await s.animate(brr,{duration:1250,fill:'forwards'}).finished;d.classList.remove('iced');puff(26);await s.animate([{scale:'1 1',translate:'0 0',rotate:'0deg'},{scale:'.9 1.2',translate:'0 -30%'},{scale:'1 1',translate:'0 0',rotate:'0deg'}],{duration:330,fill:'forwards'}).finished;
+    }
+    s.getAnimations().forEach(a=>a instanceof CSSAnimation||a.cancel());d.classList.remove('held');await nap(500);ducked=false})();
+  return''};
+// everything else that can land on a duck. True means the duck keeps it for now
+let worn='',wornFor=0;
+function duckBare(fling){clearTimeout(wornFor);if(!worn)return;const d=$('#duck'),r=d.getBoundingClientRect(),k=worn;d.classList.remove('w-'+k);worn='';if(k==='melon')window.junkPuff?.((r.left+r.right)/2,r.top+scrollY+6,10,'#ff4f5e');else window.junkGive?.(k,(r.left+r.right)/2,r.top+scrollY-22,fling?6:-4)}
+const GETS={can:['FITS PERFECTLY.','RECYCLING. FINALLY.'],cone:['IS IT MY BIRTHDAY?','I AM THE TRAFFIC NOW.'],melon:['STICKY.','THIS IS A HELMET, RIGHT?'],chair:['FINALLY. A CHAIR.'],radio:['THIS IS MY SONG.'],pin:['I AM NOT A PIN.','OW. SPARE ME.'],duck:['DAD?','YOU ARE VERY QUIET.']};let got=0;
+window.duckGets=k=>{if(ducked||!GETS[k])return false;const d=$('#duck'),s=d.querySelector('svg'),yell=ms=>{const r=d.getBoundingClientRect(),l=GETS[k];shout(l[got++%l.length],(r.left+r.right)/2,r.top-(k==='chair'?90:76),ms)},end=ms=>setTimeout(()=>{d.classList.remove('held','dizzy');s.getAnimations().forEach(a=>a instanceof CSSAnimation||a.cancel());ducked=false},ms);
+  if(k==='can'||k==='cone'||k==='melon'){duckBare(true);worn=k;d.classList.add('w-'+k);s.animate([{scale:'1 1'},{scale:'1.2 .7'},{scale:'1 1'}],{duration:260});yell(1900);wornFor=setTimeout(()=>{if(ducked){wornFor=setTimeout(()=>duckBare(),4000);return}const n=[];for(let i=0;i<=12;i++)n.push({rotate:(i%2?-16:16)+'deg'});s.animate(n,{duration:620}).onfinish=()=>duckBare()},6500);return true}
+  ducked=true;d.classList.add('held');yell(2200);
+  if(k==='chair'){d.classList.add('sits');s.animate([{translate:'0 0',scale:'1 1',rotate:'0deg'},{translate:'0 -75%',scale:'.95 1.1',rotate:'0deg',offset:.09},{translate:'0 -30%',scale:'1.12 .85',rotate:'0deg',offset:.16},{translate:'0 -34%',scale:'1 1',rotate:'0deg',offset:.2},{translate:'0 -34%',scale:'1 1',rotate:'-5deg',offset:.55},{translate:'0 -34%',scale:'1 1',rotate:'4deg',offset:.88},{translate:'0 -70%',scale:'.95 1.1',rotate:'0deg',offset:.94},{translate:'0 0',scale:'1 1',rotate:'0deg'}],{duration:3600,easing:'ease-in-out'}).onfinish=()=>{const r=d.getBoundingClientRect();d.classList.remove('sits');window.junkGive?.('chair',(r.left+r.right)/2,r.bottom+scrollY-24,0)};end(3650);return true}
+  if(k==='radio'){s.animate([{rotate:'-17deg',translate:'-5px 0'},{rotate:'0deg',translate:'0 -26%'},{rotate:'17deg',translate:'5px 0'},{rotate:'0deg',translate:'0 -26%'},{rotate:'-17deg',translate:'-5px 0'}],{duration:640,iterations:5});for(let i=0;i<8;i++)setTimeout(()=>{const r=d.getBoundingClientRect(),e=document.createElement('i');e.className='note';e.textContent=i%2?'♪':'♫';document.body.append(e);e.style.left=r.left+rnd(0,50)+'px';e.style.top=r.top-10+'px';e.animate([{translate:'0 0',scale:.5},{translate:rnd(-60,60)+'px -90px',scale:1.1,opacity:1,offset:.7},{translate:rnd(-80,80)+'px -130px',opacity:0}],{duration:1300}).onfinish=()=>e.remove()},i*360);end(3250);return false}
+  if(k==='pin'){d.classList.add('dizzy');s.animate([{rotate:'0deg'},{rotate:'-32deg',offset:.08},{rotate:'20deg',offset:.25},{rotate:'-15deg',offset:.45},{rotate:'10deg',offset:.65},{rotate:'-5deg',offset:.82},{rotate:'0deg'}],{duration:1700});end(1800);return false}
+  s.animate([{translate:'0 0'},{translate:'0 -40%'},{translate:'0 0'},{translate:'0 -25%'},{translate:'0 0'}],{duration:800});end(1300);return false};
+// picking up the duck. It does not like it, and it is not a good flyer, but it gets there
+const DOWN2=['PUT ME DOWN.','I HAVE A WALK TO FINISH.','NOT THE FACE.','I AM CALLING KEVIN.'],LAND=['SEE? I CAN FLY.','NEVER AGAIN.','THAT WAS ON PURPOSE.','TEN OUT OF TEN LANDING.'];let lifts=0,carried=false;
+{const d=$('#duck'),s=d.querySelector('svg');let h=null,x=0,y=0,vx=0,vy=0,skip=false;
+const walk=()=>d.getAnimations().find(a=>a.animationName==='walk'),yell=(t,ms)=>{const r=d.getBoundingClientRect();shout(t,(r.left+r.right)/2,r.top-62,ms)},put=()=>{d.style.translate=`${x}px ${y}px`};
+const feather=n=>{if(calm)return;const r=d.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('i');e.className='feather';document.body.append(e);e.style.left=rnd(r.left,r.right)+'px';e.style.top=rnd(r.top,r.bottom-20)+'px';const w=rnd(20,46);e.animate([{translate:'0 0',rotate:'0deg'},{translate:`${w}px 40px`,rotate:'50deg'},{translate:`${-w}px 95px`,rotate:'-40deg'},{translate:`${w}px 150px`,rotate:'40deg'},{translate:'0 210px',rotate:'0deg',opacity:0}],{duration:rnd(1800,2800),easing:'ease-in-out'}).onfinish=()=>e.remove()}};
+d.addEventListener('pointerdown',e=>{if(e.button||ducked)return;const r=d.getBoundingClientRect();h={id:e.pointerId,px:e.clientX,py:e.clientY,cx:e.clientX,cy:e.clientY,sy:scrollY,on:false,t:performance.now()};d.setPointerCapture(e.pointerId)});
+d.addEventListener('pointermove',e=>{if(!h||e.pointerId!==h.id)return;h.cx=e.clientX;h.cy=e.clientY;if(!h.on&&Math.hypot(h.cx-h.px,h.cy-h.py)>6&&!ducked){h.on=carried=ducked=true;x=y=vx=vy=0;d.classList.add('up','panic');root.classList.add('grabbing');yell(DOWN2[lifts%DOWN2.length]);feather(5);let l=performance.now();
+  const f=t=>{if(!h)return;const k=Math.max(.001,Math.min(.05,(t-l)/1000)),tx=h.cx-h.px,ty=Math.min(0,h.cy-h.py+scrollY-h.sy),a=1-Math.exp(-18*k),nx=(tx-x)*a,ny=(ty-y)*a;l=t;x+=nx;y+=ny;vx+=(nx/k-vx)*.25;vy+=(ny/k-vy)*.25;put();s.style.rotate=Math.max(-28,Math.min(28,vx*.04))+Math.sin(t/45)*4+'deg';requestAnimationFrame(f)};requestAnimationFrame(f)}});
+const drop=e=>{if(!h||e.pointerId!==h.id)return;const was=h.on;h=null;if(!was)return;skip=true;setTimeout(()=>skip=false,60);carried=false;root.classList.remove('grabbing');fly()};
+d.addEventListener('pointerup',drop);d.addEventListener('pointercancel',drop);
+addEventListener('click',e=>{if(skip&&e.detail&&e.target.closest?.('#duck')){skip=false;e.stopImmediatePropagation();e.preventDefault()}},true);
+function fly(){lifts++;d.classList.remove('panic');vx=Math.max(-700,Math.min(700,vx));vy=Math.max(-500,Math.min(160,vy));let l=performance.now(),age=0,shed=1.2;
+  const f=t=>{const k=Math.max(.001,Math.min(.05,(t-l)/1000));l=t;age+=k;const r=d.getBoundingClientRect(),far=r.top>innerHeight+80||r.bottom<-80,want=far?1100:78+Math.sin(age*7.5)*88;vy+=(want-vy)*(1-Math.exp(-(far?3:5)*k));vx*=Math.exp(-1.3*k);vx+=Math.sin(age*2.1)*46*k;
+    if(r.left<4&&vx<0||r.right>innerWidth-4&&vx>0)vx*=-.6;x+=vx*k;y+=vy*k;s.style.rotate=Math.max(-24,Math.min(24,vx*.05))+Math.sin(age*7.5)*5+'deg';if((shed-=k)<0&&!far){shed=rnd(.7,1.6);feather(1)}
+    if(y<0){put();requestAnimationFrame(f);return}
+    y=0;const left=d.getBoundingClientRect().left,a=walk(),W=innerWidth+90,back=vx<-12||(Math.abs(vx)<=12&&a&&a.currentTime%26000>13000);d.classList.remove('up');s.style.rotate='';
+    if(a){a.currentTime=(back?.5+.499*Math.max(0,Math.min(1,(innerWidth+10-left)/W)):.499*Math.max(0,Math.min(1,(left+80)/W)))*26000;d.style.translate=''}else put();
+    s.animate([{scale:'1 1'},{scale:'1.22 .66'},{scale:'1 1'}],{duration:260});(root.classList.contains('xmas')?window.snowPuff:window.junkPuff)?.(left+30,d.getBoundingClientRect().bottom+scrollY-3,8);yell(LAND[(lifts-1)%LAND.length]);ducked=false};requestAnimationFrame(f)}}
 // the warning
 const WARN=['WARNING: THERE ARE NOW TWO CHAIRS.','WARNING: STOP PRESSING THE WARNING.','WARNING: KEVIN HAS SEEN THIS.','WARNING: THIS SIGN IS ALSO IN THE WAY.','WARNING: THERE IS A CHAIR ON THE LANE. WE KNOW.'];let warned=0;$('.warn').onclick=()=>{$('.warn b').textContent=WARN[warned++%WARN.length]};
 // leaving

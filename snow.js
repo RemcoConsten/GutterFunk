@@ -154,22 +154,27 @@ function scoop(l, b) {
 }
 // the bowling ball: does not melt, does not grow, does not apologise
 const iron = { iron: true, x: 0, y: 0, vx: 0, vy: 0, r: 20, a: .4, l: null, py: 0, out: 0 };
-function home(drop) { const l = ledges.find(q => q.kind === 'shelf'); if (!l) return; place(l); iron.r = small() ? 17 : 24; iron.x = small() ? 26 : 46; iron.vx = iron.vy = 0; iron.l = drop ? null : l; iron.y = iron.py = drop ? -40 : crust(l, iron.x) - iron.r; iron.out = 0; }
+function visit() {                                             // at the bottom of the page the ball rolls in from the left, because the duck lives there
+  const l = seen.find(q => q.kind === 'ground'); if (!l || l.y0 > T + H - 10) return false; iron.r = small() ? 17 : 24; iron.x = -iron.r; iron.vx = small() ? 105 : 150; iron.vy = 0; iron.l = l; iron.y = iron.py = line(l, iron.x) - iron.r; iron.out = 0; iron.lost = 0; return true;
+}
+function home(drop) { if (visit()) return; const l = ledges.find(q => q.kind === 'shelf'); if (!l) return; place(l); iron.r = small() ? 17 : 24; iron.x = small() ? 26 : 46; iron.vx = iron.vy = 0; iron.l = drop ? null : l; iron.y = iron.py = drop ? -40 : crust(l, iron.x) - iron.r; iron.out = 0; }
 function plow(l, b) {
   const s = l.w / l.n; let a = 0; for (let i = Math.max(0, (b.x - b.r * .6 - l.x0) / s | 0), e = Math.min(l.n - 1, (b.x + b.r * .6 - l.x0) / s | 0); i <= e; i++) { const q = Math.max(0, l.h[i] - 1) * .5; l.h[i] -= q; a += q * s; }
   b.dust = (b.dust || 0) + a; while (b.dust > 26) { b.dust -= 26; const d = Math.sign(b.vx) || 1; lump(b.x + d * b.r * .7, line(l, b.x) - rnd(6, 18), b.vx * rnd(.3, .95), -rnd(90, 380), rnd(2, 4.2)); }
 }
 function bowl(b, dt) {
   if (b.out) { b.out -= dt; if (b.out <= 0) home(true); return; }
-  if (b.l && !on(b.l, b.x)) b.l = null;
+  if (b.l && !on(b.l, b.x) && !(b.l.kind === 'ground' && b.x < 0 && b.vx > 0)) b.l = null;
   if (b.l) { b.vx = b.vx * Math.exp(-.32 * dt) - Math.sign(b.vx) * Math.min(Math.abs(b.vx), 45 * dt) + b.l.k * 700 * dt; if (Math.abs(b.vx) < 14) b.vx = 0; b.x += b.vx * dt; b.a += b.vx * dt / b.r; if (b.vx) plow(b.l, b); b.y = crust(b.l, b.x) - b.r + 2; }
   else { b.vy += G * dt; b.py = b.y; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt / b.r;
     for (const l of seen) if (b.vy > 0 && on(l, b.x)) { const y = crust(l, b.x); if (b.y + b.r < y || b.py + b.r > y + 8) continue; for (let i = 0; i < Math.min(14, b.vy / 90); i++) lump(b.x + rnd(-b.r, b.r), y - 3, rnd(-220, 220), -rnd(60, b.vy * .4 + 70), rnd(1.5, 3.6)); b.y = y - b.r + 2; if (b.vy > 520) { b.vy *= -.28; b.y -= 1; } else { b.vy = 0; b.l = l; } break; } }
   if (Math.hypot(b.vx, b.vy) > 60) mow(b);
   if (b.x < -b.r * 2 || b.x > W + b.r * 2 || b.y > T + H + EDGE + 120) { b.out = 1.3; b.l = null; b.x = -999; if (scrollY < 200 && !iron.hits) say(pick(['GUTTER.', 'MISSED EVERYTHING. WELL DONE.', 'THE BALL WALKED HOME.']), W / 2, 150); iron.hits = 0; }
-  else if (!b.l || b.l.kind !== 'shelf') { if (b.y < T - 500 || b.y > T + H + 500) home(); }
+  else if (b.y < T - 40 || b.y > T + H + 40) { b.lost = (b.lost || 0) + dt; if (b.lost > .5) { b.lost = 0; if (!visit() && !(b.l && b.l.kind === 'shelf') && (T < 60 || Math.abs(b.y - T) > H + 500)) home(); } } else b.lost = 0;
 }
+function duck(b, more = 0) { if (window.duckBusy()) return false; const r = find('#duck').getBoundingClientRect(), y = b.y - scrollY; return r.width > 0 && b.x > r.left - b.r * .4 - more && b.x < r.right + b.r * .4 + more && y + b.r > r.top + 4 && y - b.r < r.bottom; }
 function mow(b) {
+  if (Math.hypot(b.vx, b.vy) > 200 && duck(b)) { if (window.duckHit('ball') === 'bounce') b.vx *= -.7; else b.vx *= .8; b.l = null; b.vy = -300; b.py = b.y; }
   const near = o => Math.hypot(o.x - b.x, o.y - b.y) < (o.r + b.r) * .92, slow = o => { const k = 1 - clamp(.09 * o.r * o.r / (b.r * b.r), .02, .2); b.vx *= k; b.vy *= k; };
   for (const m of [...men]) { const o = m.balls.find(near); if (!o) continue; iron.hits = (iron.hits || 0) + 1; crash(m, b.vx, b.vy - Math.abs(b.vx) * .22, m.balls.length > 1 ? pick([...RUDE, 'STRIKE.', 'SPARE ME.']) : '', b); slow(o); }
   for (const o of [...loose]) if (!o.iron && near(o)) { loose.splice(loose.indexOf(o), 1); shatter(o, b.vx * .8, b.vy - 60, b.x, b.y, 200); slow(o); }
@@ -196,7 +201,8 @@ function fly(b, dt) {                                          // returns false 
     if (Math.hypot(b.vx * .5, b.vy) > (b.fell ? rnd(360, 640) - b.r * 3 : 880 - b.r * 6)) { shatter(b, b.vx * .7, 0, b.x, y, clamp(b.vy * .3, 110, 300)); return false; }
     b.y = y - b.r + 2; b.vy = 0; b.l = l;
   }
-  for (const [q, act] of [['#duck', e => e.click()], ['#chair', () => window.chair(true)]]) if (v > 380) { const e = find(q), r = e.getBoundingClientRect(), y = b.y - scrollY; if (r.width && b.x > r.left && b.x < r.right && y > r.top && y < r.bottom && e.ariaPressed !== 'true') { act(e); shatter(b, b.vx * .2, b.vy * .2, b.x + b.vx / v * b.r, b.y + b.vy / v * b.r, 190); return false; } }
+  for (const [q, act] of [['#chair', () => window.chair(true)]]) if (v > 380) { const e = find(q), r = e.getBoundingClientRect(), y = b.y - scrollY; if (r.width && b.x > r.left && b.x < r.right && y > r.top && y < r.bottom && e.ariaPressed !== 'true') { act(e); shatter(b, b.vx * .2, b.vy * .2, b.x + b.vx / v * b.r, b.y + b.vy / v * b.r, 190); return false; } }
+  if (v > 200 && duck(b, 4)) { window.duckHit('snow'); shatter(b, b.vx * .3, b.vy * .2, b.x + b.vx / v * b.r, b.y + b.vy / v * b.r, 170); return false; }
   return b.y < T + H + EDGE + 200;
 }
 
@@ -237,11 +243,11 @@ function let_go() {
   const s = Math.min(1, 1700 / (v || 1)); b.vx *= s; b.vy *= s; if (b.l && b.vy < -120) b.l = null; b.py = b.y; loose.push(b);
 }
 let ate = false, finger = null, maybe = null;                    // maybe: a finger on card snow. Sideways rolls it, up or down scrolls the page
-addEventListener('mousedown', e => { ate = false; if (e.button === 0 && !e.target.closest('#mode,#mini') && grab(...here(e), false)) { ate = true; e.preventDefault(); } }, true);
-addEventListener('mousemove', e => { if (hand && finger === null) { hand.x = e.clientX; hand.y = e.clientY; if (!e.buttons) let_go(); } else if (running) root.classList.toggle('grab', !!what(...here(e), 5, false) && !e.target.closest?.('#mode,#mini')); });
+addEventListener('mousedown', e => { ate = false; if (e.button === 0 && !e.target.closest('#mode,#mini,#duck') && grab(...here(e), false)) { ate = true; e.preventDefault(); } }, true);
+addEventListener('mousemove', e => { if (hand && finger === null) { hand.x = e.clientX; hand.y = e.clientY; if (!e.buttons) let_go(); } else if (running) root.classList.toggle('grab', !!what(...here(e), 5, false) && !e.target.closest?.('#mode,#mini,#duck')); });
 addEventListener('mouseup', () => { if (finger === null) let_go(); });
 addEventListener('click', e => { if (ate && e.detail) { ate = false; e.preventDefault(); e.stopPropagation(); } }, true);
-addEventListener('touchstart', e => { const t = e.changedTouches[0]; maybe = null; if (e.touches.length !== 1 || !running || e.target.closest('#mode,#mini')) return; if (grab(...here(t), true)) { finger = t.identifier; e.preventDefault(); } else if (what(...here(t), 16, 'maybe')) maybe = [t.identifier, t.clientX, t.clientY]; }, { passive: false, capture: true });
+addEventListener('touchstart', e => { const t = e.changedTouches[0]; maybe = null; if (e.touches.length !== 1 || !running || e.target.closest('#mode,#mini,#duck')) return; if (grab(...here(t), true)) { finger = t.identifier; e.preventDefault(); } else if (what(...here(t), 16, 'maybe')) maybe = [t.identifier, t.clientX, t.clientY]; }, { passive: false, capture: true });
 addEventListener('touchmove', e => {
   if (maybe && e.touches.length === 1) { const t = e.touches[0], dx = Math.abs(t.clientX - maybe[1]), dy = Math.abs(t.clientY - maybe[2]); if (dx + dy > 2) { if (dx > dy * 1.2 && e.cancelable && grab(maybe[1], maybe[2] + scrollY, 'maybe')) finger = t.identifier; maybe = null; } else { e.preventDefault(); } }
   if (finger === null) return; e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === finger && hand) { hand.x = t.clientX; hand.y = t.clientY; } }, { passive: false });
@@ -306,7 +312,7 @@ function tick(dt) {
   seen = ledges.filter(l => { const r = place(l), v = r.width && r.bottom > -260 && r.top < H + 260; if (v) { if (clock - l.at > 1) { const q = Math.min(l.cap * .5, (clock - l.at) * .12); for (let i = 0; i < l.n; i++) l.h[i] += Math.max(0, Math.min(q, l.cap * .8 - l.h[i])); } l.at = clock; } return v; });
   const rolling = find('#roll'), rr = rolling.style.display === 'block' && rolling.getBoundingClientRect();
   for (const l of seen) { if (l.moved / dt > 420 && l.moved < 200 && l.el.getAnimations().length) { shed(l); for (const m of [...men]) if (m.l === l) crash(m, 0, -300); } settle(l, dt); }
-  const feet = find('#duck').getBoundingClientRect(), yard = seen.find(l => l.kind === 'ground'); if (yard) for (let i = Math.max(0, (feet.left + 12) / l_step(yard) | 0), e = Math.min(yard.n - 1, (feet.right - 12) / l_step(yard) | 0); i <= e; i++) yard.h[i] *= .8;
+  const feet = find('#duck').getBoundingClientRect(), yard = seen.find(l => l.kind === 'ground'); if (yard && feet.bottom + T > yard.y0 - 25) for (let i = Math.max(0, (feet.left + 12) / l_step(yard) | 0), e = Math.min(yard.n - 1, (feet.right - 12) / l_step(yard) | 0); i <= e; i++) yard.h[i] *= .8;
   const wind = storm ? 240 : 0, speed = storm ? 4 : 1;
   for (const f of flakes) {
     const x = f.x + Math.sin(clock * .7 + f.p) * 18, was = f.y; f.y += f.v * speed * dt; f.x += wind * dt; if (f.x > W + 20) f.x -= W + 40; let down = false;
@@ -339,6 +345,7 @@ function frame(t) {
   const dt = clamp((t - last) / 1000, .001, .033); last = t; tick(dt); draw(); requestAnimationFrame(frame);
 }
 window.letItSnow = () => { if (running) return; running = true; fit(); if (!ready) { ready = true; welcome(); document.fonts?.ready.then(() => running && fit()); addEventListener('load', () => running && fit()); } last = performance.now(); requestAnimationFrame(frame); };
+window.snowPuff = (x, y, n) => { for (let i = 0; i < n; i++) lump(x + rnd(-24, 24), y - rnd(0, 26), rnd(-210, 210), -rnd(80, 420), rnd(1.6, 4.2)); };
 window.blizzard = () => { storm = 7; };
 window.snowState = () => ({ iron, bits, men, loose, ledges, hand, lumps, flakes });
 })();
