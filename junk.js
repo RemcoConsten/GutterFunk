@@ -1,7 +1,11 @@
 // The normal website has no snow. It has junk: cans, melons, cones and a chair, with real physics. And a lane at the top.
 // Same idea as snow.js: page coordinates, one canvas that scrolls along. The physics are cannon-es, the same as in the game.
 (() => {
-const root = document.documentElement, c = document.querySelector('#junk'), g = c.getContext('2d');
+const root = document.documentElement, c = document.querySelector('#junk'), back = c.getContext('2d'); let g = back;
+// what you hold is drawn on a small canvas of its own, in front of everything
+const lift = document.createElement('canvas'), front = lift.getContext('2d'); lift.className = 'held-up'; lift.setAttribute('aria-hidden', 'true'); lift.width = lift.height = 320; document.body.append(lift);
+function up(x, y, paint) { lift.style.display = 'block'; lift.style.transform = `translate(${x - 80}px,${y - scrollY - 80}px)`; g = front; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320); g.setTransform(2, 0, 0, 2, (80 - x) * 2, (80 - y) * 2); paint(); g = back; }
+
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = a => a[Math.random() * a.length | 0];
 const S = 40, EDGE = 160, INK = '#120818', small = () => innerWidth < 760, k = () => small() ? .8 : 1;     // S: pixels per physics metre
 let C, world, ledges = [], things = [], bits = [], hand = null, running = false, W = 0, H = 0, T = 0, dpr = 1, last = 0, clock = 0, next = 6, over = 0;
@@ -160,7 +164,7 @@ function shine(t, r) { g.save(); g.rotate(-A(t)); const f = g.createRadialGradie
 function draw() {
   const top = clamp(T - EDGE, 0, Math.max(0, document.body.offsetHeight - H - EDGE * 2)); c.style.transform = `translateY(${top}px)`; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(dpr, 0, 0, dpr, 0, -top * dpr);
   g.strokeStyle = INK; g.lineJoin = g.lineCap = 'round'; const show = t => { const x = X(t), y = Y(t); if (y < top - 60 || y > top + H + EDGE * 2 + 60) return; g.save(); g.translate(x, y); g.rotate(A(t)); g.scale(t.z, t.z); if (t.flat) { const f = t.flat > .6 ? 1 : t.flat / .6 * Math.cos((.6 - t.flat) * 22); g.translate(0, 10); g.scale(1 + .45 * f, 1 - .68 * f); g.translate(0, -10); } g.lineWidth = 1.9 / t.z; DRAW[t.kind](t); g.restore(); };
-  things.forEach(t => t !== hand?.t && show(t)); if (hand) show(hand.t);
+  things.forEach(t => t !== hand?.t && show(t)); if (hand) up(X(hand.t), Y(hand.t), () => { g.strokeStyle = INK; g.lineJoin = g.lineCap = 'round'; show(hand.t); }); else lift.style.display = 'none';
   for (const p of bits) { g.save(); g.translate(p.x, p.y); if (p.w) { g.rotate(p.a); g.lineWidth = 1.9; g.fillStyle = '#ff4f5e'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, p.r, 0, p.w); g.closePath(); g.fill(); g.strokeStyle = '#2f9e44'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, p.r - 1.5, 0, p.w); g.stroke(); g.strokeStyle = INK; g.lineWidth = 1.7; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, p.r, 0, p.w); g.closePath(); g.stroke(); disc(p.r * .5, p.r * .2, 1.2, INK); disc(p.r * .55, p.r * .42, 1.2, INK); } else if (p.star) { g.rotate(p.a); g.fillStyle = p.col; g.lineWidth = 1.6; g.beginPath(); for (let i = 0; i < 10; i++) { const q = p.r * (i % 2 ? .48 : 1.15), a = i * Math.PI / 5; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.stroke(); g.fill(); } else if (p.note) { g.font = '26px sans-serif'; g.lineWidth = 4; g.strokeText(p.note, 0, 0); g.fillStyle = p.col; g.fillText(p.note, 0, 0); } else disc(0, 0, p.r, p.col || '#ff4f5e'); g.restore(); }
 }
 
@@ -184,7 +188,7 @@ function tick(dt) {
   visit(dt); peck(dt); referee(dt); next -= dt; if (next < 0) { next = rnd(4, 8); if (T > H * .7 && things.length < 48) add(pick(['can', 'can', 'pin', 'melon', 'duck', 'cone', 'can']), rnd(.06, .94) * W, T - 40, rnd(-1, 1)); }
 }
 function frame(t) {
-  if (root.classList.contains('xmas')) { running = false; free(); root.classList.remove('grab'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); c.style.transform = ''; return; }
+  if (root.classList.contains('xmas')) { running = false; lift.style.display = 'none'; free(); root.classList.remove('grab'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); c.style.transform = ''; return; }
   const dt = clamp((t - last) / 1000, .001, .033); last = t; tick(dt); draw(); requestAnimationFrame(frame);
 }
 let loading = false;

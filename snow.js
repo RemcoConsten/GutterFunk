@@ -1,8 +1,12 @@
 // The snow on the Christmas card. It lands on things, piles up, rolls into balls and stacks into snowmen.
 // Everything lives in page coordinates, on one canvas that is a bit taller than the screen, so it scrolls along with the page.
 (() => {
-const root = document.documentElement, c = document.querySelector('#snow'), g = c.getContext('2d'), find = q => document.querySelector(q);
+const root = document.documentElement, c = document.querySelector('#snow'), back = c.getContext('2d'), find = q => document.querySelector(q);
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let g = back;
+// what you hold is drawn on a small canvas of its own, in front of everything
+const lift = document.createElement('canvas'), front = lift.getContext('2d'); lift.className = 'held-up'; lift.setAttribute('aria-hidden', 'true'); lift.width = lift.height = 320; document.body.append(lift);
+function up(x, y, paint) { lift.style.display = 'block'; lift.style.transform = `translate(${x - 80}px,${y - scrollY - 80}px)`; g = front; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 320); g.setTransform(2, 0, 0, 2, (80 - x) * 2, (80 - y) * 2); paint(); g = back; }
 const INK = '#0a1230', COL = 4, G = 1900, EDGE = 160;
 const flakes = [], lumps = [], loose = [], men = [];          // falling snow, clumps, balls on the move, balls and snowmen standing still
 let ledges = [], seen = [], W = 0, H = 0, T = 0, dpr = 1, hand = null, running = false, last = 0, clock = 0, storm = 0, ready = false, grabbed = false;
@@ -12,11 +16,9 @@ const pick = a => a[Math.random() * a.length | 0];
 
 // ---- where snow can lie ----
 function ledge(el, kind, cap) {
-  const inset = el.matches('.bits .card') ? 112 : 0;             // the big numbers stay free
-  const tag = matchMedia('(hover:none)').matches ? el.querySelector('.hit') : null, end = tag ? tag.offsetWidth - 4 : 0;   // on phones the PLAY THIS label is always there
-  const n = Math.max(6, Math.round((el.offsetWidth - inset - end) / COL)), h = new Float32Array(n), a = rnd(0, 6), b = rnd(0, 6);
+  const n = Math.max(6, Math.round(el.offsetWidth / COL)), h = new Float32Array(n), a = rnd(0, 6), b = rnd(0, 6);
   for (let i = 0; i < n; i++) h[i] = cap * (.42 + .13 * Math.sin(i * .06 + a) + .08 * Math.sin(i * .17 + b)) * (kind ? 1 : Math.min(1, i / 5, (n - 1 - i) / 5));
-  return { el, kind, inset, end, cap, h, n, x0: 0, y0: 0, w: 1, k: 0, cx: 0, cy: 0, at: clock };
+  return { el, kind, cap, h, n, x0: 0, y0: 0, w: 1, k: 0, cx: 0, cy: 0, at: clock };
 }
 function survey() {                                            // on load and after a resize
   const old = new Map(ledges.map(l => [l.el, l]));
@@ -38,8 +40,6 @@ function place(l) {                                            // the top edge o
   const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2 + y, w = l.el.offsetWidth / 2, h = l.el.offsetHeight / 2;
   const ax = cx - m.a * w - m.c * h, ay = cy - m.b * w - m.d * h, bx = cx + m.a * w - m.c * h, by = cy + m.b * w - m.d * h;
   l.x0 = ax; l.y0 = ay; l.w = Math.max(1, bx - ax); l.k = (by - ay) / l.w;
-  if (l.inset) { const q = l.w * l.inset / l.el.offsetWidth; l.x0 += q; l.y0 += q * l.k; l.w -= q; }
-  if (l.end) l.w -= l.w * l.end / l.el.offsetWidth;
   l.moved = Math.hypot(cx - l.cx, cy - l.cy); l.cx = cx; l.cy = cy;
   return r;
 }
@@ -334,7 +334,7 @@ function draw() {
   men.forEach(m => seen.includes(m.l) && man(m)); seen.forEach(drift); bits.forEach(rubble);
   g.fillStyle = '#fff'; g.globalAlpha = .75; g.beginPath(); for (const f of flakes) { const x = f.x + Math.sin(clock * .7 + f.p) * 18; g.moveTo(x + f.r, f.y); g.arc(x, f.y, f.r, 0, 7); } g.fill(); g.globalAlpha = 1;
   g.beginPath(); for (const p of lumps) { g.moveTo(p.x + p.r, p.y); g.arc(p.x, p.y, p.r, 0, 7); } thin(17); g.stroke(); g.fill();
-  loose.forEach(b => b.iron ? bowler(b) : ball(b)); if (hand) hand.b.iron ? bowler(hand.b) : ball(hand.b, hand.b.r > maxBall() * .84 ? Math.sin(clock * 70) * 1.8 : 0);
+  loose.forEach(b => b.iron ? bowler(b) : ball(b)); if (hand) up(hand.b.x, hand.b.y, () => hand.b.iron ? bowler(hand.b) : ball(hand.b, hand.b.r > maxBall() * .84 ? Math.sin(clock * 70) * 1.8 : 0)); else lift.style.display = 'none';
 }
 function welcome() {                                           // one ball to start with, and an example if there is room
   const l = ledges.find(q => q.kind === 'shelf'); if (!l) return; place(l); const put = (u, rs) => { const m = { l, u, balls: rs.map(r => ({ x: 0, y: 0, r, a: 0, vx: 0, vy: 0 })), sway: 0, doom: 0 }; pose(m); men.push(m); };
@@ -343,7 +343,7 @@ function welcome() {                                           // one ball to st
   setTimeout(() => { const b = men[0]?.balls[0]; if (running && !keep('gf-snowmen') && b && men[0].balls.length === 1 && scrollY < 60) say('ROLL THE SNOW TOO', b.x, b.y - b.r, 4200); }, 14000);
 }
 function frame(t) {
-  if (!root.classList.contains('xmas')) { running = false; if (hand) let_go(); root.classList.remove('grab'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); c.style.transform = ''; return; }
+  if (!root.classList.contains('xmas')) { running = false; lift.style.display = 'none'; if (hand) let_go(); root.classList.remove('grab'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); c.style.transform = ''; return; }
   const dt = clamp((t - last) / 1000, .001, .033); last = t; tick(dt); draw(); requestAnimationFrame(frame);
 }
 window.letItSnow = () => { if (running) return; running = true; fit(); if (!ready) { ready = true; welcome(); document.fonts?.ready.then(() => running && fit()); addEventListener('load', () => running && fit()); } last = performance.now(); requestAnimationFrame(frame); };
