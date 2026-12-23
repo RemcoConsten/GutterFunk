@@ -267,6 +267,7 @@ const [PIN_CG, PIN_IXX, PIN_IYY] = (() => {
 })();
 
 /* ---------- renderer ---------- */
+if (!document.createElement('canvas').getContext('webgl2')) { clearInterval(window.bootTalk); const p = $('bt'); p.style.cssText = 'max-width:min(560px,86vw);text-align:center;line-height:1.35'; p.textContent = 'THIS BROWSER CANNOT SHOW 3D RIGHT NOW. TRY CHROME, EDGE, FIREFOX OR SAFARI, OR TURN ON HARDWARE ACCELERATION. THE CHAIR WILL WAIT.'; throw Error('no WebGL 2'); }
 const renderer = new T.WebGLRenderer({ canvas: $('c'), powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
