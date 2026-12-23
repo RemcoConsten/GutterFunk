@@ -14,7 +14,7 @@ p.on('console', m => { if (said.length < 12) said.push(m.type() + ': ' + m.text(
 p.on('pageerror', e => errors.push(e.message));
 p.on('request', r => { if (/^https?:/.test(r.url())) outside.push(r.url()); });
 await p.route(/^https?:/, r => r.abort());
-await p.addInitScript(() => { try { localStorage.setItem('gf-pic', 'LOW'); } catch { /* fine */ } });
+await p.addInitScript(() => { try { localStorage.setItem('gf-pic', 'LOW'); localStorage.setItem('gf-tour', '1'); } catch { /* fine */ } });
 await p.goto(file + '?lane=ICE&go=turf');
 const step = async (what, fn, ms) => { const t = Date.now(); await p.waitForFunction(fn, null, { timeout: ms, polling: 500 }); console.log(what, Math.round((Date.now() - t) / 1000) + 's'); };
 const see = s => p.evaluate(s);

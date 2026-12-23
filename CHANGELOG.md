@@ -3,7 +3,7 @@
 ## 1.0.0-rc.2, 23 December 2026
 
 **New**
-- Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want to post. Kevin and the other rivals are already on it, but you only see their names once you have met them
+- Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want your score on it. Kevin and the other rivals are already on it, but you only see their names once you have met them
 - Share your score with a friend
 - A new main menu: three picture cards, and then one window with your name, the lanes as pictures, and START. There is also a page that explains how to play
 - Every button now says what it does and is always in sight: full screen, sound, balls, display, restart and leave. The game waits while a window is open. Click next to a window to close it
@@ -18,6 +18,13 @@
 - The website also hides more things that should not be there. Some need a keyboard, some need patience
 
 **Better**
+- The steps of a throw are numbered above the bars, and the one you are doing lights up. The right mouse button now curves the ball
+- Everything explains itself: point at a card or at something on the lane (tap it on a phone) to read what it does. On a phone you tap a card once to read it and again to use it. An active power-up or power-down stays on screen
+- Saving your score and telling a friend are now two clearly different buttons
+- Almost 200 random names, most of them from films that deserve better. No repeats until you have seen them all
+- START stays in view in a low window
+- A short walkthrough in your first match shows what is what. You see it once, and How to play brings it back. Power-ups wiggle until you have played one
+- The REMOTE card steers gently now, stops when you let go, and shows that you are steering
 - Full screen works both ways. The installed app used to be stuck in it on a Mac, where Esc did nothing
 - Restart and Leave ask first, so one wrong tap no longer costs you a match
 - The first rivals are easier. Kevin said he had no skill, and now it is true

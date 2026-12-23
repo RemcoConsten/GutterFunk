@@ -167,6 +167,16 @@ body.intro #btns{visibility:visible;position:fixed;right:max(12px,env(safe-area-
 @media(max-width:820px) and (orientation:portrait){#title #pick{flex-direction:column;gap:11px;align-items:center}#title #pick button,#title #pick button:nth-child(2){display:grid;grid-template-columns:118px 1fr;grid-template-rows:auto 1fr;width:min(92vw,420px);padding:0;text-align:left;font-size:15px;box-shadow:5px 5px 0 var(--ink)}#pick i{grid-row:1/3;aspect-ratio:auto;border-right:4px solid var(--ink)}#pick strong{font-size:25px;padding:4px 11px 5px;border-width:0 0 4px;margin:0}#pick span{padding:7px 11px 8px}#more{gap:8px 9px}#more button{font-size:15px;min-height:38px;padding:5px 11px}#title{gap:14px!important}#title #logo2{max-height:25vh;width:min(66vw,300px)}#setup .box{padding:10px 12px 14px}#names .ln{gap:8px}#names label{font-size:17px}#lanes{gap:7px}#lanes button{width:78px;font-size:12px}#lanes i{font-size:30px;margin-bottom:4px}.opt{font-size:14px;margin:11px 0}.opt button{font-size:15px;white-space:nowrap}#whom{font-size:16px;margin-bottom:9px}#setup h3{margin:10px 0 6px;font-size:19px}#go_{font-size:28px;padding:6px 36px}.how:not(#menu){grid-template-columns:1fr}.how dl{font-size:15px}.how h3{font-size:20px}}
 @media(max-height:500px){#title{gap:6px!important}#title #logo2{max-height:26vh}#title #by{position:absolute!important;left:14px!important;right:auto!important;top:14px!important;text-align:left!important}#title #pick{gap:12px}#title #pick button,#title #pick button:nth-child(2){width:min(29vw,230px);font-size:12px;padding-bottom:6px;box-shadow:5px 5px 0 var(--ink)}#pick i{aspect-ratio:auto;height:17vh}#pick strong{font-size:20px;padding:2px 4px 4px;border-width:4px 0;margin-bottom:5px;-webkit-text-stroke-width:5px}#more button{font-size:13px;min-height:32px;padding:3px 10px}#more{gap:6px 9px}#setup .box{padding:7px 14px 9px}#setup h2{font-size:25px;margin-bottom:2px}#whom{font-size:14px;margin-bottom:5px}#setup h3{display:none}#names label{flex-direction:row;align-items:center;font-size:14px;gap:6px}#names .ln{align-items:center}#names input{width:170px!important;font-size:16px;padding:1px 28px 1px 8px;background-size:16px}#names button{font-size:13px;min-height:30px;padding:3px 9px}#lanes{margin-top:9px;gap:7px;flex-wrap:nowrap}#lanes button{width:84px;font-size:11px;padding-bottom:3px}#lanes i{aspect-ratio:auto;height:52px;font-size:26px;margin-bottom:3px}.opt{margin:8px 0;font-size:13px}.opt button{font-size:13px;min-height:30px;padding:3px 9px}#go_{font-size:22px;padding:3px 34px;min-height:36px}#no_{font-size:16px;min-height:36px;padding:3px 14px}.how dl{font-size:14px;gap:4px 8px}.how h3{font-size:18px}}
 @media(min-width:900px) and (max-height:800px) and (min-height:501px){#title{gap:14px!important}#title #logo2{max-height:31vh}#title #pick button{width:min(26vw,258px);font-size:16px}#pick strong{font-size:29px;padding:4px 4px 6px;margin-bottom:7px}}
+#helm{left:50%;bottom:168px;translate:-50% 0;display:none;align-items:center;gap:12px;color:var(--yel);font-size:38px;line-height:1;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}#helm.on{display:flex}#helm p{position:relative;margin:0;width:min(46vw,300px);height:42px;background:var(--cy,#12d8f5);border:5px solid var(--ink);display:grid;place-items:center}#helm b{font-weight:400;font-size:24px;color:#fff;-webkit-text-stroke:5px var(--ink)}#helm i{position:absolute;left:50%;top:-9px;bottom:-9px;width:12px;margin-left:-8px;background:var(--mag);border:3px solid var(--ink)}
+#hand.new button{animation:lookie 1.5s ease-in-out infinite}#hand.new button:nth-child(2){animation-delay:.15s}#hand.new button:nth-child(3){animation-delay:.3s}@keyframes lookie{0%,55%,100%{rotate:0deg;translate:0 0}65%{rotate:-6deg;translate:0 -9px}78%{rotate:5deg;translate:0 -9px}90%{rotate:-2deg;translate:0 0}}
+#tour{inset:0;display:none;pointer-events:auto;z-index:8}#tour.on{display:block}#spot{position:absolute;border:6px solid var(--yel);box-shadow:0 0 0 200vmax #120818c7,0 0 0 5px var(--ink);transition:all .3s;pointer-events:none}#tip{position:absolute;width:min(400px,92vw);background:var(--yel);border:6px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:12px 18px 16px;color:var(--ink);text-align:left}#tip small{font-size:15px}#tip h2{font-weight:400;font-size:34px;line-height:1;margin:2px 0 8px;color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}#tip p{white-space:pre-line;margin:0 0 13px;font-size:20px;line-height:1.18}#tip div{display:flex;gap:12px}#t_go{background:var(--mag);color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;font-size:23px}#t_no{background:#fff}
+@media(max-width:820px),(max-height:500px){#tip{padding:9px 13px 12px;width:min(330px,88vw)}#tip h2{font-size:25px}#tip p{font-size:16px;margin-bottom:9px}#t_go{font-size:18px}#helm{bottom:200px}}@media(max-height:500px){#helm{bottom:96px}}
+#step.row,body.xmas #step.row{background:none;border:0;box-shadow:none;padding:0;display:flex;gap:5px;width:100%;transform:none;letter-spacing:0;-webkit-text-stroke:0}#step.row span{flex:1 1 0;display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;text-align:left;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 6px}#step.row i{grid-row:1/3;font-style:normal;font-size:25px;line-height:1}#step.row b{font-weight:400;font-size:18px;line-height:1}#step.row small{font-size:11.5px;line-height:1.05}#step.row span.on{background:var(--yel)}
+#panel{width:min(520px,94vw)}@media(max-width:820px),(max-height:500px){#step.row b{font-size:14px}#step.row small{font-size:10px}#step.row i{font-size:20px}#step.row span{padding:2px 5px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}}
+#setup .rw.big{position:sticky;bottom:-1px;z-index:2;background:var(--yel);margin:0 -10px;padding:8px 10px 10px;box-shadow:0 -10px 10px -4px var(--yel)}
+#about{position:fixed;z-index:30;left:0;top:0;width:max-content;max-width:min(250px,80vw);background:#fff;color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:8px 12px 9px;font-size:15px;line-height:1.15;-webkit-text-stroke:0;pointer-events:none;visibility:hidden}#about.on{visibility:visible}#about b{display:block;font-weight:400;font-size:21px;line-height:1.1}#about i{display:block;font-style:normal;margin-top:6px;color:#d0006a}
+#hand button.asked{outline:4px solid #fff;outline-offset:3px}
+#now{border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 11px 8px;margin-bottom:10px;background:var(--lime);color:var(--ink);line-height:1.1}#now.bad{background:#2a1740;color:#fff}#side #now small{color:inherit;-webkit-text-stroke:0}#now b{display:block;font-weight:400;font-size:20px}@media(max-width:1179px){#now{font-size:12px;padding:4px 8px 5px;margin-bottom:6px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}#side #now small{font-size:11px}#now b{font-size:15px}}
 #look{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;text-align:left;margin-bottom:16px;font-size:18px;line-height:1.1}#look button{min-width:172px}#look span{padding-left:2px}#pause:not(.d) #look,#pause.d #todo{display:none!important}#pause.d{background:#1a0b2e59}#pause.d .box{width:min(560px,94vw)}#sheet .todo{max-width:520px;margin:0 auto 12px;font-size:18px}.todo div{position:relative;background:#fff;border:3px solid var(--ink);margin-bottom:6px;padding:7px 12px;display:flex;justify-content:space-between;gap:8px;overflow:hidden;text-align:left}.todo i{position:absolute;left:0;top:0;bottom:0;background:#12d8f577}.todo span,.todo b{position:relative;font-weight:400;line-height:1.1}.todo small{display:none}
 @media(min-width:1180px){#btns{gap:7px!important}#btns button{font-size:16px;min-height:36px;padding:4px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}#toasts,#toasts:not(.x){top:284px!important}#pause.d{place-items:start end;padding:14px 190px 0 0}}
 @media(max-width:1179px){#btns,#btns.x{flex-wrap:nowrap!important;gap:4px!important;max-width:none!important}#btns button{flex-direction:column;justify-content:center;gap:1px!important;width:46px;min-height:44px!important;padding:2px 0!important;font-size:11px!important;letter-spacing:0;border-width:3px;box-shadow:3px 3px 0 var(--ink)}#btns b{display:none}#btns svg{width:19px;height:19px}}
@@ -236,15 +246,17 @@ const T_=document.getElementById('bt'),L=['OILING THE LANE','COUNTING THE PINS. 
 <div class="hud" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="hud" id="drips"></div>
 <div class="hud" id="stamp"></div>
-<div class="hud" id="side"><div id="evt" hidden></div><div id="job" hidden></div><div id="quests"></div></div><div class="hud" id="hand"></div><div class="hud" id="toasts"></div>
+<div class="hud" id="about"></div><div class="hud" id="side"><div id="now" hidden></div><div id="evt" hidden></div><div id="job" hidden></div><div id="quests"></div></div><div class="hud" id="hand"></div><div class="hud" id="toasts"></div>
 <div class="hud" id="pause"><div class="box"><h2>TIME OUT</h2><div id="todo"></div><div id="look"><button id="xm">CHRISTMAS: OFF</button><span>Snow, other songs, and Santa lost his chair</span><button id="ray">RAYS: OFF</button><span>Real reflections. Your graphics card will notice</span><button id="pic">PIC: AUTO</button><span>Lower it if the game stutters</span></div><div class="rw big"><button id="on_">BACK TO THE LANE</button></div></div></div>
 <div class="hud" id="menu"></div>
+<div class="hud" id="helm"><span>&#9664;</span><p><b>STEER</b><i></i></p><span>&#9654;</span></div>
+<div class="hud" id="tour"><div id="spot"></div><div id="tip"><small></small><h2></h2><p></p><div><button id="t_go" type="button">NEXT</button><button id="t_no" type="button">SKIP</button></div></div></div>
 <div class="hud" id="sub"></div>
 <div class="hud" id="ad"><b>AD BREAK</b><span></span></div>
 <div class="hud" id="title"><canvas id="logo2" width="1280" height="880"></canvas><div id="pick"><button data-n="turf" type="button"><i class="t-turf"></i><strong>TURF WAR</strong><span id="d_turf">Beat 8 rivals, one by one</span></button><button data-n="dare" type="button"><i class="t-dares"></i><strong>DARES</strong><span id="d_dare">43 short challenges</span></button><button data-n="duel" type="button"><i class="t-duel"></i><strong>2 PLAYERS</strong><span id="d_duel">One screen, taking turns</span></button></div><p id="next" hidden></p><div id="more"><button id="lock" type="button">SHOP</button><button id="brd" type="button" hidden>LEADERBOARD</button><button id="how" type="button">HOW TO PLAY</button><button id="wipe_" type="button">START OVER</button><button id="place" type="button" hidden></button><button id="pic2" type="button" hidden></button></div><p id="by">A GAME BY <b>REMCO CONSTEN</b><small>CODE BY CLAUDE OPUS 5.6, WHICH HAS NEVER HELD A BOWLING BALL. IT SHOWS.</small></p></div>
 <div class="hud" id="setup"><div class="box"><h2></h2><p id="whom"></p><div id="names"><div class="ln"><label for="p1"><u>YOUR NAME</u><input id="p1" maxlength="16" spellcheck="false" autocomplete="off" placeholder="TYPE IT HERE"></label><label for="p2" id="l2"><u>PLAYER 2</u><input id="p2" maxlength="16" spellcheck="false" autocomplete="off" placeholder="TYPE IT HERE"></label><button id="dice" type="button">RANDOM</button></div></div><h3>WHERE?</h3><div id="lanes" role="radiogroup" aria-label="Lane"></div><div class="opt"><button id="chaos" type="button">CHAOS: ON</button><span>Furniture, weather and ducks in the way. Off is plain bowling</span></div><div class="rw big"><button id="go_" type="button">START</button><button id="no_" type="button">BACK</button></div></div></div>
 <div class="hud" id="splash"><div id="sp"><div class="burst"></div><div class="word"></div></div></div>
-<div class="hud" id="over"><div id="card"><h1 id="fin"></h1><p id="rank"></p><div id="tally"></div><div id="lbrow" hidden><span></span><button id="post" type="button">POST MY SCORE</button><button id="tell" type="button">SHARE</button></div><ul id="facts"></ul><button id="again">RUN IT BACK</button> <button id="home">MAIN MENU</button><p id="by2">GUTTER FUNK, BY REMCO CONSTEN</p></div></div>
+<div class="hud" id="over"><div id="card"><h1 id="fin"></h1><p id="rank"></p><div id="tally"></div><div id="lbrow" hidden><span></span><button id="post" type="button">PUT ME ON THE LEADERBOARD</button><button id="tell" type="button">TELL A FRIEND</button></div><ul id="facts"></ul><button id="again">RUN IT BACK</button> <button id="home">MAIN MENU</button><p id="by2">GUTTER FUNK, BY REMCO CONSTEN</p></div></div>
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
@@ -2279,8 +2291,8 @@ const SIGNS = ['REMCO CONSTEN', 'CONSTEN LANES','BOWL RUNNER', 'THE PINTRIX', 'A
 let state = 'aim', timer = 0, still = 0, aimX = 0, phase = 'READY', slow = 0, shake = 0, punch = 0, streak = 0;
 let frames, cur, freshRack, fullNext, entered, camCut = false, armed = false, clean = null;
 let players = [{ frames: Array.from({ length: 10 }, () => []) }], pi = 0, mode2 = false, throwsAll = 0, aimClock = 0;
-const PCOL = ['#ff5aa8', '#ff9a1f'], SILLY = ['CAPTAIN GUTTER', 'BOWLY McBOWLFACE', 'SIR SPINS-A-LOT', 'THE THUMB', 'PIN DIESEL', 'LORD OF THE PINS', 'BALL CAPONE', 'NOODLE ARM', 'AUNTIE STRIKE', 'OIL SLICK RICK', 'SPLITNEY SPEARS', 'BIG LANE ENERGY', 'KEVIN', 'OBI-WAN KEGLER', 'DISCO DUCK', 'GRANDMA HOOK', 'MR. ALMOST', 'THE WOBBLER'];
-const pname = i => ($('p' + (i + 1)).value || any(...SILLY)).toUpperCase().slice(0, 16), reroll = () => { const l = [...SILLY].sort(() => Math.random() - 0.5); const a = l.find(n => !RIVALS.some(q => q[0] === n)); $('p1').value = a; $('p2').value = l.find(n => n !== a); }; let named = false; for (const id of ['p1', 'p2']) $(id).addEventListener('input', () => { named = true; });
+const PCOL = ['#ff5aa8', '#ff9a1f'], SILLY = ["PIN SOLO", "CHEWBOWLA", "DARTH GUTTER", "LUKE LANEWALKER", "JABBA THE PUTT", "BOBA FRAME", "PRINCESS LANEA", "YODA BEST BOWLER", "KYLO PIN", "R2 PIN2", "PIN DIESEL", "OBI-WAN KEGLER", "LORD OF THE PINS", "GANDALF THE LANE", "FRODO BOWLINS", "SAMWISE GUTTER", "BILBO BOWLINS", "LEGO LANE", "SAUROLL", "HARRY SPLITTER", "RON SPARESLEY", "DUMBLEROLL", "LORD BOWLDEMORT", "PROFESSOR SPARE", "THE PINFATHER", "DON CURVEONE", "SCARLANE", "BALLFELLAS", "PULP PINCTION", "MIA BOWLLACE", "KILL BOWL", "RESERVOIR DUCKS", "THE PINMINATOR", "ROBOBOWL", "ROLL RECALL", "PINDIANA JONES", "INDY THE BOULDER", "JAWS OF THE LANE", "JURASSIC SPARK", "T-REX SHORT ARMS", "E.T. PHONE LANE", "MARTY McROLL", "DOC BROWN BALL", "88 MILES AN HOUR", "GHOSTBOWLERS", "SLIMER ON LANE 3", "STRIKE CLUB", "TYLER DURBOWL", "FORREST PUMP", "RUN BALL RUN", "THE GREEN LANE", "SHAWSHANK SPARE", "NEO PINS", "AGENT SPLIT", "THE JOKER BALL", "BANE OF THE LANE", "CATWOMAN'S BALL", "IRON PIN", "THE INCREDIBOWL", "CAPTAIN MARBLE", "BLACK PANTHERPIN", "SPIDER-PIN", "DOCTOR STRIKE", "GROOT ROLLS", "THANOS SNAPS", "WONDER BOWLER", "AQUALANE", "DEADPIN", "WOLVERSPIN", "JAMES BOWLED", "DR. NO STRIKE", "GOLDSPINNER", "BOWLFINGER", "PINGALORE", "TOP PIN", "MAVERICK SPIN", "DIE HARD PIN", "JOHN McLANE", "YIPPEE KI ROLL", "LETHAL LANE", "MAD MAX SPEED", "FURIOSA SPIN", "ROLLO CREED", "ROCKY BOWLBOA", "APOLLO SPARE", "RIPLEY'S SPIN", "BLADE ROLLER", "2001 A SPARE", "HAL 9 PINS", "INTERSTRIKE", "INCEPTION BALL", "THE PINFLUENCE", "TITANIC GUTTER", "JACK ON THE DOOR", "GLADIBOWLER", "BRAVEHEARTBALL", "TROY STRIKE", "THE LION PIN", "BALLRIEL", "FINDING PINMO", "TOY SPLITTER", "BUZZ LIGHTPIN", "WALL-E BALL", "SHREKKED PINS", "DONKEY IN LANE 4", "KUNG FU PINDA", "DESPICABALL ME", "HOME A-LANE", "WET BANDIT", "THE GRINCH ROLL", "GREMLIN AFTER 12", "EDWARD ROLLHANDS", "BEETLEBOWL", "WILLY WONKABALL", "THE SPINNING", "HERE'S JOHNNY", "HANNIBOWL", "PSYCHO SPIN", "GUTTERCLOWN", "SCREAM AND THROW", "AUSTIN PINPOWERS", "DR. EVIL SPIN", "WAYNE'S LANE", "PARTY ON GARTH", "DUMB AND DUMBALL", "THE BOWLFRIENDS", "LEGALLY BOWLED", "MEAN CURLS", "THE NOTEBALL", "DIRTY SPINNING", "GREASED LANE", "SISTER STRIKE", "KARATE SKID", "BRUCE LEE LANE", "JACK SPARE-O", "AVATURN", "PANDORA'S BALL", "MR. BEAN BALL", "MONTY PINTHON", "AMELIE POULANE", "LEON THE BOWLER", "OPPENSPINNER", "BARBOWL", "KEN CAN'T BOWL", "DUNE BOWL", "JOHN LICK", "JOHN SPIKE", "CASTAWAY WILSON", "CAPTAIN GUTTER", "BOWLY McBOWLFACE", "SIR SPINS-A-LOT", "THE THUMB", "BALL CAPONE", "NOODLE ARM", "AUNTIE STRIKE", "OIL SLICK RICK", "SPLITNEY SPEARS", "BIG LANE ENERGY", "DISCO DUCK", "GRANDMA HOOK", "MR. ALMOST", "THE WOBBLER", "THE LANEBOWSKI", "THE DUDE ABOWLS", "FAST & CURVIOUS", "MY PRECIOUS BALL", "TONY MONTASPIN", "JACKIE BROLL", "SARAH CONCURVE", "BOWL TO THE '80S", "THE SPARE KNIGHT", "THOR ODDSPIN", "GUARDIAN OF PINS", "MISSION SPLIT", "PINDATOR", "GET TO DA GUTTER", "SILENCE OF PINS", "RON BOWLGUNDY", "WAX ON BALL OFF", "PIRATE OF PINS", "BRIAN OF SPIN", "SPICE MUST ROLL", "GUTTER KID", "HOLY GRAIL BALL", "ACE VENTURNA", "THE TRUMAN ROLL", "PINOCCHI-ROLL", "ALADDIN SPARE", "HAKUNA MACURVEA", "JUMANJI BALL", "THE GOONIE LANE", "KARATE PIN", "COOL HAND SPIN", "TAXI ROLLER", "RAGING BOWL", "CITIZEN LANE", "CASABLANCURVE", "LA LA LANE", "ZOOLANDER SPIN"];
+const pname = i => ($('p' + (i + 1)).value || any(...SILLY)).toUpperCase().slice(0, 16), nameBag = [], nextName = () => { if (!nameBag.length) nameBag.push(...SILLY.filter(n => !RIVALS.some(q => q[0] === n)).sort(() => Math.random() - 0.5)); return nameBag.pop(); }, reroll = () => { $('p1').value = nextName(); $('p2').value = nextName(); }; let named = false; for (const id of ['p1', 'p2']) $(id).addEventListener('input', () => { named = true; });
 const rideA0 = new T.Vector3();
 let oddity = null, oddT = 0, oddWait = 0, dark = 0, flip = false;
 const cx = e => flip ? innerWidth - e.clientX : e.clientX, V3 = (x, y, z) => new T.Vector3(x, y, z);
@@ -2603,16 +2615,48 @@ function earn(n, why) { const a = rankOf(SV.life); SV.cans += n; SV.life += n; k
 // ---- cards. on() runs when played, the rest is read by the physics below
 const POWERS = { triple: ['TRIPLE', 'Three balls at once', MAG], heavy: ['WRECKER', 'A ball that weighs a ton', ORG], bumpers: ['BUMPERS', 'The gutter is closed', LIME], steer: ['REMOTE', 'Steer it while it rolls', CY], turbo: ['TURBO', 'Far too fast', ORG], quake: ['QUAKE', 'Shakes the leftovers down', YEL], homing: ['HOMING', 'Finds the pocket by itself', CY], bomb: ['BOOM BALL', 'Explodes on contact', MAG], again: ['DO-OVER', 'Under 7 pins? Never happened', LIME], light: ['FOAM PINS', 'Pins weigh nothing', YEL], magnet: ['CAN MAGNET', 'Grabs every can on the lane', LIME] };
 const NASTY = { soap: ['SOAP BALL', 'No grip, no hook'], feather: ['FEATHER', 'The ball weighs nothing'], lead: ['LEAD PINS', 'Pins got heavy'], blind: ['NO ARROW', 'Aim from memory'], wobble: ['WOBBLE', 'Your aim will not sit still'], frantic: ['FRANTIC', 'The power meter panics'], fog: ['LIGHTS OUT', 'Somebody hit the switch'], mirror: ['MIRROR', 'Left is right now'], wind: ['CROSSWIND', 'It pushes. Lean into it'], sticky: ['STICKY', 'Top speed: slow'] };
+const TELL = {
+  triple: 'You throw three balls next to each other. Two of them are not very good, but they mean well.', heavy: 'Your ball weighs nearly three times as much. It hits the pins and just keeps walking.', bumpers: 'The gutters are closed for this throw. Nobody has to know.', steer: 'After the throw, move your mouse, finger or arrow keys left and right to steer the ball.', turbo: 'Your ball leaves at 65 km/h, however hard you throw. Just aim.', quake: 'After your throw the floor shakes, and pins that are still standing may fall over.', homing: 'After a few metres the ball turns to the best spot by itself. You take the credit.', bomb: 'The ball explodes when it hits the first pin.', again: 'Fewer than 7 pins? The throw is wiped and you go again.', light: 'The pins weigh next to nothing, so they fly.', magnet: 'You pick up every can on the lane that you roll past.',
+  soap: 'The ball has no grip, so it will not curve. Throw it straight.', feather: 'The ball is so light that the pins push back.', lead: 'The pins weigh more than twice as much. Throw hard.', blind: 'The arrow is gone, so you have to guess your aim.', wobble: 'Your aim sways left and right. Let go at the right moment.', frantic: 'The power bar goes three times as fast.', fog: 'The lights are out for this throw.', mirror: 'Everything is mirrored, so left is right.', wind: 'The wind pushes the ball sideways. Aim a bit against it.', sticky: 'The ball can not go fast, however hard you throw.' };
 const human = () => players[pi], chaos = () => SV.chaos || MODE === 'dare';
 function giveCard(P, k) { if (!P || !P.hand || P.hand.length > 2) return earn(3, 'Your hand is full, have some paint'); k = k || DECK[P.cardN++ % DECK.length] || 'triple'; P.hand.push(k); toast('NEW CARD', (POWERS[k] || NASTY[k])[0], 'good'); squeak(1300); drawHand(); }
+const seen_ = k => { try { return !!localStorage.getItem(k); } catch { return true; } }, mark = k => { try { localStorage.setItem(k, '1'); } catch { /* storage blocked */ } };
+let askCard = null, infoT = 0;
+function showInfo(head, body, foot, x, y, from = null) {
+  hideInfo(); const d = $('about'); d.innerHTML = '<b></b><span></span><i></i>'; d.children[0].textContent = head; d.children[1].textContent = body; d.children[2].textContent = foot; d.children[2].hidden = !foot; d.className = 'hud on'; askCard = from;
+  const w = d.offsetWidth, h = d.offsetHeight; d.style.left = clamp(x - w / 2, 8, innerWidth - w - 14) + 'px'; d.style.top = (y - h < 8 ? Math.min(y + 60, innerHeight - h - 12) : y - h) + 'px'; clearTimeout(infoT); if (fingers && !from) infoT = setTimeout(hideInfo, 7000);
+}
+function hideInfo() { clearTimeout(infoT); askCard?.classList?.remove('asked'); askCard = null; lookAt = null; if ($('about').className !== 'hud') $('about').className = 'hud'; }
+// the one that is working right now stays on screen until the throw is over
+function drawNow() { const k = title ? '' : cu || pw, n = $('now'), key = k + '|' + pw; if (n.dataset.k === key) return; n.dataset.k = key; n.hidden = !k; if (!k) return; const both = cu && pw; n.className = cu ? 'bad' : ''; n.innerHTML = '<small></small><b></b><span></span>'; n.children[0].textContent = cu ? 'POWER-DOWN ON YOU' : 'POWER-UP, NEXT THROW'; n.children[1].textContent = (NASTY[cu] || POWERS[pw])[0] + (both ? ' + ' + POWERS[pw][0] : ''); n.children[2].textContent = (NASTY[cu] || POWERS[pw])[1] + (both ? '. ' + POWERS[pw][1] : ''); }
+// things on the lane
+const WHAT = { cone: ['TRAFFIC CONE', 'It slows the ball and pushes it aside. Go around it.'], duck: ['RUBBER DUCK', 'Hit it and your ball goes the wrong way. The duck does not care.'], bouncer: ['BOUNCER', 'Your ball bounces off it, like in a pinball machine.'], oil: ['OIL', 'No grip here. Your curve stops working until you are past it.'], glue: ['GLUE', 'Slows your ball down.'], boost: ['BOOST', 'Roll over it and your ball speeds up.'], ramp: ['RAMP', 'Your ball jumps. Roll up the middle, fast.'], tramp: ['TRAMPOLINE', 'Bounces your ball into the air.'], fan: ['FAN', 'Blows your ball to the other side. Aim a bit against it.'], spinner: ['SPINNER', 'Turning arms. Get past at the right moment.'], inA: ['BLUE PORTAL', 'Roll in here and you come out of the orange one.'], outB: ['ORANGE PORTAL', 'This is where you come out.'], gate: ['GATE', 'It slides left and right. Wait for the gap.'], bananas: ['BANANAS', 'Slippery. You know how this ends.'], hoop: ['HOOP', 'Fly through it for a bonus. You need a jump.'], hoopHi: ['HIGH HOOP', 'Fly through it for a bonus. You need a big jump.'], hole: ['BLACK HOLE', 'Pulls your ball towards it. Aim wide.'], melon: ['MELON', 'Goes to pieces. It will not stop you.'], beach: ['BEACH BALL', 'Light as air, just punt it.'], boxes: ['BOXES', 'Smash them, but it costs you speed.'], dominoes: ['DOMINOES', 'Knock one over and enjoy.'], leak: ['LEAK', 'Running water pushes your ball sideways.'], spring: ['SPRING WALL', 'Lean on it and it pushes you back.'], marbles: ['MARBLES', 'Roll through them. They go everywhere.'], bottles: ['BOTTLES', 'Glass. Roll through them.'], tyres: ['TYRES', 'Heavy. They push back.'], roomba: ['ROBOT CLEANER', 'It drives around. Do not hit it, it is working.'] };
+let lookAt = null, lookT = 0; const spot3 = new T.Vector3();
+function laneThing(e) {
+  let best = null, bd = 1e9; const X = cx(e), Y = e.clientY;
+  const near = (x, y, z, size, tell) => { spot3.set(x, y, z).project(cam); if (spot3.z > 1) return; const sx = (spot3.x + 1) / 2 * innerWidth, sy = (1 - spot3.y) / 2 * innerHeight; spot3.set(x + size, y, z).project(cam); const rad = Math.max(fingers ? 24 : 15, Math.abs((spot3.x + 1) / 2 * innerWidth - sx)), d = Math.hypot(X - sx, Y - sy); if (d < rad && d / rad < bd) { bd = d / rad; best = { tell, sx, sy: sy - rad }; } };
+  for (const o of obs) { if (o.hit) continue; const w = WHAT[o.k] || (BIG[o.k] && [o.k.toUpperCase(), 'That should not be here. ' + (BIG[o.k].under ? 'Go under it or around it.' : 'Go around it.')]); if (w) near(o.x, BIG[o.k] ? 0.3 : 0.12, o.z, BIG[o.k] ? 0.35 : 0.24, w); }
+  for (const c of laneCans) if (!c.got) near(c.x, 0.17, c.z, 0.12, ['A CAN', 'Money! Roll over it and spend it in the shop.']);
+  return best;
+}
+function lookLane(e, now) {                                       // mouse: rest on it for a moment. Finger: tap it
+  const t = laneThing(e); if (!t) { if (lookAt || !now) { clearTimeout(lookT); if (lookAt) hideInfo(); lookAt = null; } return false; }
+  if (lookAt === t.tell) return true; clearTimeout(lookT);
+  const go = () => { if (state !== 'aim' || charging || paused || title) return; showInfo(t.tell[0], t.tell[1], '', flip ? innerWidth - t.sx : t.sx, t.sy - 6); lookAt = t.tell; }; if (now) go(); else { if (lookAt) hideInfo(); lookT = setTimeout(go, 220); } return true;
+}
 function drawHand() {
+  hideInfo();
+  $('hand').classList.toggle('new', !seen_('gf-card'));
   const h = title || !chaos() ? [] : human()?.hand || []; $('hand').innerHTML = '';
-  h.forEach((k, i) => { const p = POWERS[k], c = p || NASTY[k], b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'), n = document.createElement('i'); b.className = p ? '' : 'nasty'; if (p) b.style.background = css(p[2]); t.textContent = c[0]; s.textContent = p ? c[1] : `Send it to ${players[1 - pi]?.name || 'someone'}`; n.textContent = i + 1; b.append(n, t, s); b.onclick = () => { b.blur(); playCard(i); }; $('hand').append(b); });
+  h.forEach((k, i) => { const p = POWERS[k], c = p || NASTY[k], b = document.createElement('button'), t = document.createElement('b'), s = document.createElement('span'), n = document.createElement('i'); b.className = p ? '' : 'nasty'; if (p) b.style.background = css(p[2]); t.textContent = c[0]; s.textContent = p ? c[1] : `Send it to ${players[1 - pi]?.name || 'someone'}`; n.textContent = i + 1; b.append(n, t, s); let finger = false;
+    const tell = how => { const q = b.getBoundingClientRect(); showInfo(c[0], TELL[k], p ? how : `For ${players[1 - pi]?.name || 'the other one'}. ${how}`, q.left + q.width / 2, q.top - (innerWidth > 1179 ? 14 : 8), b); };
+    b.onpointerdown = e => { finger = e.pointerType !== 'mouse'; }; b.onpointerenter = e => { if (e.pointerType === 'mouse') tell('Click to use it.'); }; b.onpointerleave = e => { if (e.pointerType === 'mouse') hideInfo(); };
+    b.onclick = () => { b.blur(); if (finger && askCard !== b) { tell('Tap the card again to use it.'); b.classList.add('asked'); return; } hideInfo(); playCard(i); }; $('hand').append(b); });
 }
 function playCard(i) {
   const P = human(), k = P?.hand?.[i]; if (!k || state !== 'aim' || title || paused) return;
   if (POWERS[k] && pw) return toast('ONE AT A TIME', `${POWERS[pw][0]} is already loaded`);
-  P.hand.splice(i, 1); initAudio(); arp([0, 7, 12, 19], 0.05); questEvent({ card: k });
+  P.hand.splice(i, 1); mark('gf-card'); $('hand').classList.remove('new'); initAudio(); arp([0, 7, 12, 19], 0.05); questEvent({ card: k });
   if (POWERS[k]) { pw = k; toast(POWERS[k][0], POWERS[k][1], 'good'); ring(aimX, 0.02, 0.25, 0.7, true); burst(aimX, 0.2, 0.25, 40, 2); applyPhysics(); }
   else { const Q = players[1 - pi]; Q.curse = k; toast('SENT', `${Q.name} gets ${NASTY[k][0]}`, 'bad'); scratch(); }
   drawHand();
@@ -2921,7 +2965,7 @@ function laneStep() {
   const p = ball.position, v = ball.velocity; if (camCut) return;
   if (pw === 'bumpers' && Math.abs(p.x) > 0.47 && p.z > -17) { const s = Math.sign(p.x); if (v.x * s > 0) { v.x *= -0.75; if (Math.abs(v.x) > 0.1) { squeak(500); burst(p.x, 0.1, p.z, 8, 1); } } p.x = s * 0.47; }
   if (pw === 'homing' && p.z < -5) { const tt = Math.max(0.15, (p.z + LANE_L) / Math.max(2, -v.z)); v.x += ((0.05 - p.x) / tt - v.x) * STEP * 5; }
-  if (pw === 'steer') v.x += steer * STEP * 1.5;
+  if (pw === 'steer' && Math.abs(steer) > 0.06) v.x += (steer * 0.34 - v.x) * STEP * 3;
   WATER.ball(STEP); OIL.ball(STEP); slip = Math.max(0, slip - STEP);
   if (airborne && p.y <= R + 0.003 && v.y <= 0.01) { if (airborne === 1) { v.y = 1.1; p.y += 0.004; airborne = 2; } else airborne = 0; smoke(p.x, 0.04, p.z, 4, 0.09, 0.5); boom(0.35); shake = Math.max(shake, 0.4); }
   const up_ = p.y - R;
@@ -3030,21 +3074,21 @@ async function tell(score, who, b = $('tell')) {
 function endOfMatch() {                                      // called by the ceremony
   const row = $('lbrow'); row.hidden = true; lastGame = null; if (MODE !== 'turf' || !LB) return;
   const P = players[0], f = LB.finish({ frames: P.frames, bonus: P.bonus }); lastGame = { frames: P.frames.map(q => [...q]), bonus: P.bonus, score: totals(P.frames)[9] + P.bonus, who: players[1].name, sent: false };
-  row.hidden = false; row.firstChild.textContent = f.ok && f.newBest ? `NEW PERSONAL BEST: ${f.score}` : LB.best().ok ? `Your best: ${LB.best().score}` : ''; $('post').hidden = !lbOn(); $('post').disabled = false; $('post').textContent = 'POST MY SCORE';
+  row.hidden = false; row.firstChild.textContent = f.ok && f.newBest ? `NEW PERSONAL BEST: ${f.score}` : LB.best().ok ? `Your best: ${LB.best().score}` : ''; $('post').hidden = !lbOn(); $('post').disabled = false; $('post').textContent = 'PUT ME ON THE LEADERBOARD';
 }
 function showPost() {
   const G = lastGame; if (!G || G.sent) return showBoard();
-  open_('post', 'POST YOUR SCORE', b => {
-    const p = el_('p', `${G.score} against ${G.who}. What should we call you?`), n = document.createElement('input'), say_ = el_('p', '', 'fine'), go = btn('SEND', send_, 'hot'), later_ = btn('BACK', shut);
+  open_('post', 'JOIN THE LEADERBOARD', b => {
+    const p = el_('p', `${G.score} against ${G.who}. Pick a name for the board:`), n = document.createElement('input'), say_ = el_('p', '', 'fine'), go = btn('SAVE MY SCORE', send_, 'hot'), later_ = btn('BACK', shut);
     n.id = 'nick'; n.maxLength = 16; n.spellcheck = false; n.autocomplete = 'off'; n.setAttribute('aria-label', 'Nickname'); let old = ''; try { old = localStorage.getItem('gf-nick') || ''; } catch { /* storage blocked */ } n.value = old || (/^[ -~]{2,16}$/.test(P1()) ? P1() : '');
     const look = () => { const c = LB.checkName(n.value); say_.textContent = c.ok ? 'Everybody can see this name and your score. No e-mail, no account.' : LB.explain(c); go.disabled = !c.ok; return c.ok; };
     n.oninput = look; n.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' && !go.disabled) send_(); };
     async function send_() {
-      if (!look() || go.dataset.busy) return; go.dataset.busy = 1; go.disabled = n.disabled = true; go.textContent = 'SENDING'; say_.textContent = 'Telling the landlord...';
+      if (!look() || go.dataset.busy) return; go.dataset.busy = 1; go.disabled = n.disabled = true; go.textContent = 'SAVING'; say_.textContent = 'Telling the landlord...';
       const a = await LB.submit({ name: n.value, frames: G.frames, bonus: G.bonus }); if (!b.isConnected) { if (a.ok) G.sent = true; return; }
-      delete go.dataset.busy; go.textContent = 'SEND'; n.disabled = false; go.disabled = false;
-      if (a.ok) { G.sent = true; try { localStorage.setItem('gf-nick', n.value.trim()); } catch { /* storage blocked */ } $('post').textContent = 'SEE THE BOARD'; horn(); const k = ['all', 'week', 'day'].find(q => a.best[q]?.improved) || 'all', q = a.best[k]; boardTab = k; return showBoard(q.improved ? q.rank ? `Number ${q.rank} ${{ all: 'of all time', week: 'this week', day: 'today' }[k]}. Not bad.` : 'You are on the board.' : `Sent. Your ${q.score} still stands.`); }
-      trombone(); say_.textContent = LB.explain(a) + (a.kept ? '. Your score is kept, you can send it later from the leaderboard.' : '.'); if (a.reason === 'rejected') go.disabled = true;
+      delete go.dataset.busy; go.textContent = 'SAVE MY SCORE'; n.disabled = false; go.disabled = false;
+      if (a.ok) { G.sent = true; try { localStorage.setItem('gf-nick', n.value.trim()); } catch { /* storage blocked */ } $('post').textContent = 'SEE THE LEADERBOARD'; horn(); const k = ['all', 'week', 'day'].find(q => a.best[q]?.improved) || 'all', q = a.best[k]; boardTab = k; return showBoard(q.improved ? q.rank ? `Number ${q.rank} ${{ all: 'of all time', week: 'this week', day: 'today' }[k]}. Not bad.` : 'You are on the board.' : `Your best is still ${q.score}, so that one stays.`); }
+      trombone(); say_.textContent = LB.explain(a) + (a.kept ? '. Your score is kept, you can save it later from the leaderboard.' : '.'); if (a.reason === 'rejected') go.disabled = true;
     }
     b.append(p, n, say_, go, later_); look(); if (!matchMedia('(pointer:coarse)').matches) n.focus();
   });
@@ -3053,8 +3097,8 @@ const P1 = () => $('p1')?.value || '';
 function showBoard(news = '') {
   open_('board', 'LEADERBOARD', b => {
     const tabs = el_('div', '', 'tabs'), note = el_('p', news || 'Asking around...'), list = el_('ul', '', 'lb'), wait = LB?.pending(), mine = LB?.best(); [['all', 'ALL TIME'], ['week', 'THIS WEEK'], ['day', 'TODAY']].forEach(([k, t]) => tabs.append(btn(t, () => { boardTab = k; showBoard(); }, k === boardTab ? 'hot' : '')));
-    b.append(tabs, note, list); if (wait) b.append(btn(`SEND MY ${wait.score} AGAIN`, async () => { note.textContent = 'Sending...'; const a = await LB.retry(); if (b.isConnected) showBoard(a.ok ? 'It got through this time.' : LB.explain(a)); }, 'hot'));
-    if (mine?.ok) { const s = btn(`SHARE MY BEST: ${mine.score}`, () => tell(mine.score, mine.rival, s)); b.append(s); } b.append(btn('BACK', shut));
+    b.append(tabs, note, list); if (wait) b.append(btn(`TRY AGAIN: SAVE MY ${wait.score}`, async () => { note.textContent = 'Sending...'; const a = await LB.retry(); if (b.isConnected) showBoard(a.ok ? 'It got through this time.' : LB.explain(a)); }, 'hot'));
+    if (mine?.ok) { const s = btn(`TELL A FRIEND ABOUT MY ${mine.score}`, () => tell(mine.score, mine.rival, s)); b.append(s); } b.append(btn('BACK', shut));
     LB.board(boardTab).then(a => { if (!list.isConnected) return; const real = a.rows.filter(q => !q.house).length, unmet = name => RIVALS.findIndex(v => v[0] === name) > SV.rival;
       note.textContent = news || (a.ok ? real ? 'Turf War scores. Kevin and friends live here.' : 'Nobody yet. Only the regulars.' : LB.explain(a) + '.');
       a.rows.forEach(q => { const li = el_('li', '', q.me ? 'me' : q.house ? 'house' : ''), far = q.house && unmet(q.name), s = el_('span', far ? '???' : q.name), t = far ? 'You have not met yet' : q.house ? q.note : q.rival ? `against ${unmet(q.rival) ? '???' : q.rival}` : ''; if (t) s.append(el_('small', t)); li.append(el_('em', q.rank ?? ''), s, el_('b', q.score)); list.append(li); });
@@ -3122,6 +3166,29 @@ addEventListener('keydown', e => {
 });
 $('pause').onclick = e => { if (e.target === $('pause') && !compiling) { squeak(500); pauseOff(); } };
 $('menu').onclick = e => { const m = $('menu'); if (e.target === m && ['locker', 'dares', 'board', 'how'].some(c => m.classList.contains(c))) $('body').querySelector(':scope > button:last-child')?.click(); };
+// the walkthrough: once, in the first match, pointing at the real thing. HOW TO PLAY brings it back
+let toured = seen_('gf-tour'), tourAt = -1, tourWait = 0;
+const TOUR = [
+  ['#panel', 'HOW TO THROW', () => touchy ? '1. Drag the ball left or right.\n2. Set the CURVE bar, if you want.\n3. Swipe up the lane, towards your target.' : '1. Drag the ball left or right.\n2. Curve: hold the right button and slide, or use the wheel.\n3. Point where it should go.\n4. Hold the left button for power, let go to throw.'],
+  ['#hand', 'YOUR POWER-UPS', () => (touchy ? 'Tap a card to read what it does, tap it again to use it.' : 'Hover over a card to read what it does. Click it, then throw.') + ' Coloured ones help you. Dark ones go to ' + (players[1 - pi]?.name || 'the other one') + '. You get new ones as you play. Yes, it is cheating. It is allowed.', () => $('hand').children.length],
+  ['#job', 'A JOB', () => 'Do what the yellow note says in this frame and you get paid. No contract, no pension.', () => !$('job').hidden && $('job').offsetWidth],
+  ['#gear', 'THE SHOP', () => 'We pay you in empty cans. It is a real currency, do not google it. Swap them here for balls, trails and outfits for the pins. Side quests are in here too.'],
+  ['#disp', 'EXTRA BLING', () => 'Turn on RAYS: that is ray tracing, for proper shiny floors. Then put QUALITY on high. Your computer may start to sound like a hairdryer. Too slow? Put it lower. Christmas mode is in here as well.'],
+  ['#btns', 'THE OTHER BUTTONS', () => ($('full').hidden ? '' : 'FULL SCREEN: hides your work.\n') + 'SOUND: for when the boss walks by.\nRESTART: that last throw never happened.\nLEAVE: we will tell the pins you said bye.']
+];
+const steps = () => TOUR.filter(t => !t[3] || t[3]());
+function tourStep(n) {
+  const l = steps(), t = l[n]; if (!t) return tourOff(); tourAt = n; const q = document.querySelector(t[0]).getBoundingClientRect(), m = 9, tip = $('tip'), sp = $('spot').style; let { left, top, right, bottom } = q;
+  if (t[0] === '#hand') { top -= 24; if (innerWidth > 1179) left = Math.min(left, right - 224); }
+  left = Math.max(4, left - m); top = Math.max(4, top - m); right = Math.min(innerWidth - 4, right + m); bottom = Math.min(innerHeight - 4, bottom + m); sp.left = left + 'px'; sp.top = top + 'px'; sp.width = right - left + 'px'; sp.height = bottom - top + 'px';
+  tip.querySelector('small').textContent = `${n + 1} OF ${l.length}`; tip.querySelector('h2').textContent = t[1]; tip.querySelector('p').textContent = t[2](); $('t_go').textContent = n === l.length - 1 ? 'GOT IT, LET ME THROW' : 'NEXT'; $('t_no').hidden = n === l.length - 1; $('tour').className = 'hud on';
+  const w = tip.offsetWidth, h = tip.offsetHeight, x = clamp((left + right) / 2 - w / 2, 10, innerWidth - w - 18); let y = top - h - 18; if (y < 8) y = bottom + 16; if (y + h > innerHeight - 8) { y = clamp((top + bottom) / 2 - h / 2, 8, innerHeight - h - 14); tip.style.left = (left > w + 24 ? left - w - 20 : Math.min(right + 16, innerWidth - w - 18)) + 'px'; } else tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function tourOff() { tourAt = -1; toured = true; mark('gf-tour'); $('tour').className = 'hud'; pauseOff(); }
+function tourCheck(dt) { if (toured || title || paused || compiling || state !== 'aim' || MODE === 'dare' || !human() || charging || document.querySelector('#boot')) { tourWait = 0; return; } tourWait += dt; if (tourWait < 1.2 || (chaos() && !$('hand').children.length && tourWait < 4)) return; halt(); tourStep(0); }
+$('t_go').onclick = () => { squeak(800); tourStep(tourAt + 1); }; $('t_no').onclick = () => { squeak(500); tourOff(); };
+addEventListener('keydown', e => { if (tourAt < 0) return; e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); tourOff(); } }, true);
+addEventListener('resize', () => { if (tourAt >= 0) setTimeout(() => tourAt >= 0 && tourStep(tourAt), 120); });
 const goHome = () => { shut(); $('home').onclick(); };
 const back = () => btn('BACK', () => { if (title) shut(); else if (paused || quick) { shut(); pauseOff(); } else goHome(); });
 function showDares() { open_('dares', 'DARES', b => { const p = document.createElement('p'); p.textContent = 'Pick one. The fewer balls you need, the more stars you get.'; b.append(p); const g = document.createElement('div'), open = Object.keys(SV.stars).length + 3; g.className = 'grid'; DARES.forEach((D, i) => { const c = btn('', () => startDare(i), i < open ? '' : 'locked'); c.disabled = i >= open; c.innerHTML = '<em></em><b></b><span></span><div class="stars"></div>'; c.children[0].textContent = i + 1; c.children[1].textContent = i < open ? D.n : 'LOCKED'; c.children[2].textContent = i < open ? D.d : 'Pass more dares'; c.children[3].innerHTML = [0, 1, 2].map(k => `<i class="${k < (SV.stars[i] || 0) ? 'on' : ''}"></i>`).join(''); g.append(c); }); b.append(g, back()); }); }
@@ -3167,14 +3234,18 @@ function showLocker(tab = shelf_) {
     b.append(p, tabs, g, back());
   });
 }
-addEventListener('pointermove', e => { if (state === 'roll') steer = clamp((cx(e) / innerWidth - 0.5) * 3.2, -1, 1); });
+let hold = null;                                                 // where the hand was when the ball left
+addEventListener('pointermove', e => { if (state !== 'roll' || pw !== 'steer') return; if (hold === null) hold = cx(e); steer = clamp((cx(e) - hold) / (innerWidth * (touchy ? 0.3 : 0.2)), -1, 1); });
+addEventListener('pointerdown', e => { if (state === 'roll') { hold = cx(e); steer = 0; } });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType === 'touch') { hold = null; steer = 0; } });
+addEventListener('keyup', e => { if (/^(Arrow(Left|Right)|Key[AD])$/.test(e.code)) steer = 0; });
 addEventListener('pointerdown', e => { if (e.target === cv && (state === 'show' || state === 'clean') && !title) { hurry = true; if (state === 'show' && timer > 0.5) timer = 99; } });
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (/^Digit[123]$/.test(e.code)) playCard(+e.code[5] - 1); if (state === 'roll' && pw === 'steer') steer = e.code === 'ArrowLeft' || e.code === 'KeyA' ? -1 : e.code === 'ArrowRight' || e.code === 'KeyD' ? 1 : steer; if (e.code === 'Space' && !title && (state === 'show' || state === 'clean')) { hurry = true; if (state === 'show' && timer > 0.5) timer = 99; } });
 
 // called by toAim: a new throw, maybe a new frame
 let laneKey = '';
 function throwReady() {
-  hurry = false; pw = ''; quaked = false; bombAt = null; cansGot = 0; touched = []; steer = 0; airborne = 0; slip = 0; extra.forEach(e => { if (e.b.world) world.removeBody(e.b); e.m.visible = false; });
+  hurry = false; pw = ''; quaked = false; bombAt = null; cansGot = 0; touched = []; steer = 0; hold = null; airborne = 0; slip = 0; extra.forEach(e => { if (e.b.world) world.removeBody(e.b); e.m.visible = false; });
   const P = players[pi]; if (title) { cu = ''; applyPhysics(); wipeLane(); $('job').hidden = $('evt').hidden = true; drawHand(); return; }
   if (MODE === 'dare') { evt = null; drawEvt(); layDare(); setCurse(dare.cu === cu ? '' : dare.cu); cu = dare.cu || ''; flip = cu === 'mirror'; cv.style.transform = flip ? 'scaleX(-1)' : ''; }
   else { const pl = P.plan?.[cur]; if (chaos() && freshRack && pl?.nuisance === 'curse' && !P.curse) { P.curse = any(...Object.keys(NASTY)); } const c = chaos() ? P.curse : null; P.curse = null; if (c || cu) setCurse(c); const k = `${cur}/${pi}`; if (k !== laneKey) { laneKey = k; dealLane(); dealJob(); underdog(); } else { for (const o of obs) if (o.parts) resetParts(o); for (const o of obs) if (o.v) { o.v = null; o.g.visible = true; o.g.rotation.set(0, 0, 0); o.g.position.set(o.x, 0, o.z); } obs.forEach(o => { o.hit = o.on = false; }); WATER.told = OIL.told = false; } }
@@ -3327,13 +3398,20 @@ function snapCam() { camGoal(); cam.position.copy(cp); look.copy(cl); cam.fov = 
 const cv = $('c'), ray = new T.Raycaster(), ndc = new T.Vector2(), touchy = matchMedia('(pointer:coarse)').matches, keys = new Set();
 let ptr = null, grab = '', fingers = false, px0 = 0, x0 = 0, spin0 = 0, held = 0, trace_ = [];
 if (touchy) { fingers = true; document.body.classList.add('touch'); }
+let doing = 0, rowNow = '';
+function stepRow() {
+  if (charging) { rowNow = ''; $('step').className = 'go'; return; }
+  const l = fingers ? [['MOVE', 'drag the ball'], ['CURVE', 'drag the bar'], ['AIM + THROW', 'swipe up the lane']] : [['MOVE', 'drag the ball'], ['CURVE', 'right button or wheel'], ['AIM', 'point'], ['THROW', 'hold, let go']], key = fingers + '|' + doing; if (key === rowNow) return; rowNow = key;
+  $('step').className = 'row'; $('step').innerHTML = l.map(([a, c], i) => `<span class="${doing === i + 1 ? 'on' : ''}"><i>${i + 1}</i><b>${a}</b><small>${c}</small></span>`).join('');
+}
+const busy = n => { if (doing !== n) { doing = n; if (!charging) stepRow(); } };
 function drawPanel() {
   $('pow').firstElementChild.style.width = power * 100 + '%'; $('pow').className = 'hud-m meter' + (charging && power > 0.94 ? ' max' : '');
   $('pow').lastElementChild.textContent = charging ? `POWER ${Math.round(speedOf(power) * 3.6)} km/h` : fingers ? 'OR HOLD HERE, THEN LET GO' : 'POWER';
   const f = $('crv').firstElementChild.style, k = -spin * 50; f.left = 50 + Math.min(0, k) + '%'; f.width = Math.abs(k) + '%';
   $('crv').children[1].style.left = 50 + k * 0.94 + '%';
   $('crv').lastElementChild.textContent = Math.abs(spin) < 0.03 ? '◄ CURVE ►' : `CURVE ${spin > 0 ? 'LEFT' : 'RIGHT'} ${Math.round(Math.abs(spin) * 100)}%`;
-  $('step').textContent = charging && wildness(speedOf(power), spin) > 0.35 ? 'WILD! TIME YOUR RELEASE!' : fingers ? (charging ? 'LET GO TO THROW!' : 'SWIPE UP THE LANE TO THROW') : charging ? 'SLIDE ◄ ► TO CURVE, RELEASE!' : 'POINT TO AIM, HOLD TO CHARGE'; $('step').className = charging ? 'go' : '';
+  stepRow(); if (charging) $('step').textContent = wildness(speedOf(power), spin) > 0.35 ? 'WILD! TIME YOUR RELEASE!' : fingers ? 'LET GO TO THROW!' : 'LET GO TO THROW! SLIDE ◄ ► TO CURVE';
 }
 const setSpin = v => { spin = Math.abs(v) < 0.04 ? 0 : clamp(v, -1, 1); drawPanel(); showArrow(); };
 function aimAt(e) {
@@ -3347,38 +3425,44 @@ function overBall(e) {
   const p = ballMesh.position.clone().project(cam), dx = (p.x * 0.5 + 0.5) * innerWidth - cx(e), dy = (0.5 - p.y * 0.5) * innerHeight - e.clientY;
   return Math.hypot(dx, dy) < Math.max(48, innerHeight * 0.075);
 }
-function startCharge() { sway = 0; charging = true; held = 0; power = 0; spin0 = spin; drawPanel(); }
+function startCharge() { clearTimeout(lookT); hideInfo(); sway = 0; charging = true; held = 0; power = 0; spin0 = spin; drawPanel(); }
 function moveBall(x) { aimX = clamp(x, -0.4, 0.4); ball.position.x = aimX; showArrow(); }
 const byHand = e => { if (e.pointerType === 'mouse') return false; if (!fingers) { fingers = true; document.body.classList.add('touch'); drawPanel(); } return true; };
 cv.addEventListener('pointerdown', e => {
-  initAudio(); const hand = byHand(e);
-  if (title || state !== 'aim' || ptr !== null || charging) return;
+  initAudio(); const hand = byHand(e); hideInfo();
+  if (title || state !== 'aim' || ptr !== null || charging || paused) return;
+  if (e.pointerType === 'mouse' && e.button === 1) return;
   ptr = e.pointerId; cv.setPointerCapture(ptr); px0 = cx(e); x0 = aimX; trace_ = [[cx(e), e.clientY, e.timeStamp]];
-  grab = overBall(e) ? 'ball' : 'lane';
+  if (e.pointerType === 'mouse' && e.button === 2) { grab = 'curve'; spin0 = spin; busy(2); return; }
+  grab = overBall(e) ? 'ball' : 'lane'; if (grab === 'ball') busy(1);
   if (grab === 'lane' && poke(e)) { ptr = null; return; }
   if (hand) { if (grab === 'lane') aimAt(e); else grab = 'maybe'; return; }
   if (grab === 'lane') startCharge();
 });
 cv.addEventListener('pointermove', e => {
   if (state !== 'aim') return;
-  if (ptr === null) { if (e.pointerType === 'mouse') { cv.style.cursor = overBall(e) ? 'grab' : 'crosshair'; aimAt(e); } return; }
+  if (ptr === null) { if (e.pointerType === 'mouse') { const o = overBall(e); cv.style.cursor = o ? 'grab' : 'crosshair'; busy(o ? 1 : 3); lookLane(e, false); if (curved && Math.hypot(e.clientX - curved[0], e.clientY - curved[1]) < 14) return; curved = null; aimAt(e); } return; }
   if (e.pointerId !== ptr) return;
   trace_.push([cx(e), e.clientY, e.timeStamp]);
   const dx = cx(e) - px0, w = Math.min(innerWidth, 1100);
+  if (grab === 'curve') return setSpin(spin0 - dx / (w * 0.2));
   if (grab === 'maybe') { const dy = Math.abs(e.clientY - trace_[0][1]); if (Math.max(Math.abs(dx), dy) < 12) return; grab = dy > Math.abs(dx) ? 'lane' : 'ball'; }
   if (grab === 'ball') moveBall(x0 + dx / Math.min(innerWidth, innerHeight * 1.2) * 1.5);
   else if (e.pointerType !== 'mouse') aimAt(e);
   else if (Math.abs(dx) > 10) setSpin(spin0 - (dx - Math.sign(dx) * 10) / (w * 0.2));
 });
+let curved = null; cv.addEventListener('contextmenu', e => e.preventDefault());
 function letGo(e) {
   if (e.pointerId !== ptr) return;
   ptr = null;
+  if (grab === 'curve') { curved = [e.clientX, e.clientY]; return; }
   const hand = e.pointerType !== 'mouse';
+  if (hand && grab === 'maybe' && state === 'aim' && e.type === 'pointerup') { lookLane(e, true); return; }
   if (state !== 'aim' || grab !== 'lane' || (!charging && !hand)) return;
   const recent = trace_.filter(p => e.timeStamp - p[2] < 260), up = recent.length ? recent[0][1] - e.clientY : 0, secs = recent.length ? Math.max(0.03, (e.timeStamp - recent[0][2]) / 1000) : 1;
   if (e.type === 'pointercancel') { charging = false; power = 0; drawPanel(); showArrow(); return; }
   if (up > innerHeight * 0.12) { const v = clamp(4 + up / innerHeight / secs * 2.1, 4.5, 9); return launch({ speed: v, angle: aimA + rnd(-0.009, 0.009) * wildness(v, spin), spin }); }
-  if (hand) return;
+  if (hand) { if (Math.hypot(cx(e) - trace_[0][0], e.clientY - trace_[0][1]) < 14) lookLane(e, true); return; }
   if (held < 0.18) { charging = false; power = 0; spin = spin0; aimAt(e); drawPanel(); showArrow(); return; }
   launch({ speed: speedOf(power), angle: aimA + sway, spin });
 }
@@ -3387,9 +3471,9 @@ pow.addEventListener('pointerdown', e => { if (!byHand(e) || state !== 'aim' || 
 const lift = e => { if (e.pointerId !== thumb) return; thumb = null; if (!charging || state !== 'aim') return; if (e.type === 'pointercancel' || held < 0.18) { charging = false; power = 0; drawPanel(); showArrow(); return; } launch({ speed: speedOf(power), angle: aimA + sway, spin }); };
 pow.addEventListener('pointerup', lift); pow.addEventListener('pointercancel', lift); pow.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerup', letGo); cv.addEventListener('pointercancel', letGo);
-cv.addEventListener('wheel', e => { e.preventDefault(); if (state === 'aim') setSpin(spin - Math.sign(e.deltaY || e.deltaX) * 0.08); }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); if (state === 'aim') busy(2), setSpin(spin - Math.sign(e.deltaY || e.deltaX) * 0.08); }, { passive: false });
 const crv = $('crv'), slide = e => { const b = crv.getBoundingClientRect(); setSpin(-((e.clientX - b.left) / b.width * 2 - 1) / 0.94); };
-crv.addEventListener('pointerdown', e => { if (state !== 'aim') return; initAudio(); crv.setPointerCapture(e.pointerId); slide(e); });
+crv.addEventListener('pointerdown', e => { if (state !== 'aim') return; initAudio(); crv.setPointerCapture(e.pointerId); busy(2); slide(e); });
 crv.addEventListener('pointermove', e => { if (crv.hasPointerCapture(e.pointerId) && state === 'aim') slide(e); });
 crv.addEventListener('dblclick', () => setSpin(0));
 addEventListener('keydown', e => {
@@ -3790,8 +3874,8 @@ const go = () => { if (!$('setup').classList.contains('on')) return; setupOff();
 $('go_').onclick = go; $('no_').onclick = () => { squeak(500); setupOff(); }; $('setup').onclick = e => { if (e.target === $('setup')) $('no_').onclick(); };
 for (const i of ['p1', 'p2']) { $(i).addEventListener('focus', () => $(i).select()); $(i).addEventListener('keydown', e => { if (e.code === 'Enter') { e.preventDefault(); go(); } if (e.code === 'Escape') setupOff(); }); }
 $('how').onclick = () => { initAudio(); squeak(700); open_('how', 'HOW TO PLAY', b => {
-  const say = (h, l) => `<section><h3>${h}</h3><dl>${l.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl></section>`, mouse = say('WITH A MOUSE', [['AIM', 'Point at the lane'], ['THROW', 'Press and hold for power, then let go'], ['CURVE', 'Slide sideways while you hold'], ['MOVE', 'Drag the ball left or right']]), touch = say('ON A PHONE', [['THROW', 'Swipe up the lane, towards your target'], ['POWER', 'Or hold the POWER bar and let go'], ['CURVE', 'Set the CURVE bar first'], ['MOVE', 'Drag the ball sideways']]);
-  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); b.append(d, back()); }); };
+  const say = (h, l) => `<section><h3>${h}</h3><dl>${l.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl></section>`, mouse = say('WITH A MOUSE', [['1. MOVE', 'Drag the ball left or right'], ['2. CURVE', 'Hold the right button and slide, or use the wheel'], ['3. AIM', 'Point at the lane'], ['4. THROW', 'Hold the left button for power, then let go']]), touch = say('ON A PHONE', [['1. MOVE', 'Drag the ball sideways'], ['2. CURVE', 'Set the CURVE bar'], ['3. THROW', 'Swipe up the lane, towards your target'], ['OR', 'Hold the bar above CURVE and let go']]);
+  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('SHOW ME IN A MATCH', () => { toured = false; try { localStorage.removeItem('gf-tour'); } catch { /* storage blocked */ } shut(); setup('turf'); }); w.id = 'walk'; b.append(w, d, back()); }); };
 document.querySelectorAll('#pick button').forEach(b => { b.onclick = () => setup(b.dataset.n); }); $('dice').onclick = () => { reroll(); if (ac) squeak(700); named = false; try { localStorage.removeItem('gf-name'); } catch { /* storage blocked */ } }; reroll(); try { const n = localStorage.getItem('gf-name'); if (n) { $('p1').value = n; named = true; } } catch { /* storage blocked */ }
 $('home').onclick = () => { pauseOff(); wipe(); setTimeout(() => { $('over').classList.remove('on'); $('title').className = 'hud'; document.body.classList.add('intro'); title = true; MODE = 'turf'; newGame(); if (!named) reroll(); homeText(); }, 330); };
 const homeText = () => { $('d_turf').textContent = `Beat 8 rivals, one by one.
@@ -3803,7 +3887,8 @@ let prev = performance.now(), acc = 0, shownPhase = '';
 function frame(now) {
   requestAnimationFrame(frame);
   if (compiling) return;
-  const real = paused ? 0 : clamp((now - prev) / 1000, 0, 0.05); prev = now;
+  const real = paused ? 0 : clamp((now - prev) / 1000, 0, 0.05); prev = now; tourCheck(real); drawNow(); if ($('about').className !== 'hud' && (state !== 'aim' || paused || title)) hideInfo();
+  { const on = state === 'roll' && pw === 'steer' && !title; if ($('helm').classList.contains('on') !== on) $('helm').classList.toggle('on', on); if (on) $('helm').querySelector('i').style.left = 50 + steer * 46 + '%'; }
   slow = Math.max(0, slow - real); freeze = Math.max(0, freeze - real); shotT += real; partyT += real; segT += real;
   const dt = freeze > 0 ? 0 : real * (slow > 0 ? rate : 1);
   if (state === 'aim' && !title) { aimTick(real); aimClock += real; }

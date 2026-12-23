@@ -33,8 +33,8 @@ It starts as a Christmas card. The switch in the corner turns it back into a nor
 
 | | How to throw |
 |---|---|
-| **Mouse** | Point to aim, press and hold for power, slide sideways for curve, let go |
-| **Phone** | Set the curve bar, then swipe up the lane. Or hold the power bar and let go |
+| **Mouse** | 1. Drag the ball left or right. 2. Curve: hold the right button and slide, or use the wheel. 3. Point to aim. 4. Hold the left button for power, let go to throw |
+| **Phone** | 1. Drag the ball left or right. 2. Set the curve bar. 3. Swipe up the lane. Or hold the power bar and let go |
 | **Moving over** | Drag the ball sideways |
 
 ## Every way to play
@@ -112,7 +112,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
 - **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
-- **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to post a score
+- **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to save your score on it
 - **Switch as you go.** Press BALLS during a match and change your ball, trail or pin outfits. With 2 players, each of you picks your own
 - **65 side quests** and 11 power-ups
 - **Things in the way.** You will find out
@@ -137,7 +137,7 @@ Progress is saved in your own browser.
 
 ### What the leaderboard sends
 
-When you start a Turf War match online, your browser gets a random player number from Google Firebase, so that the server knows when the match began. When you choose to post a score, we store your nickname, score, rival, the time and the balls of that game. The nickname, score, rival, time and player number are public. No e-mail address, no real name. Google sees your IP address, as every website does. Scores stay until they are deleted: [open an issue](https://github.com/RemcoConsten/GutterFunk/issues/new/choose) and yours goes. The offline versions send nothing at all.
+When you start a Turf War match online, your browser gets a random player number from Google Firebase, so that the server knows when the match began. When you choose to put your score on the leaderboard, we store your nickname, score, rival, the time and the balls of that game. The nickname, score, rival, time and player number are public. No e-mail address, no real name. Google sees your IP address, as every website does. Scores stay until they are deleted: [open an issue](https://github.com/RemcoConsten/GutterFunk/issues/new/choose) and yours goes. The offline versions send nothing at all.
 
 Scores are checked on the server: the rules count every ball again. How that works is in [leaderboard/README.md](leaderboard/README.md).
 
