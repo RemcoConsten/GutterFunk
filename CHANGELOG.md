@@ -5,16 +5,21 @@
 **New**
 - Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want to post. Kevin and the other rivals are already on it, but you only see their names once you have met them
 - Share your score with a friend
-- One MENU button during a match, instead of seven. The game waits while it is open, and you see more of the lane
+- A new main menu: three picture cards, and then one window with your name, the lanes as pictures, and START. There is also a page that explains how to play
+- Every button now says what it does and is always in sight: full screen, sound, balls, display, restart and leave. The game waits while a window is open. Click next to a window to close it
 - Change your ball, trail and pin outfits during a match. With 2 players, each picks their own
-- Side quests are now visible on phones too, in that menu
+- Side quests are now visible on phones too, in the shop
+- The game remembers your name
 - Strikes and spares earn cans
 - The website has real snow. It lands, it piles up, and you can roll it into snowballs and stack them into a snowman. There is also a bowling ball. You see where this is going
+- The website opens with the trailer in sight, shows how to build a snowman, and says when there is more below
 - The normal website has no snow, so it has junk: pins on a lane, cans, melons, ducks and a chair. Pick it up, stack it, knock it over
 - The duck at the bottom of the website now has a dangerous life. It reacts to everything you throw at it, and you can pick it up. It can fly. A bit. Seven quick clicks have consequences
 - The website also hides more things that should not be there. Some need a keyboard, some need patience
 
 **Better**
+- Full screen works both ways. The installed app used to be stuck in it on a Mac, where Esc did nothing
+- Restart and Leave ask first, so one wrong tap no longer costs you a match
 - The first rivals are easier. Kevin said he had no skill, and now it is true
 - Pack three cards for a match and you get all three. The third used to wait for the next match
 - The shop remembers where you were in the list, and the BACK button is always in sight

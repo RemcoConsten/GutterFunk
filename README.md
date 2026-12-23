@@ -113,7 +113,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
 - **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to post a score
-- **Switch as you go.** Open the menu during a match and change your ball, trail or pin outfits. With 2 players, each of you picks your own
+- **Switch as you go.** Press BALLS during a match and change your ball, trail or pin outfits. With 2 players, each of you picks your own
 - **65 side quests** and 11 power-ups
 - **Things in the way.** You will find out
 - **Christmas mode.** For every lane, with its own music. Also works in July
@@ -123,15 +123,15 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 
 ## If it is too much
 
-These are in the main menu, or behind the MENU button during a match.
+Chaos and the lane are in the window you get before a match. The rest is behind **Display**, top right, at any moment.
 
 | Button | What it does |
 |---|---|
 | **Chaos** | Off gives you plain bowling |
-| **Picture** | Auto, high, medium or low. Pick a lower one if your phone gets warm |
+| **Quality** | Auto, high, medium or low. Pick a lower one if your phone gets warm |
 | **Rays** | Ray traced reflections, for computers with a good graphics card |
 | **Lane** | Your rival picks, you pick, or it is a surprise |
-| **Start over** | Wipes your progress. It asks first |
+| **Start over** | In the main menu. Wipes your progress. It asks first |
 
 Progress is saved in your own browser.
 

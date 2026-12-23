@@ -244,17 +244,31 @@ function let_go() {
   if (v < 300) for (const m of men) { const t = m.balls[m.balls.length - 1]; if (!m.doom && Math.abs(b.x - t.x) < t.r && b.y < t.y && Math.hypot(b.x - t.x, b.y - t.y) < (b.r + t.r) * 1.5) { b.l = null; stack(m, b); return; } }
   const s = Math.min(1, 1700 / (v || 1)); b.vx *= s; b.vy *= s; if (b.l && b.vy < -120) b.l = null; b.py = b.y; loose.push(b);
 }
+// nobody reads instructions: a hand rolls two balls and builds the first snowman. The first touch of a real hand ends the show
+let auto = false; const wait_ = ms => new Promise(r => setTimeout(r, ms));
+async function show() {
+  const base = men.find(m => m.balls.length === 1); if (!base || hand || !running || scrollY > 60) return; auto = true;
+  const e = document.createElement('div'); e.className = 'showhand x'; e.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#fff" stroke="#0a1230" stroke-width="1.6" stroke-linejoin="round" d="M8 11V4.5a1.6 1.6 0 0 1 3.200 0V10l6.3 1.3c1.5.3 2.300 1.5 2 3L18.5 19c-.4 1.800-1.600 3-3.5 3h-3c-1.5 0-2.600-.7-3.400-1.900L4.5 14.5c-1-1.5 1-3 2.200-1.900z"/></svg>'; document.body.append(e);
+  let x = innerWidth * .5, y = 260; const at = () => { e.style.transform = `translate(${x - 14}px,${y - 4}px)`; }, to = async (tx, ty, ms, stop) => { const sx = x, sy = y, t0 = performance.now(); for (;;) { await new Promise(requestAnimationFrame); if (!auto) return; const k = Math.min(1, (performance.now() - t0) / ms), q = k * k * (3 - 2 * k); x = sx + (tx - sx) * q; y = sy + (ty - sy) * q; if (hand) { hand.x = x; hand.y = y; } at(); if (k === 1 || stop?.()) return; } };
+  for (const f of [.8, .62]) {
+    if (!auto || !men.includes(base)) break; const l = base.l, b = base.balls[0], r = b.r * f, from = b.x + Math.min(250, W * .5); await to(from, crust(l, from) - scrollY - 3, 700); if (!auto) break; await wait_(180);
+    if (!auto || !grab(x, crust(l, x) - 3, false)) break; grabbed = false; root.classList.remove('grabbing'); await to(b.x + b.r + r + 8, line(l, b.x) - scrollY - 9, 1700, () => !hand || hand.b.r >= r); if (!auto || !hand) break;
+    const t = base.balls[base.balls.length - 1]; await to(t.x, t.y - t.r - hand.b.r - 5 - scrollY, 750); await wait_(260); if (!auto || !hand) break; const was = made; let_go(); if (made > was) { made = was; keep('gf-snowmen', made); } await wait_(700);
+  }
+  e.remove(); if (auto) { auto = false; if (hand) let_go(); const t = base.balls[base.balls.length - 1]; await wait_(900); if (men.includes(base) && !grabbed) say('YOUR TURN. DRAG THE SNOW', t.x + 60, line(base.l, t.x) + 86, 4600); }
+}
+const mine = () => { if (auto) { auto = false; if (hand) let_go(); } };
 let ate = false, finger = null, maybe = null;                    // maybe: a finger on card snow. Sideways rolls it, up or down scrolls the page
-addEventListener('mousedown', e => { ate = false; if (e.button === 0 && !e.target.closest('#mode,#mini,#duck') && grab(...here(e), false)) { ate = true; e.preventDefault(); } }, true);
-addEventListener('mousemove', e => { if (hand && finger === null) { hand.x = e.clientX; hand.y = e.clientY; if (!e.buttons) let_go(); } else if (running) root.classList.toggle('grab', !!what(...here(e), 5, false) && !e.target.closest?.('#mode,#mini,#duck')); });
-addEventListener('mouseup', () => { if (finger === null) let_go(); });
+addEventListener('mousedown', e => { mine(); ate = false; if (e.button === 0 && !e.target.closest('#mode,#mini,#duck') && grab(...here(e), false)) { ate = true; e.preventDefault(); } }, true);
+addEventListener('mousemove', e => { if (auto) return; if (hand && finger === null) { hand.x = e.clientX; hand.y = e.clientY; if (!e.buttons) let_go(); } else if (running) root.classList.toggle('grab', !!what(...here(e), 5, false) && !e.target.closest?.('#mode,#mini,#duck')); });
+addEventListener('mouseup', () => { if (finger === null && !auto) let_go(); });
 addEventListener('click', e => { if (ate && e.detail) { ate = false; e.preventDefault(); e.stopPropagation(); } }, true);
-addEventListener('touchstart', e => { const t = e.changedTouches[0]; maybe = null; if (e.touches.length !== 1 || !running || e.target.closest('#mode,#mini,#duck')) return; if (grab(...here(t), true)) { finger = t.identifier; e.preventDefault(); } else if (what(...here(t), 16, 'maybe')) maybe = [t.identifier, t.clientX, t.clientY]; }, { passive: false, capture: true });
+addEventListener('touchstart', e => { mine(); const t = e.changedTouches[0]; maybe = null; if (e.touches.length !== 1 || !running || e.target.closest('#mode,#mini,#duck')) return; if (grab(...here(t), true)) { finger = t.identifier; e.preventDefault(); } else if (what(...here(t), 16, 'maybe')) maybe = [t.identifier, t.clientX, t.clientY]; }, { passive: false, capture: true });
 addEventListener('touchmove', e => {
   if (maybe && e.touches.length === 1) { const t = e.touches[0], dx = Math.abs(t.clientX - maybe[1]), dy = Math.abs(t.clientY - maybe[2]); if (dx + dy > 2) { if (dx > dy * 1.2 && e.cancelable && grab(maybe[1], maybe[2] + scrollY, 'maybe')) finger = t.identifier; maybe = null; } else { e.preventDefault(); } }
   if (finger === null) return; e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === finger && hand) { hand.x = t.clientX; hand.y = t.clientY; } }, { passive: false });
 for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { for (const t of e.changedTouches) if (t.identifier === finger) { finger = null; let_go(); } });
-addEventListener('blur', let_go);
+addEventListener('blur', () => { mine(); let_go(); });
 
 // ---- drawing ----
 // soft shade with a thin line: a thick one looks like paper, none at all looks lost.
@@ -338,9 +352,8 @@ function draw() {
 }
 function welcome() {                                           // one ball to start with, and an example if there is room
   const l = ledges.find(q => q.kind === 'shelf'); if (!l) return; place(l); const put = (u, rs) => { const m = { l, u, balls: rs.map(r => ({ x: 0, y: 0, r, a: 0, vx: 0, vy: 0 })), sway: 0, doom: 0 }; pose(m); men.push(m); };
-  home(); loose.push(iron); put(small() ? .24 : .2, [small() ? 9 : 13]); if (!small()) put(.9, [19, 14, 10]);
-  setTimeout(() => { if (running && !grabbed && !keep('gf-rolled') && scrollY < 60) say('ROLL ME', iron.x, iron.y - iron.r, 4200); }, 2600);
-  setTimeout(() => { const b = men[0]?.balls[0]; if (running && !keep('gf-snowmen') && b && men[0].balls.length === 1 && scrollY < 60) say('ROLL THE SNOW TOO', b.x, b.y - b.r, 4200); }, 14000);
+  home(); loose.push(iron); put(small() ? .24 : .13, [small() ? 13 : 19]); if (!small()) put(.9, [19, 14, 10]);
+  setTimeout(() => { if (!grabbed) show(); }, 1800);
 }
 function frame(t) {
   if (!root.classList.contains('xmas')) { running = false; lift.style.display = 'none'; if (hand) let_go(); root.classList.remove('grab'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); c.style.transform = ''; return; }

@@ -5,11 +5,7 @@
  "description": "Bowling with real physics. And a chair in the way.",
  "start_url": "./play.html",
  "scope": "./",
- "display": "fullscreen",
- "display_override": [
-  "fullscreen",
-  "standalone"
- ],
+ "display": "standalone",
  "orientation": "any",
  "background_color": "#120818",
  "theme_color": "#120818",
