@@ -146,7 +146,7 @@ Scores are checked on the server: the rules count every ball again. How that wor
 
 - `?xmas=1` or `?xmas=0` for Christmas or not
 - `?lane=STREET`, `ICE`, `ROOF`, `MARKET` or `MOON` to start on that lane
-- `?go=turf`, `dare` or `duel` to start in that mode
+- `?go=turf`, `dare` or `duel` to start in that mode, `?go=shop` or `?go=board` for the shop or the leaderboard
 
 For example: `play.html?xmas=0&lane=MOON`
 
