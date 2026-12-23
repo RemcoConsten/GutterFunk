@@ -27,15 +27,27 @@ Gutter Funk is a web app you can install. It gets its own icon, fills the screen
 
 Open it once while you are online. After that the train tunnel is no longer an excuse.
 
-## Get it as a Windows program
+## Download it
 
-Prefer a real `.exe`? Everything for that is in the [`standalone`](standalone) folder.
+You never have to: the website is the whole game. If you like files, everything is in the [`standalone`](standalone) folder.
+
+| You have | Take this |
+|---|---|
+| **Windows** | [`GutterFunk.exe`](standalone/GutterFunk.exe). One file, works offline. Uses the Edge or Chrome you already have |
+| **Mac or Linux** | [`gutter-funk.html`](standalone/gutter-funk.html). Open it in your browser. Needs internet when it starts. For offline, install the web app above |
+| **Trust issues** | Build the exe yourself, see below. We understand |
+
+On a file's page, press the **download** icon at the top right.
+
+Windows may say *"Windows protected your PC"*, because the exe is home-made and not signed. Choose *More info*, then *Run anyway*. Or build it yourself.
+
+### Build the exe yourself
 
 1. Download this repository: green **Code** button, then **Download ZIP**, and unzip it
 2. Open the `standalone` folder and double-click **`make-gutter-funk-exe.bat`**
-3. Wait for *Done*. **`GutterFunk.exe`** is now in the same folder
+3. Wait for *Done*. It replaces `GutterFunk.exe` with your own fresh one
 
-You need internet once, while it builds. After that the exe works offline, and you can move it or give it to somebody else. More in the [standalone README](standalone/README.md).
+There is nothing to install: the compiler is part of Windows. You need internet once, while it builds. More in the [standalone README](standalone/README.md).
 
 ## Watch the trailers
 
@@ -83,7 +95,7 @@ For example: `play.html?xmas=0&lane=MOON`
 - The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
 - All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
 - The font is Bangers, under the SIL Open Font License
-- There is nothing to build. To run it on your own computer, start a small web server in this folder, for example `python -m http.server`, and open `http://localhost:8000`
+- The website needs no building. To run it on your own computer, start a small web server in this folder, for example `python -m http.server`, and open `http://localhost:8000`
 
 ## Credits
 
