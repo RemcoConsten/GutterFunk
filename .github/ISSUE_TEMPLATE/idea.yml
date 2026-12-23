@@ -1,0 +1,9 @@
+name: I have an idea
+description: A lane, a rival, a thing in the way
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: "What is the idea?", placeholder: "A lane on a ferry. It leaves." }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: "How silly is it?", options: [A bit, Quite, Very, You will call somebody] }

@@ -3,6 +3,25 @@
 <p align="center"><b>Bowling with real physics. And a chair in the way.</b><br>
 Runs in your browser, on a computer or a phone. Free, no account, no ads, one duck.</p>
 
+<p align="center">
+<a href="https://remcoconsten.github.io/GutterFunk/"><img alt="play: in your browser" src="https://img.shields.io/badge/play-in%20your%20browser-ff1f8f?style=flat-square"></a>
+<a href="https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml/badge.svg?branch=main"></a>
+<a href="CHANGELOG.md"><img alt="version: 1.0.0-rc.1" src="https://img.shields.io/badge/version-1.0.0--rc.1-6a24e0?style=flat-square"></a>
+<a href="#every-way-to-play"><img alt="installable: works offline" src="https://img.shields.io/badge/installable-works%20offline-12b886?style=flat-square&logo=pwa&logoColor=white"></a>
+<br>
+<a href="standalone/GutterFunk.exe"><img alt="Windows: exe" src="https://img.shields.io/badge/Windows-exe-0078d4?style=flat-square"></a>
+<a href="#every-way-to-play"><img alt="Mac: yes" src="https://img.shields.io/badge/Mac-yes-555555?style=flat-square&logo=apple&logoColor=white"></a>
+<a href="#every-way-to-play"><img alt="Linux: yes" src="https://img.shields.io/badge/Linux-yes-e0a800?style=flat-square&logo=linux&logoColor=white"></a>
+<a href="#every-way-to-play"><img alt="Android: yes" src="https://img.shields.io/badge/Android-yes-3ddc84?style=flat-square&logo=android&logoColor=white"></a>
+<a href="#every-way-to-play"><img alt="iPhone: yes" src="https://img.shields.io/badge/iPhone-yes-333333?style=flat-square&logo=apple&logoColor=white"></a>
+<br>
+<a href="https://threejs.org"><img alt="three.js: 0.170" src="https://img.shields.io/badge/three.js-0.170-000000?style=flat-square&logo=threedotjs&logoColor=white"></a>
+<a href="https://github.com/pmndrs/cannon-es"><img alt="cannon-es: 0.20" src="https://img.shields.io/badge/cannon--es-0.20-8a4b08?style=flat-square"></a>
+<img alt="tracking: none" src="https://img.shields.io/badge/tracking-none-1fa54e?style=flat-square">
+<img alt="ducks: 1" src="https://img.shields.io/badge/ducks-1-ffb800?style=flat-square">
+<img alt="chairs: in the way" src="https://img.shields.io/badge/chairs-in%20the%20way-c9762e?style=flat-square">
+</p>
+
 <p align="center"><img src="preview.webp" alt="A chair gets bowled over, fireworks go off above the lane, pins regret everything" width="720"></p>
 
 ## Play
@@ -17,29 +36,49 @@ It starts as a Christmas card. The switch in the corner turns it back into a nor
 | **Phone** | Set the curve bar, then swipe up the lane. Or hold the power bar and let go |
 | **Moving over** | Drag the ball sideways |
 
-## Install it as an app
+## Every way to play
 
-Gutter Funk is a web app you can install. It gets its own icon, fills the screen and also works without internet.
+The website is the whole game, so you never have to download anything. But some people like files, and some people like trains without wifi.
+
+| | How | Windows | Mac | Linux | Phone | Offline |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| 1 | **[The website](https://remcoconsten.github.io/GutterFunk/)**. Click, play | ✅ | ✅ | ✅ | ✅ | |
+| 2 | **[Install it as an app](#install-it-as-an-app)**. Own icon, full screen | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | **[`gutter-funk.html`](standalone/gutter-funk.html)**. One file with everything inside, open it in your browser | ✅ | ✅ | ✅ | | ✅ |
+| 4 | **[`GutterFunk.exe`](standalone/GutterFunk.exe)**. A ready-made program | ✅ | | | | ✅ |
+| 5 | **[Build that exe yourself](#build-the-exe-yourself)** | ✅ | | | | ✅ |
+| 6 | **[Run the website on your own computer](#run-the-website-yourself)** | ✅ | ✅ | ✅ | | ✅ |
+
+**Not sure?** Take number 1. On Mac or Linux without internet, take number 3.
+
+To download a file from GitHub, open it and press the download icon at the top right.
+
+### Install it as an app
 
 - **Android, Chrome or Edge:** press **Install the game** on the website, or choose *Install app* in the browser menu
 - **iPhone and iPad:** open the website in Safari, tap *Share*, then *Add to Home Screen*
-- **Mac, Safari:** *File*, then *Add to Dock*
+- **Mac:** in Safari choose *File*, then *Add to Dock*. In Chrome or Edge, use the install icon in the address bar
+- **Linux:** in Chrome, Chromium or Edge, use the install icon in the address bar
 
 Open it once while you are online. After that the train tunnel is no longer an excuse.
 
-## Download it
+### Mac and Linux, in a window of its own
 
-You never have to: the website is the whole game. If you like files, everything is in the [`standalone`](standalone) folder.
+Download [`gutter-funk.html`](standalone/gutter-funk.html) and double-click it. If you want a clean window without tabs, and you have Chrome, use the terminal:
 
-| You have | Take this |
-|---|---|
-| **Windows** | [`GutterFunk.exe`](standalone/GutterFunk.exe). One file, works offline. Uses the Edge or Chrome you already have |
-| **Mac or Linux** | [`gutter-funk.html`](standalone/gutter-funk.html). Open it in your browser. Needs internet when it starts. For offline, install the web app above |
-| **Trust issues** | Build the exe yourself, see below. We understand |
+```sh
+# Mac
+open -na "Google Chrome" --args --app="file://$HOME/Downloads/gutter-funk.html"
 
-On a file's page, press the **download** icon at the top right.
+# Linux (the command can also be chromium or microsoft-edge)
+google-chrome --app="file://$HOME/Downloads/gutter-funk.html"
+```
 
-Windows may say *"Windows protected your PC"*, because the exe is home-made and not signed. Choose *More info*, then *Run anyway*. Or build it yourself.
+### The Windows exe
+
+`GutterFunk.exe` is one file. It uses the Edge, Chrome or Brave you already have to show the game in its own window.
+
+Windows may say *"Windows protected your PC"*, because the exe is home-made and not signed. Choose *More info*, then *Run anyway*. Or do not trust us at all, and use the next option.
 
 ### Build the exe yourself
 
@@ -47,7 +86,17 @@ Windows may say *"Windows protected your PC"*, because the exe is home-made and 
 2. Open the `standalone` folder and double-click **`make-gutter-funk-exe.bat`**
 3. Wait for *Done*. It replaces `GutterFunk.exe` with your own fresh one
 
-There is nothing to install: the compiler is part of Windows. You need internet once, while it builds. More in the [standalone README](standalone/README.md).
+There is nothing to install and it works without internet: the compiler is part of Windows, and the game with its libraries is already in the download. More in the [standalone README](standalone/README.md).
+
+### Run the website yourself
+
+```sh
+git clone https://github.com/RemcoConsten/GutterFunk.git
+cd GutterFunk
+python3 -m http.server
+```
+
+Then open `http://localhost:8000`. On Windows the last command is `python -m http.server`. Any other small web server works too. There is nothing to build.
 
 ## Watch the trailers
 
@@ -95,7 +144,13 @@ For example: `play.html?xmas=0&lane=MOON`
 - The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
 - All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
 - The font is Bangers, under the SIL Open Font License
-- The website needs no building. To run it on your own computer, start a small web server in this folder, for example `python -m http.server`, and open `http://localhost:8000`
+- Every change is tested on real Windows, Mac and Linux machines: the exe is built and started, and a ball is thrown in three browser engines. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml)
+
+## Something broken?
+
+[Open an issue](https://github.com/RemcoConsten/GutterFunk/issues/new/choose) and say what you were bowling on. Want to change something yourself? Read [CONTRIBUTING](CONTRIBUTING.md). What changed when is in the [CHANGELOG](CHANGELOG.md).
+
+**Black screen or a message about 3D?** Turn on hardware acceleration in your browser, or try another one. **Slow?** Set *Picture* to low and leave *Rays* off.
 
 ## Credits
 

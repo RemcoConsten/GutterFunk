@@ -18,10 +18,10 @@ if exist "%TMPD%" rmdir /s /q "%TMPD%"
 mkdir "%TMPD%"
 copy /y "gutter-funk.html" "%TMPD%\game.html" >nul
 
-echo [1/3] Unpacking and downloading the 3D and physics libraries...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $ProgressPreference='SilentlyContinue'; $q=[string][char]34; $d=$env:TMPD; $a=[IO.File]::ReadAllLines($env:SELF); function Part($n){ $s=[Array]::IndexOf($a,'::BEGIN '+$n); $e=[Array]::IndexOf($a,'::END '+$n); $a[($s+1)..($e-1)] }; [IO.File]::WriteAllLines($d+'\app.cs',[string[]](Part 'CS')); [IO.File]::WriteAllBytes($d+'\app.ico',[Convert]::FromBase64String(-join (Part 'ICO'))); $o=@('/nologo','/target:winexe','/optimize+','/r:System.Windows.Forms.dll',('/win32icon:'+$q+$d+'\app.ico'+$q),('/resource:'+$q+$d+'\game.html'+$q+',game.html')); $i=0; foreach($u in (Part 'URLS')){ $f=$d+'\lib'+($i++)+'.js'; Invoke-WebRequest -UseBasicParsing -Uri $u -OutFile $f; $o+='/resource:'+$q+$f+$q+','+$u.Substring(25) }; $o+=$q+$d+'\app.cs'+$q; [IO.File]::WriteAllLines($d+'\app.rsp',[string[]]$o)"
+echo [1/3] Unpacking...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $q=[string][char]34; $d=$env:TMPD; $a=[IO.File]::ReadAllLines($env:SELF); function Part($n){ $s=[Array]::IndexOf($a,'::BEGIN '+$n); $e=[Array]::IndexOf($a,'::END '+$n); $a[($s+1)..($e-1)] }; [IO.File]::WriteAllLines($d+'\app.cs',[string[]](Part 'CS')); [IO.File]::WriteAllBytes($d+'\app.ico',[Convert]::FromBase64String(-join (Part 'ICO'))); $o=@('/nologo','/target:winexe','/optimize+','/r:System.Windows.Forms.dll',('/win32icon:'+$q+$d+'\app.ico'+$q),('/resource:'+$q+$d+'\game.html'+$q+',game.html')); $o+=$q+$d+'\app.cs'+$q; [IO.File]::WriteAllLines($d+'\app.rsp',[string[]]$o)"
 if errorlevel 1 (
-  echo That did not work. Check your internet connection and try again.
+  echo Unpacking failed, see the message above.
   pause & exit /b 1
 )
 
@@ -38,23 +38,6 @@ echo Done: GutterFunk.exe is in this folder. It works on its own, also offline.
 pause
 exit /b 0
 
-::BEGIN URLS
-https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Reflector.js
-https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js
-https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js
-::END URLS
 ::BEGIN CS
 using System;
 using System.Diagnostics;
@@ -85,9 +68,8 @@ static class Program {
       string first = r.ReadLine(); if (first == null) return;
       string line; while ((line = r.ReadLine()) != null && line.Length > 0) { }
       string[] q = first.Split(' '); string path = q.Length > 1 ? Uri.UnescapeDataString(q[1].Split('?')[0]) : "/";
-      byte[] body = path == "/" ? Res("game.html") : path.StartsWith("/cdn/") ? Res(path.Substring(5)) : null;
-      if (body != null && path == "/") body = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(body).Replace("https://cdn.jsdelivr.net/", "/cdn/"));
-      string head = "HTTP/1.1 " + (body == null ? "404 Not Found" : "200 OK") + "\r\nContent-Type: " + (path == "/" ? "text/html" : "text/javascript") + "; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: " + (body == null ? 0 : body.Length) + "\r\nConnection: close\r\n\r\n";
+      byte[] body = path == "/" ? Res("game.html") : null;
+      string head = "HTTP/1.1 " + (body == null ? "404 Not Found" : "200 OK") + "\r\nContent-Type: " + "text/html" + "; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: " + (body == null ? 0 : body.Length) + "\r\nConnection: close\r\n\r\n";
       byte[] h = Encoding.ASCII.GetBytes(head); n.Write(h, 0, h.Length); if (body != null) n.Write(body, 0, body.Length); n.Flush();
     } catch (IOException) { } catch (SocketException) { }
   }

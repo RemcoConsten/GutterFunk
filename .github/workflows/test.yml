@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   windows:
     name: Windows exe
@@ -15,9 +18,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: The included exe serves the game
         shell: pwsh
+        timeout-minutes: 4
         run: .github/tests/exe.ps1 standalone/GutterFunk.exe
       - name: The bat builds a fresh exe
         shell: cmd
+        timeout-minutes: 4
         run: |
           mkdir fresh
           copy standalone\make-gutter-funk-exe.bat fresh
@@ -27,6 +32,7 @@ jobs:
           if not exist fresh\GutterFunk.exe exit /b 1
       - name: The fresh exe serves the game
         shell: pwsh
+        timeout-minutes: 4
         run: .github/tests/exe.ps1 fresh/GutterFunk.exe
       - uses: actions/upload-artifact@v4
         with:
@@ -35,7 +41,7 @@ jobs:
   browsers:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -54,5 +60,5 @@ jobs:
         if: always()
         with:
           name: picture-${{ matrix.browser }}
-          path: result-*.png
+          path: result-*.jpg
           if-no-files-found: ignore

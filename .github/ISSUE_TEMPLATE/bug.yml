@@ -1,0 +1,18 @@
+name: Something is broken
+description: A bug, a glitch, or a pin that refuses to fall
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What happened?", placeholder: "The ball went left. I went right." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "What are you playing on?", placeholder: "Samsung S25 with Chrome, or Windows 11 with the exe" }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: "Which version?", options: [Website, Installed app, Windows exe, Offline html file, My own copy] }
+  - type: textarea
+    attributes: { label: Picture or video, description: "Drag it in here. Optional, but very helpful" }
+  - type: checkboxes
+    attributes:
+      label: One more thing
+      options: [{ label: I put the chair back }]
