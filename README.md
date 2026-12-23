@@ -156,7 +156,7 @@ For example: `play.html?xmas=0&lane=MOON`
 
 ## License
 
-[CC BY-NC 4.0](LICENSE). Play it, change it, translate it, share it. Two rules: give credit to Remco Consten with a link to this page and say what you changed, and do not make money with it. The libraries and the font keep their own licenses, see above.
+[CC BY-NC 4.0](LICENSE). Play it, change it, translate it, share it. Two rules: give credit with a link to this page and say what you changed, and do not make money with it. The libraries and the font keep their own licenses, see above.
 
 ## Credits
 
