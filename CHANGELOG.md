@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 1.0.0-rc.2, 23 December 2026
 
 **New**
 - Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want to post. Kevin and the other rivals are already on it, but you only see their names once you have met them

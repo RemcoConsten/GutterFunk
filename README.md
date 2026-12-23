@@ -6,7 +6,7 @@ Runs in your browser, on a computer or a phone. Free, no account, no ads, one du
 <p align="center">
 <a href="https://remcoconsten.github.io/GutterFunk/"><img alt="play: in your browser" src="https://img.shields.io/badge/play-in%20your%20browser-ff1f8f?style=flat-square"></a>
 <a href="https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml/badge.svg?branch=main"></a>
-<a href="CHANGELOG.md"><img alt="version: 1.0.0-rc.1" src="https://img.shields.io/badge/version-1.0.0--rc.1-6a24e0?style=flat-square"></a>
+<a href="CHANGELOG.md"><img alt="version: 1.0.0-rc.2" src="https://img.shields.io/badge/version-1.0.0--rc.2-6a24e0?style=flat-square"></a>
 <a href="#every-way-to-play"><img alt="installable: works offline" src="https://img.shields.io/badge/installable-works%20offline-12b886?style=flat-square&logo=pwa&logoColor=white"></a>
 <br>
 <a href="standalone/GutterFunk.exe"><img alt="Windows: exe" src="https://img.shields.io/badge/Windows-exe-0078d4?style=flat-square"></a>
