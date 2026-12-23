@@ -1,0 +1,30 @@
+# Separate from the other tests, because GitHub often has no free Mac
+name: Tests on Mac
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mac:
+    name: Mac with Safari engine
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.49 && npx playwright install --with-deps webkit
+      - name: Throw a ball
+        run: node .github/tests/play.mjs webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: picture-webkit
+          path: result-*.jpg
+          if-no-files-found: ignore

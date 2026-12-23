@@ -52,7 +52,6 @@ jobs:
           - { name: Windows with Firefox, os: windows-latest, browser: firefox }
           - { name: Windows with Chromium, os: windows-latest, browser: chromium }
           - { name: Linux with Firefox, os: ubuntu-latest, browser: firefox }
-          - { name: Mac with Safari engine, os: macos-latest, browser: webkit }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
