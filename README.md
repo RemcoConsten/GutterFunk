@@ -101,6 +101,7 @@ Then open `http://localhost:8000`. On Windows the last command is `python -m htt
 ## Watch the trailers
 
 - [The Christmas trailer](trailers/gutter-funk-christmas-trailer.mp4): the official rules of a quiet Christmas
+- [The Christmas trailer, small](trailers/gutter-funk-christmas-whatsapp.mp4): the same film under 16 MB, made for WhatsApp and other chats
 - [The original trailer](trailers/gutter-funk-trailer.mp4): the official rules of bowling
 
 Press **Download** (or *View raw*) if GitHub does not play them.
@@ -144,7 +145,7 @@ For example: `play.html?xmas=0&lane=MOON`
 - The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
 - All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
 - The font is Bangers, under the SIL Open Font License
-- Every change is tested on real machines: Windows builds and starts the exe, and balls are thrown in Chromium and Firefox on Windows and in Safari's engine on a Mac. Linux gets a start check. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml)
+- Every change is tested on real machines: Windows builds and starts the exe, and the game is played in Chromium, Firefox and Safari's engine on Windows, Mac and Linux. Machines without a graphics card only have to start it. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml)
 
 ## Something broken?
 

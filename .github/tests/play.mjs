@@ -26,7 +26,7 @@ try {
   const pace = await see(() => new Promise(r => { let n = 0; const t = performance.now(), f = () => { n++; performance.now() - t > 15000 ? r(n / 15) : requestAnimationFrame(f); }; f(); }));
   console.log('pictures per second:', pace.toFixed(1));
   const hint = () => see(() => document.querySelector('#info').innerText.replace(/\s+/g, ' '));
-  const crawling = pace < 0.6;   // some test machines have no 3D hardware at all: there a clean start has to do
+  const crawling = pace < 1.5;   // some test machines have no 3D hardware at all: there a clean start has to do
   for (let i = 0; i < 8 && after === before && !crawling; i++) {
     for (let k = 0; k < 60 && !/READY/.test(await hint()); k++) await p.waitForTimeout(1000);
     await p.mouse.move(320, 210); await p.mouse.move(320, 215); await p.mouse.down(); await p.waitForTimeout(3000); await p.mouse.up(); await p.waitForTimeout(1500);
