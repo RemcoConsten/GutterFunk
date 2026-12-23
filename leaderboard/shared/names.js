@@ -58,7 +58,9 @@ const strict = word => {
 };
 export const PART = `^.*(?:${[...ANYWHERE.map(w => loose(w, ' ?')), ...INSIDE.map(w => loose(w, ''))].join('|')}|(?:^|[^0-9])14 ?88(?:[^0-9]|$)).*$`;
 // a word starts and ends where no letter touches it, also not with digits in between: "ass99" is a word, "T1T4N" is not
-export const WHOLE = `^(?:.* )?[0-9!]*(?:${BEFORE})?(?:${[...INSIDE, ...WORD].map(strict).join('|')})(?:${AFTER})?[0-9!]*(?: .*)?$`;
+// Google allows 4,096 characters per pattern, so this is a list of patterns
+const pack = (list, max) => list.reduce((l, w) => { const last = l.at(-1); if (last && last.length + w.length < max) l[l.length - 1] = last + '|' + w; else l.push(w); return l; }, []);
+export const WHOLE = pack([...INSIDE, ...WORD].map(strict), 3800).map(part => `^(?:.* )?[0-9!]*(?:${BEFORE})?(?:${part})(?:${AFTER})?[0-9!]*(?: .*)?$`);
 
 // ---- the same steps as nameOk() in the rules
 const js = s => s.replace(/\\x\{/g, '\\u{'), RX = new Map();
@@ -68,7 +70,7 @@ export const plain = name => FOLD.reduce((s, [re, to]) => s.replace(all(re), to)
 export const squash = name => plain(name).replace(/[^a-z0-9]+/g, '');      // the id of a document in "bans"
 export function isClean(name) {
   const low = plain(name).replace(all(ALLOWED), ' ');
-  return ![low.replace(/[^a-z0-9!]+/g, ' '), low.replace(/[^a-z0-9]+/g, ' ')].some(s => matches(s, PART) || matches(s, WHOLE));
+  return ![low.replace(/[^a-z0-9!]+/g, ' '), low.replace(/[^a-z0-9]+/g, ' ')].some(s => matches(s, PART) || WHOLE.some(w => matches(s, w)));
 }
 
 // { ok, name } with the tidied name, or { ok: false, detail: 'short' | 'long' | 'chars' | 'bad' }

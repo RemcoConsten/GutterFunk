@@ -39,3 +39,8 @@ test('the rules agree with the page on every name', () => {
   for (const n of [...BAD, ...TRICKS, ...SHAPES.filter(n => n !== undefined), ' Ann', 'Ann ', 'A  nn', 'A\u00a0nn']) assert.equal(ask(n), false, String(n));
   assert.ok(most < 1000, String(most));
 });
+
+test('every pattern fits the limit of Google: 4,096 characters', async () => {
+  const N = await import('../shared/names.js');
+  for (const p of [N.PART, N.SHAPE, N.ALLOWED, ...N.WHOLE, ...N.FOLD.map(f => f[0])]) assert.ok(p.length <= 4096, String(p.length));
+});

@@ -39,7 +39,7 @@ service cloud.firestore {
     }
     function bad(s) {
       return s.matches({{PART}})
-        || s.matches({{WHOLE}});
+        || {{WHOLE}};
     }
     function clean(low) { return !bad(low.replace('[^a-z0-9!]+', ' ')) && !bad(low.replace('[^a-z0-9]+', ' ')); }
     function nameOk(n, uid) {
