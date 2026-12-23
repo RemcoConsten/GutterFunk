@@ -1,0 +1,61 @@
+{
+ "id": "./play.html",
+ "name": "Gutter Funk",
+ "short_name": "Gutter Funk",
+ "description": "Bowling with real physics. And a chair in the way.",
+ "start_url": "./play.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#120818",
+ "theme_color": "#120818",
+ "lang": "en",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Bowl on the moon",
+   "short_name": "Moon",
+   "url": "./play.html?lane=MOON",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Dares",
+   "url": "./play.html?go=dare",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

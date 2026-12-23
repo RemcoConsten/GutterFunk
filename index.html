@@ -1,58 +1,241 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="xmas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gutter Funk</title>
-<meta name="description" content="A free browser bowling game with real physics and far too much furniture on the lane.">
-<meta property="og:title" content="Gutter Funk">
-<meta property="og:description" content="Bowling with real physics and far too much furniture on the lane.">
-<meta name="theme-color" content="#120818">
-<link rel="icon" href="logo.png">
+<title>Merry Christmas 2026 from Remco</title>
+<meta name="description" content="A Christmas card with a free bowling game inside. Real physics, far too much furniture.">
+<meta property="og:title" content="Merry Christmas 2026 from Remco">
+<meta property="og:description" content="A Christmas card with a free bowling game inside. Real physics, far too much furniture.">
+<meta property="og:image" content="xposter.jpg">
+<meta name="theme-color" content="#0d1a44">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{if(localStorage.getItem('gf-site')==='normal')document.documentElement.className=''}catch{}</script>
 <style>
 @font-face{font-family:Bangers;src:url(bangers.woff2) format("woff2");font-display:swap}
-:root{--ink:#120818;--yel:#ffe600;--mag:#ff1f8f;--lime:#b6ff1a;--cy:#12d8f5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:#fff;font:400 20px/1.45 Bangers,"Comic Sans MS",sans-serif;letter-spacing:.03em}
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px 60px;text-align:center;background:linear-gradient(#12081833,#12081800 40%,var(--ink)),url(hero.jpg) center/cover}
-.hero img{width:min(820px,92vw);max-height:58vh;object-fit:contain}
-.hero p{margin:0;font-size:clamp(22px,3vw,36px);line-height:1.1;max-width:22em;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;text-wrap:balance}
-.btn{display:inline-block;color:#fff;text-decoration:none;border:6px solid var(--ink);background:var(--mag);font-size:clamp(34px,5vw,58px);line-height:1;padding:14px 46px 16px;transform:skewX(-8deg) rotate(-2deg);box-shadow:9px 9px 0 var(--ink);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;transition:translate .12s,box-shadow .12s}
+:root{--ink:#120818;--bg:#120818;--head:#ffe600;--btn:#ff1f8f;--key:#b6ff1a;--soft:#e9dcf5;--line:#fff;--focus:#12d8f5;--hero:url(hero.jpg);--ball:radial-gradient(circle at 34% 26%,#fff 0 7%,transparent 8%),radial-gradient(circle at 62% 38%,#120818 0 6%,transparent 7%),radial-gradient(circle at 74% 52%,#120818 0 6%,transparent 7%),radial-gradient(circle at 57% 56%,#120818 0 6%,transparent 7%),conic-gradient(from 40deg,#7a2bff,#12d8f5,#ff1f8f,#ff9a1f,#7a2bff)}
+.xmas{--ink:#0a1230;--bg:#0d1a44;--head:#fff;--btn:#e3122f;--key:#7dffa8;--soft:#d5e2ff;--line:#fff;--focus:#ffc93a;--hero:url(xhero.jpg);--ball:radial-gradient(circle at 34% 26%,#fff 0 7%,transparent 8%),linear-gradient(#e3122f 0 22%,#ffc93a 22% 27%,#157a3c 27% 73%,#ffc93a 73% 78%,#e3122f 78%)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:#fff;font:400 20px/1.45 Bangers,"Comic Sans MS",sans-serif;letter-spacing:.03em;overflow-x:hidden}
+html:not(.xmas) .x,.xmas .n{display:none!important}
+.out{-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
+.top{position:relative;z-index:3;padding:14px 20px 40px;text-align:center;background:#c40d27;border-bottom:6px solid #fff}
+.top b{display:block;font-weight:400;font-size:clamp(38px,8.4vw,112px);line-height:1;text-wrap:balance}
+.top span{font-size:clamp(20px,2.6vw,32px);color:#ffd98a}
+.bulbs{position:absolute;left:0;right:0;bottom:-19px;height:34px;display:flex;justify-content:space-around}
+.bulbs i{width:17px;height:26px;border-radius:50% 50% 50% 50%/36% 36% 64% 64%;border:3px solid var(--ink);background:var(--c);animation:lamp 1.4s steps(2,jump-none) infinite}
+.bulbs i:nth-child(2n){animation-delay:-.7s}@keyframes lamp{from{filter:brightness(1.25)}to{filter:brightness(.45)}}
+.warn{position:relative;z-index:3;background:repeating-linear-gradient(-45deg,#ffe600 0 34px,#120818 34px 68px);padding:9px}
+.warn b{display:block;width:fit-content;margin:auto;background:#120818;color:#ffe600;font-weight:400;font-size:clamp(19px,2.6vw,30px);line-height:1.15;padding:7px 22px;text-align:center}
+.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 20px 70px;text-align:center;background:linear-gradient(transparent 60%,var(--bg)),var(--hero) center/cover}
+.hero h1{margin:0}.hero h1 img{display:block;width:min(760px,90vw);max-height:52vh;height:auto;object-fit:contain}
+.hero p{margin:0;font-size:clamp(22px,3vw,36px);line-height:1.1;max-width:24em;text-wrap:balance}
+.btn{display:inline-block;color:#fff;text-decoration:none;border:6px solid var(--ink);background:var(--btn);font:inherit;font-size:clamp(34px,5vw,58px);line-height:1;padding:14px 46px 16px;cursor:pointer;transform:skewX(-8deg) rotate(-2deg);box-shadow:9px 9px 0 var(--ink);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;transition:translate .12s,box-shadow .12s}
 .btn:hover{translate:-3px -3px;box-shadow:13px 13px 0 var(--ink)}.btn:active{translate:5px 5px;box-shadow:3px 3px 0 var(--ink)}
-.btn:focus-visible,a:focus-visible,video:focus-visible{outline:5px solid var(--cy);outline-offset:4px}
+.btn.s{font-size:clamp(23px,2.7vw,32px);padding:10px 26px 12px;border-width:5px;background:#1fa54e}
+.end .btn{border-color:#fff;box-shadow:7px 7px 0 #fff}
+:is(a,button,video):focus-visible{outline:5px solid var(--focus);outline-offset:4px}
 .go{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;margin-top:12px}
-.sub{color:var(--yel);font-size:26px;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
-main{max-width:1120px;margin:auto;padding:0 20px 80px}
-h2{font-weight:400;font-size:clamp(40px,6vw,70px);line-height:1;margin:90px 0 26px;color:var(--yel)}
-video{display:block;width:100%;aspect-ratio:16/9;border:6px solid #fff;background:#000}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
-.modes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:5px solid #fff}
-h3{font-weight:400;font-size:38px;line-height:1;margin:16px 0 6px}.modes p{margin:0;font-size:21px;color:#e9dcf5}
-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0;font-size:24px}dt{color:var(--lime)}dd{margin:0}
-.end{margin-top:90px;text-align:center}
-footer{padding:0 20px 40px;text-align:center;color:#b9a6cc;font-size:17px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.sub{color:#ffe600;font-size:26px}
+#mode{position:fixed;z-index:20;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;color:#fff;background:var(--ink);border:4px solid #fff;font:inherit;font-size:21px;line-height:1;padding:9px 12px 9px 17px;cursor:pointer}
+#mode i{position:relative;width:74px;height:38px;border-radius:19px;border:4px solid #fff;background:#7a2bff}
+.xmas #mode i{background:#1fa54e}
+#mode i::after{content:"";position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;background:var(--ball);transition:left .3s cubic-bezier(.4,1.5,.6,1),rotate .3s}
+.xmas #mode i::after{left:36px;rotate:360deg}
+main{overflow-x:clip}
+.band{--dot:#0002;position:relative;margin-top:-5vw;padding:calc(5vw + 46px) 0 calc(5vw + 64px);clip-path:polygon(0 5vw,100% 0,100% 100%,0 calc(100% - 5vw));background:radial-gradient(circle,var(--dot) 0 5px,transparent 5.6px) 0 0/22px 22px,radial-gradient(circle,var(--dot) 0 5px,transparent 5.6px) 11px 11px/22px 22px,var(--c)}
+.band:nth-child(even){clip-path:polygon(0 0,100% 5vw,100% calc(100% - 5vw),0 100%)}
+.band:first-child{margin-top:0;padding-top:46px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 5vw))}.band.end{clip-path:polygon(0 0,100% 5vw,100% 100%,0 100%)}
+.in{max-width:1240px;margin:auto;padding:0 24px}
+.dark{--c:var(--bg);--dot:#ffffff0d}.one{--c:#ff1f8f}.two{--c:#0fa3d6}.three{--c:#ffd400}.four{--c:#6a24e0}.five{--c:#ff7a00}
+.six{--c:#12b886}.xmas .six{--c:#17924a}.xmas .one{--c:#d5122c}.xmas .two{--c:#2f7fe0}.xmas .three{--c:#17924a}.xmas .four{--c:#123a8c}.xmas .five{--c:#d5122c}
+h2{width:fit-content;max-width:100%;margin:0 0 40px;padding:8px 26px 12px;font-weight:400;font-size:clamp(34px,5.4vw,68px);line-height:1;text-wrap:balance;color:#fff;background:var(--ink);transform:skewX(-8deg) rotate(-1.6deg);box-shadow:9px 9px 0 #fff}
+.dark h2{color:var(--ink);background:var(--head);box-shadow:9px 9px 0 var(--btn)}.band:nth-child(even) h2{margin-left:auto;rotate:2.6deg}
+.card{display:block;position:relative;color:var(--ink);background:#fff;border:6px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:16px 18px 18px;text-decoration:none;rotate:-1.3deg;transition:rotate .18s,scale .18s,translate .12s,box-shadow .12s}
+.card:nth-child(even){rotate:1.5deg}.card:nth-child(3n){rotate:-.6deg}
+.card h3{margin:0 0 4px;font-weight:400;font-size:34px;line-height:1}.card p{margin:0;font-size:20px;line-height:1.3;text-wrap:pretty}
+.card img{display:block;width:calc(100% + 36px);height:auto;margin:-16px -18px 14px;border-bottom:6px solid var(--ink)}
+a.card:hover{rotate:0deg;scale:1.035;z-index:2}a.card:active{translate:5px 5px;box-shadow:3px 3px 0 var(--ink)}
+.hit{position:absolute;right:-12px;top:-18px;padding:6px 14px 8px;font-style:normal;font-size:23px;line-height:1;color:var(--ink);background:#b6ff1a;border:5px solid var(--ink);rotate:5deg;scale:0;transition:scale .2s cubic-bezier(.4,1.7,.6,1)}
+a.card:hover .hit,a.card:focus-visible .hit{scale:1}@media(hover:none){.hit{scale:1;font-size:19px;padding:4px 11px 6px}}
+.three>.in .bits,.bits{margin:0;padding:0;list-style:none}
+.three .in{max-width:1240px}.one .three{padding:0}
+div.three{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
+.five .in{max-width:1240px}div.five{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}.lane h3{font-size:30px}.lane p{font-size:18px}.lane{padding:14px 14px 16px}.lane img{width:calc(100% + 28px);margin:-14px -14px 12px}
+.bits{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px}.bits .card{padding-left:112px;min-height:118px}.bits b{position:absolute;left:-14px;top:-20px;width:114px;text-align:center;font-weight:400;font-size:92px;line-height:1;color:#fff;-webkit-text-stroke:.14em var(--ink);rotate:-8deg}
+.bits .card:nth-child(1) b{color:#ff4fa8}.bits .card:nth-child(2) b{color:#ffe600}.bits .card:nth-child(3) b{color:#5ff08a}.bits .card:nth-child(4) b{color:#5ad8ff}.bits .card:nth-child(5) b{color:#ff9a3c}.bits .card:nth-child(6) b{color:#c79bff}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0;font-size:20px;line-height:1.25;align-content:start}dt{color:#d10f63}.xmas dt{color:#c40d27}dd{margin:0}
+.tv{position:relative;border:8px solid #fff;box-shadow:14px 14px 0 var(--btn);background:#000;rotate:-.6deg}video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+#vp{position:absolute;inset:0;width:100%;display:grid;place-items:center;align-content:center;gap:12px;border:0;background:#12081855;color:#fff;font:inherit;font-size:clamp(24px,3.4vw,42px);line-height:1;cursor:pointer}
+#vp i{position:relative;width:clamp(96px,15vw,190px);aspect-ratio:1;border-radius:50%;border:7px solid var(--ink);box-shadow:0 0 0 6px #fff;background:var(--ball);transition:scale .2s cubic-bezier(.4,1.7,.6,1)}
+#vp i::after{content:"";position:absolute;left:37%;top:27%;width:36%;height:46%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 0 0 #000)}#vp i{--ball:conic-gradient(from 40deg,#7a2bff,#12a8d5,#ff1f8f,#ff7a1f,#7a2bff)}.xmas #vp i{--ball:linear-gradient(#e3122f 0 22%,#ffc93a 22% 27%,#157a3c 27% 73%,#ffc93a 73% 78%,#e3122f 78%)}
+#vp:hover i{scale:1.12}#vp[hidden]{display:none}
+.chair{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}
+#chair{background:none;border:0;padding:0 24px;cursor:pointer;color:#fff}
+#chair svg{display:block;width:230px;height:auto;transform-origin:88% 96%;transition:rotate .45s cubic-bezier(.5,0,.9,.6)}
+#chair[aria-pressed=true] svg{rotate:88deg;translate:-165px 0}
+.say{flex:1 1 320px;max-width:640px;padding:22px 28px}.say::before{content:"";position:absolute;left:-31px;top:50%;width:30px;height:34px;background:var(--ink);clip-path:polygon(100% 0,100% 100%,0 50%)}.card.say p{margin:0 0 8px;font-size:clamp(26px,3vw,38px);line-height:1.15;min-height:2.3em;text-wrap:balance}.say small{font-size:21px;color:#c40d27}
+.take{display:flex;flex-wrap:wrap;gap:34px 56px;align-items:center;justify-content:center}.take img{width:min(270px,60vw);height:auto;rotate:-5deg;filter:drop-shadow(9px 9px 0 var(--ink))}.take .card{flex:0 1 620px;padding:24px 30px 28px}.take h3{font-size:clamp(38px,5vw,60px);margin-bottom:10px}.take p{font-size:23px}.take .btn{margin:22px 0 4px}#how:not(:empty){margin-top:18px;color:#c40d27}
+.fun{margin-top:60px;display:flex;flex-wrap:wrap;gap:30px;align-items:center}
+.end .in{text-align:center;padding-top:34px}
+footer{position:relative;padding:34px 20px 110px;text-align:center;color:var(--soft);font-size:18px}
+#duck{position:absolute;left:0;top:-34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);animation:walk 26s linear infinite}#duck svg{display:block;width:62px;animation:wad .36s ease-in-out infinite alternate}
+@keyframes walk{0%{transform:translateX(-80px)}49.9%{transform:translateX(calc(100vw + 10px))}50%{transform:translateX(calc(100vw + 10px)) scaleX(-1)}99.9%{transform:translateX(-80px) scaleX(-1)}}@keyframes wad{from{rotate:-7deg}to{rotate:7deg}}
+#mini{position:fixed;z-index:20;left:16px;bottom:16px;font-size:30px;padding:8px 24px 10px;border-width:5px;box-shadow:5px 5px 0 var(--ink),0 0 0 4px #fff;translate:0 140px;transition:translate .3s cubic-bezier(.4,1.5,.6,1)}#mini.on{translate:0 0}
+@media(max-width:1000px){.bits,.how{grid-template-columns:repeat(2,1fr)}div.five{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(250px,62vw);overflow-x:auto;scroll-snap-type:x mandatory;margin:-24px -24px 0;padding:24px 24px 22px;scroll-padding:24px}.lane{scroll-snap-align:start}}
+@media(max-width:760px){.how .card:nth-child(2){order:-1}div.three,.bits,.how{grid-template-columns:1fr}h2{margin-bottom:32px}.say::before{display:none}.band{padding-block:calc(5vw + 34px) calc(5vw + 48px)}#mini{font-size:24px;padding:7px 18px 9px}}
+#roll{position:fixed;z-index:15;left:0;top:0;width:150px;height:150px;border-radius:50%;border:6px solid var(--ink);background:var(--ball);box-shadow:0 0 0 4px #fff;display:none;pointer-events:none}
+.wish{position:fixed;z-index:12;pointer-events:none;color:#fff;background:#e3122f;border:5px solid #fff;box-shadow:0 0 0 5px var(--ink);padding:5px 18px 7px;font-size:clamp(20px,3vw,38px);line-height:1;white-space:nowrap}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+@media(max-width:600px){#chair[aria-pressed=true] svg{translate:-95px 0}#roll{width:96px;height:96px}#mode{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}#snow{display:none}}
 </style>
 </head>
 <body>
+<div class="top x"><b class="out">MERRY CHRISTMAS 2026</b><span>From Remco. It is a card, but you can throw a ball at it.</span><div class="bulbs" aria-hidden="true"></div></div>
+<div class="warn n"><b>WARNING: THERE IS A CHAIR ON THE LANE. WE KNOW.</b></div>
 <header class="hero">
-  <h1 style="margin:0"><img src="logo.png" alt="Gutter Funk" width="1280" height="880"></h1>
-  <p>Bowling with real physics. And a chair in the way.</p>
-  <div class="go"><a class="btn" href="play.html">PLAY FREE</a><a class="sub" href="#trailer">Watch the trailer</a></div>
+  <h1><img class="x" src="xlogo.png" alt="Jingle Funk" width="1280" height="880"><img class="n" src="logo.png" alt="Gutter Funk" width="1280" height="880"></h1>
+  <p class="out"><span class="x">Bowling with real physics. Santa is standing, we used his chair.</span><span class="n">Bowling with real physics. And a chair in the way.</span></p>
+  <div class="go"><a class="btn play" href="play.html?xmas=1"><span class="x">UNWRAP AND PLAY</span><span class="n">PLAY FREE</span></a><a class="sub out" href="#trailer">Watch the rules first</a></div>
 </header>
 <main>
-  <h2 id="trailer">The official rules</h2>
-  <video controls preload="none" playsinline poster="poster.jpg" src="trailer.mp4"></video>
-  <h2>Three ways to lose your dignity</h2>
-  <div class="modes">
-    <section><img src="turf.jpg" alt="Pins flying during a Turf War match" loading="lazy"><h3>Turf War</h3><p>Beat 8 rivals, one after another. Kevin is the easy one.</p></section>
-    <section><img src="dares.jpg" alt="A ball that just flew through a hoop in Dares" loading="lazy"><h3>Dares</h3><p>43 short challenges with three stars each. Hoops, ramps, black holes.</p></section>
-    <section><img src="duel.jpg" alt="The two player results board" loading="lazy"><h3>2 Players</h3><p>One computer, taking turns. Both get the same amount of trouble.</p></section>
+<section class="band dark" id="trailer"><div class="in">
+  <h2 class="k"><span class="x">The official rules of a quiet Christmas</span><span class="n">The official rules of bowling</span></h2>
+  <div class="tv k"><video preload="none" playsinline></video><button id="vp" type="button" aria-label="Play the trailer"><i></i><span class="out"><span class="x">PRESS THE BAUBLE</span><span class="n">PRESS THE BALL</span></span></button></div>
+</div></section>
+
+<section class="band one"><div class="in">
+  <h2 class="k"><span class="x">Three ways to ruin Christmas dinner</span><span class="n">Three ways to lose your dignity</span></h2>
+  <div class="three">
+    <a class="card k play" data-q="&go=turf" href="play.html?xmas=1&go=turf"><img class="x" src="xturf.jpg" alt="Presents flying out of a strike in Turf War" width="1280" height="720" loading="lazy"><img class="n" src="turf.jpg" alt="Pins flying during a Turf War match" width="1280" height="720" loading="lazy"><h3>Turf War</h3><p><span class="x">Beat 8 rivals. One of them is Grandma, and she has been practising.</span><span class="n">Beat 8 rivals, one after another. Kevin is the easy one. Kevin knows.</span></p><i class="hit">PLAY THIS</i></a>
+    <a class="card k play" data-q="&go=dare" href="play.html?xmas=1&go=dare"><img class="x" src="xdares.jpg" alt="A Dares challenge in the snow" width="1280" height="720" loading="lazy"><img class="n" src="dares.jpg" alt="A ball that just flew through a hoop in Dares" width="1280" height="720" loading="lazy"><h3>Dares</h3><p><span class="x">43 tiny disasters, three stars each. Batteries not included.</span><span class="n">43 tiny disasters, three stars each. One involves a bathtub.</span></p><i class="hit">PLAY THIS</i></a>
+    <a class="card k play" data-q="&go=duel" href="play.html?xmas=1&go=duel"><img class="x" src="xduel.jpg" alt="The two player results board" width="1280" height="720" loading="lazy"><img class="n" src="duel.jpg" alt="The two player results board" width="1280" height="720" loading="lazy"><h3>2 Players</h3><p><span class="x">Settle who does the dishes. Both get the same amount of trouble.</span><span class="n">One screen, taking turns, and one friendship at risk.</span></p><i class="hit">PLAY THIS</i></a>
   </div>
-  <h2>How to throw</h2>
-  <dl><dt>Aim</dt><dd>Point at the lane</dd><dt>Charge</dt><dd>Press and hold</dd><dt>Curve</dt><dd>Slide left or right while holding</dd><dt>Throw</dt><dd>Let go</dd><dt>Move</dt><dd>Drag the ball sideways</dd><dt>Cards</dt><dd>Click one, or press 1, 2 or 3</dd></dl>
-  <div class="end"><a class="btn" href="play.html">PLAY FREE</a></div>
+</div></section>
+
+<section class="band two"><div class="in">
+  <h2 class="k"><span class="x">Five places to hide from the family</span><span class="n">Five places to miss a pin</span></h2>
+  <div class="five">
+    <a class="card lane k play" data-q="&lane=STREET" href="play.html?xmas=1&lane=STREET"><img class="x" src="xlane-street.jpg" alt="The street lane, dressed for Christmas" width="640" height="800" loading="lazy"><img class="n" src="lane-street.jpg" alt="The street lane" width="640" height="800" loading="lazy"><h3>The street</h3><p>Parking: no.</p><i class="hit">BOWL HERE</i></a>
+    <a class="card lane k play" data-q="&lane=ICE" href="play.html?xmas=1&lane=ICE"><img class="x" src="xlane-ice.jpg" alt="The ice rink lane, dressed for Christmas" width="640" height="800" loading="lazy"><img class="n" src="lane-ice.jpg" alt="The ice rink lane" width="640" height="800" loading="lazy"><h3>Ice rink</h3><p>Your ball has other plans.</p><i class="hit">BOWL HERE</i></a>
+    <a class="card lane k play" data-q="&lane=ROOF" href="play.html?xmas=1&lane=ROOF"><img class="x" src="xlane-roof.jpg" alt="The rooftop lane, dressed for Christmas" width="640" height="800" loading="lazy"><img class="n" src="lane-roof.jpg" alt="The rooftop lane" width="640" height="800" loading="lazy"><h3>Rooftop</h3><p>Mind the wind. And the edge.</p><i class="hit">BOWL HERE</i></a>
+    <a class="card lane k play" data-q="&lane=MARKET" href="play.html?xmas=1&lane=MARKET"><img class="x" src="xlane-market.jpg" alt="The supermarket lane, dressed for Christmas" width="640" height="800" loading="lazy"><img class="n" src="lane-market.jpg" alt="The supermarket lane" width="640" height="800" loading="lazy"><h3>Aisle 7</h3><p>Clean-up requested.</p><i class="hit">BOWL HERE</i></a>
+    <a class="card lane k play" data-q="&lane=MOON" href="play.html?xmas=1&lane=MOON"><img class="x" src="xlane-moon.jpg" alt="The moon base lane, dressed for Christmas" width="640" height="800" loading="lazy"><img class="n" src="lane-moon.jpg" alt="The moon base lane" width="640" height="800" loading="lazy"><h3>The moon</h3><p>Gravity sold separately.</p><i class="hit">BOWL HERE</i></a>
+  </div>
+</div></section>
+
+<section class="band three"><div class="in">
+  <h2 class="k"><span class="x">Also in the box</span><span class="n">Also included, sorry</span></h2>
+  <ul class="bits">
+    <li class="card k"><b class="out">11</b><h3>Power-ups</h3><p>Some help you. The rest you give to somebody else.</p></li>
+    <li class="card k"><b class="out">22</b><h3>Balls in the shop</h3><p>Plus trails, and outfits for the pins. You pay in empty cans.</p></li>
+    <li class="card k"><b class="out">65</b><h3>Side quests</h3><p>Three at a time. At least one involves a cat.</p></li>
+    <li class="card k"><b class="out">8</b><h3>Rivals</h3><p>They get better. They also pick the lane.</p></li>
+    <li class="card k"><b class="out">?</b><h3>Things in the way</h3><p>Furniture, weather, ducks. We stopped counting, they did not.</p></li>
+    <li class="card k"><b class="out">0</b><h3>Chairs you may keep</h3><p>Please put it back when you are done.</p></li>
+  </ul>
+</div></section>
+
+<section class="band four"><div class="in">
+  <h2 class="k">How to throw</h2>
+  <div class="how">
+    <section class="card k"><h3>With a mouse</h3><dl><dt>Aim</dt><dd>Point at the lane</dd><dt>Power</dt><dd>Press and hold</dd><dt>Curve</dt><dd>Slide sideways while holding</dd><dt>Throw</dt><dd>Let go</dd><dt>Move</dt><dd>Drag the ball</dd></dl></section>
+    <section class="card k"><h3>On a phone</h3><dl><dt>Throw</dt><dd>Swipe up the lane, towards your target</dd><dt>Curve</dt><dd>Set the curve bar first</dd><dt>Power</dt><dd>Or hold the power bar and let go</dd><dt>Move</dt><dd>Drag the ball sideways</dd></dl></section>
+    <section class="card k"><h3>Too much?</h3><dl><dt>Chaos</dt><dd>Off means plain bowling. Coward.</dd><dt>Picture</dt><dd>Lower it if your phone sweats</dd><dt>Rays</dt><dd>Real reflections, for bored graphics cards</dd><dt>Xmas</dt><dd>Also works in July</dd></dl></section>
+  </div>
+</div></section>
+
+<section class="band six"><div class="in">
+  <div class="take">
+    <img class="k" src="icon-512.png" alt="The app icon: a chair standing on a bowling ball" width="512" height="512" loading="lazy">
+    <div class="card k"><h3>Take it home</h3><p>Install the game as an app. It gets its own icon, fills the whole screen and also works without internet: in the train, on a plane, at a boring party.</p><button class="btn s" id="inst" type="button">INSTALL THE GAME</button><p id="how" role="status"></p></div>
+  </div>
+</div></section>
+
+<section class="band five"><div class="in">
+  <h2 class="k">This is the chair</h2>
+  <div class="chair">
+    <button id="chair" type="button" aria-pressed="false" aria-label="The chair. Press to knock it over or put it back.">
+      <svg viewBox="0 0 210 270" fill="none" stroke="#120818" stroke-width="6" stroke-linejoin="round" aria-hidden="true"><path fill="#c9762e" d="M42 12h16v246H42zM152 12h16v246h-16z"/><path fill="#e09245" d="M50 26h110v24H50zM50 66h110v20H50zM50 104h110v16H50z"/><path fill="#a85a1e" d="M46 196h118v12H46z"/><path fill="#c9762e" d="M20 160h18v104H20zM172 160h18v104h-18z"/><path fill="#e3202f" d="M12 138h186l-8 30H20z"/><path class="x" fill="#fff" d="M36 14q6-16 34-12 34-6 66 0 34-5 40 12-12 12-26 2-16 12-34 1-18 12-36 0-20 12-44-3zM10 140q10-16 40-10 50-8 100 0 40-6 50 10-16 14-34 2-20 14-44 1-24 14-50 0-26 14-62-3z"/></svg>
+    </button>
+    <div class="card say"><p id="say">Please do not touch the chair.</p><small id="cnt"></small></div>
+  </div>
+  <div class="fun"><button class="btn s k" id="bowl" type="button">BOWL THIS WEBSITE</button><button class="btn s x k" id="stop" type="button">STOP WISHING ME A MERRY CHRISTMAS</button></div>
+</div></section>
+
+<section class="band dark end" id="end"><div class="in"><a class="btn play" href="play.html?xmas=1">FINE, I WILL PLAY</a></div></section>
 </main>
-<footer>A game by Remco Consten. Runs in your browser, best on a computer with a graphics card.</footer>
+<footer><button id="duck" type="button" aria-label="A duck. Press to talk to it."><svg viewBox="0 0 64 56" fill="none" stroke="#120818" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path stroke="#ff7a1a" d="M26 44v9h7M36 44v9h7"/><path fill="#ffd21a" d="M6 26q8 4 16 0 6-5 14-4 2-16 14-16 11 1 10 12 0 8-6 12 0 16-22 16Q10 46 6 26z"/><path fill="#ff7a1a" d="M59 15l5 4-6 4z"/><path fill="#ffb800" d="M20 30q10-5 18 1-6 9-16 6z"/><path fill="#120818" d="M50 14h.5"/></svg></button>Gutter Funk, a game by Remco Consten. Runs in your browser, happiest on a computer with a graphics card. No pins were asked.<br><small>Code by Claude Opus 5.6, which has never held a bowling ball. It shows.</small></footer>
+<a class="btn play" id="mini" href="play.html?xmas=1">PLAY</a>
+<button id="mode" type="button" role="switch" aria-checked="true"><span>CHRISTMAS</span><i></i></button>
+<div id="roll" aria-hidden="true"></div>
+<canvas id="snow" class="x" aria-hidden="true"></canvas>
+<script>
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+$('.bulbs').innerHTML=Array.from({length:innerWidth<700?10:22},(_,i)=>`<i style="--c:${['#ffc93a','#1fc45a','#4aa8ff','#ff5a78'][i%4]}"></i>`).join('');
+
+// the switch: colours, words, pictures, the video and the mode the game opens in
+const vid=$('video');
+function dress(){
+  const x=root.classList.contains('xmas');
+  vid.pause();vid.poster=x?'xposter.jpg':'poster.jpg';vid.src=x?'xmas-trailer.mp4':'trailer.mp4';
+  vid.setAttribute('aria-label',x?'The Christmas trailer':'The original trailer');
+  all('.play').forEach(a=>a.href='play.html?xmas='+(x?1:0)+(a.dataset.q||''));vid.controls=false;$('#vp').hidden=false;
+  $('#mode').setAttribute('aria-checked',x);$('#mode').setAttribute('aria-label','Christmas mode');$('#mode span').textContent=x?'CHRISTMAS':'NORMAL-ISH';
+  document.title=x?'Merry Christmas 2026 from Remco':'Gutter Funk';$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
+  if(x&&!calm)flakes();
+}
+$('#mode').onclick=()=>{root.classList.toggle('xmas');store('gf-site',root.classList.contains('xmas')?'xmas':'normal');dress()};
+
+// the video starts on the big ball, after that it has normal controls
+$('#vp').onclick=()=>{$('#vp').hidden=true;vid.controls=true;vid.play().catch(()=>{});vid.focus({preventScroll:true})};
+// play stays within reach once the big button has scrolled away
+const near=new Set,eye=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));$('#mini').classList.toggle('on',!near.size)});all('.hero .btn,.end .btn').forEach(e=>eye.observe(e));
+// install as an app: the browser's own window where it has one, a short explanation where it does not
+let ask=null;const app=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+const gone=()=>{$('#inst').textContent='INSTALLED';$('#how').textContent='Look for the chair on the ball. It is yours now.'};addEventListener('appinstalled',gone);
+$('#inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();const c=await a.userChoice;if(c.outcome!=='accepted')$('#how').textContent='No hard feelings. The chair is a bit sad.';return}
+  const n=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(n)||(/Mac/.test(n)&&navigator.maxTouchPoints>1);
+  $('#how').textContent=ios?'On iPhone and iPad: open this page in Safari, tap Share, then "Add to Home Screen".':/Android/.test(n)?'Open the browser menu (three dots) and choose "Install app" or "Add to Home screen".':/Firefox/.test(n)?'Firefox cannot install web apps on most computers. Chrome or Edge can. It is not personal.':/Safari/.test(n)&&!/Chrome/.test(n)?'In Safari on a Mac: choose File, then "Add to Dock".':'Look for the install icon at the end of the address bar, or "Install" in the browser menu. No icon? Then you may already have it.'};
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// the duck
+const QUACK=['QUACK.','I LIVE HERE.','NOT A PIN.','BREAD?','QUACK, BUT LOUDER.','KEVIN OWES ME MONEY.'];let quacks=0;
+$('#duck').onclick=()=>{const d=$('#duck').getBoundingClientRect(),e=document.createElement('div');e.className='wish out';e.textContent=QUACK[quacks++%QUACK.length];document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,d.left-20))+'px';e.style.top=d.top-70+'px';e.animate([{scale:0},{scale:1.15,offset:.1},{scale:1,offset:.18},{scale:1,offset:.85},{scale:0}],{duration:1800}).onfinish=()=>e.remove()};
+
+// the chair
+let fell=0,back=+store('gf-chair')||0;
+const DOWN=['You touched the chair.','Again? It was standing there so nicely.','The chair has called its lawyer.','That is a chair, not a pin.','Santa was about to sit on that.','It is lying down now. It needed that.'],UP=['Thank you. Now leave it.','Back where it belongs: in the way.','Very responsible. Suspiciously responsible.','The chair forgives you. For now.','You are better at this than Kevin.'];
+const count=()=>{$('#cnt').textContent=back?`Chairs put back so far: ${back}`:'Chairs put back so far: 0. Typical.'};count();
+function chair(over){const c=$('#chair');if((c.getAttribute('aria-pressed')==='true')===over)return;c.setAttribute('aria-pressed',over);if(over)$('#say').textContent=DOWN[fell++%DOWN.length]+' Put it back.';else{back++;store('gf-chair',back);$('#say').textContent=UP[(back-1)%UP.length];count()}}
+$('#chair').onclick=()=>chair($('#chair').getAttribute('aria-pressed')!=='true');
+
+// bowl the website: whatever is on screen gets knocked about, then pulls itself together
+let rolling=false;
+$('#bowl').onclick=()=>{
+  if(rolling)return;rolling=true;const b=$('#roll');b.style.display='block';const s=b.offsetWidth,W=innerWidth,H=innerHeight,y0=H*rnd(.25,.6),t0=performance.now(),dur=calm?1:1500;
+  const hit=new Set,mark=all('.k,.hero .btn,.chair,#say');
+  const step=t=>{const u=Math.min(1,(t-t0)/dur),x=-s+(W+s*2)*u,y=y0-Math.abs(Math.sin(u*9))*H*.16*(1-u*.6);b.style.transform=`translate(${x}px,${y}px) rotate(${u*1100}deg)`;
+    for(const e of mark){if(hit.has(e))continue;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)continue;if(x+s>r.left+r.width*.2&&y+s>r.top&&y<r.bottom){hit.add(e);if(e.classList.contains('chair'))chair(true);if(!calm)e.animate([{translate:'0 0',rotate:'0deg'},{translate:`${rnd(20,90)}px ${rnd(-170,-70)}px`,rotate:`${rnd(-16,16)}deg`,offset:.25,easing:'ease-in'},{translate:`${rnd(5,40)}px ${rnd(10,40)}px`,rotate:`${rnd(-9,9)}deg`,offset:.55},{translate:'0 0',rotate:'0deg'}],{duration:rnd(1100,1700),easing:'ease-out'})}}
+    if(u<1)requestAnimationFrame(step);else{b.style.display='none';rolling=false;$('#bowl').textContent=['GUTTER. TRY AGAIN','SPARE THE WEBSITE','AGAIN, BUT HARDER','STRIKE. PROBABLY'][Math.random()*4|0]}};
+  requestAnimationFrame(step)};
+
+// asking it to stop does not help
+let wishes=0;
+$('#stop').onclick=()=>{const n=Math.min(9,1+(wishes>>1));for(let i=0;i<n;i++)setTimeout(()=>{const e=document.createElement('div');e.className='wish out x';e.setAttribute('aria-hidden','true');e.textContent=++wishes%7===0?'STILL CHRISTMAS':`MERRY CHRISTMAS #${wishes}`;document.body.append(e);e.style.left=rnd(0,Math.max(0,innerWidth-e.offsetWidth-8))+'px';e.style.top=rnd(10,innerHeight-90)+'px';e.animate([{scale:0,rotate:rnd(-30,30)+'deg'},{scale:1.15,offset:.08},{scale:1,rotate:rnd(-9,9)+'deg',offset:.14},{scale:1,rotate:rnd(-9,9)+'deg',offset:.9},{scale:0}],{duration:3600}).onfinish=()=>e.remove()},i*130);
+  $('#stop').textContent=['NO, REALLY, STOP','I SAID STOP','WHO MADE THIS','STOP IT, REMCO','OK, ONE MORE'][Math.min(4,wishes>>2)]};
+
+// snow
+let snowing=false;
+function flakes(){if(snowing)return;snowing=true;const c=$('#snow'),g=c.getContext('2d');let W,H;const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
+  const F=Array.from({length:Math.min(110,innerWidth/9)},()=>({x:Math.random(),y:Math.random(),r:rnd(1.5,4.5),v:rnd(.03,.09),p:rnd(0,6)}));let l=performance.now();
+  const f=t=>{const d=Math.min(.05,(t-l)/1000);l=t;if(!root.classList.contains('xmas')){g.clearRect(0,0,W,H);snowing=false;removeEventListener('resize',fit);return}
+    g.clearRect(0,0,W,H);g.fillStyle='#fff';g.beginPath();for(const q of F){q.y+=q.v*d;if(q.y>1.02){q.y=-.02;q.x=Math.random()}const x=q.x*W+Math.sin(t/1400+q.p)*18,y=q.y*H;g.moveTo(x+q.r,y);g.arc(x,y,q.r,0,7)}g.globalAlpha=.65;g.fill();requestAnimationFrame(f)};requestAnimationFrame(f)}
+dress();
+</script>
 </body>
 </html>
