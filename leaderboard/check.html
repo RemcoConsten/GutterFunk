@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Leaderboard check</title><pre id="o">starting</pre>
+<script type="module">
+// temporary: plays one hopeless game to see if scores can be saved
+import * as LB from './web/leaderboard.js';
+const say = t => { document.querySelector('#o').textContent += '\n' + t; };
+say('begin ' + JSON.stringify(await LB.begin(0)));
+for (let i = 65; i > 0; i -= 5) { await new Promise(r => setTimeout(r, 5000)); }
+const game = { frames: [[1, 0], ...Array.from({ length: 9 }, () => [0, 0])], bonus: 0 };
+say('finish ' + JSON.stringify(LB.finish(game)));
+say('submit ' + JSON.stringify(await LB.submit({ name: 'Test Chair', ...game })));
+const b = await LB.board('day'); say('board ' + JSON.stringify(b.rows?.filter(r => !r.house)));
+say('END');
+</script>
