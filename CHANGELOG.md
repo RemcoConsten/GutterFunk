@@ -2,6 +2,22 @@
 
 ## Not released yet
 
+**New**
+- One MENU button during a match, instead of seven. The game waits while it is open, and you see more of the lane
+- Change your ball, trail and pin outfits during a match. With 2 players, each picks their own
+- Side quests are now visible on phones too, in that menu
+- Strikes and spares earn cans
+
+**Better**
+- The first rivals are easier. Kevin said he had no skill, and now it is true
+- Pack three cards for a match and you get all three. The third used to wait for the next match
+- The shop remembers where you were in the list, and the BACK button is always in sight
+- On phones, messages no longer cover the pins
+
+**Fixed**
+- A finished side quest could get stuck in the list, and a prize could get lost, if you clicked on very quickly
+
+**Also**
 - The game now has a license: CC BY-NC 4.0. Share and change it with credit, but not for money
 
 ## 1.0.0-rc.1, 23 December 2026

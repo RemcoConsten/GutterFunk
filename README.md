@@ -112,6 +112,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
 - **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
+- **Switch as you go.** Open the menu during a match and change your ball, trail or pin outfits. With 2 players, each of you picks your own
 - **65 side quests** and 11 power-ups
 - **Things in the way.** You will find out
 - **Christmas mode.** For every lane, with its own music. Also works in July
@@ -119,6 +120,8 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 <p align="center"><img src="lane-ice.jpg" width="19%" alt="Ice rink"> <img src="lane-roof.jpg" width="19%" alt="Rooftop"> <img src="lane-market.jpg" width="19%" alt="Supermarket"> <img src="lane-moon.jpg" width="19%" alt="Moon"> <img src="xlane-street.jpg" width="19%" alt="The street at Christmas"></p>
 
 ## If it is too much
+
+These are in the main menu, or behind the MENU button during a match.
 
 | Button | What it does |
 |---|---|
