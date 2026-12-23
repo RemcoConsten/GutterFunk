@@ -3,6 +3,7 @@ name: Tests on Mac
 on:
   push:
     branches: [main]
+    paths: ['standalone/**', '.github/tests/play.mjs']
   workflow_dispatch:
 permissions:
   contents: read
