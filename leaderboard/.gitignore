@@ -1,0 +1,8 @@
+node_modules/
+.firebase/
+*.log
+# made by "npm run rules": holds the bad-word patterns in readable form, so it stays out of the public repository
+firestore.rules
+# keys that must never be in a repository. This leaderboard does not need any
+*service-account*.json
+*adminsdk*.json

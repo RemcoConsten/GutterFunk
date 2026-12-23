@@ -1,0 +1,10 @@
+{
+  "name": "gutter-funk-leaderboard",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "rules": "node tools/build-rules.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\""
+  }
+}

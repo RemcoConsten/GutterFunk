@@ -1,0 +1,94 @@
+rules_version = '2';
+// GUTTER FUNK leaderboard. This file is made by "npm run rules" from firestore.rules.template and shared/. Change those, not this.
+//
+// Google's server runs these rules on every request. The game page is not trusted at all: whatever it sends,
+// a score only gets in if everything below agrees. All paths that are not mentioned are closed.
+//
+//   tickets/{player}            start of a match, then the game that was played, then its name
+//   boards/{board}/s/{player}   one row per player, only the best score. Boards: all, day_N, week_N (counted from 1970, UTC)
+//   bans/{player or name}       made by the owner in the console. Nobody can read or write it from outside
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function mine(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // ---- ten-pin scoring. r has 21 fixed places: two balls per frame, three in the last one, 0 for a ball that was not thrown
+    // points of one frame: its two balls, and the next balls after a strike or a spare
+    function pts(a, b, c, d, e) { return a + b + (a == 10 ? c + (c == 10 ? e : d) : a + b == 10 ? c : 0); }
+    function tenPin(r) {
+      return pts(r[0], r[1], r[2], r[3], r[4]) + pts(r[2], r[3], r[4], r[5], r[6]) + pts(r[4], r[5], r[6], r[7], r[8])
+        + pts(r[6], r[7], r[8], r[9], r[10]) + pts(r[8], r[9], r[10], r[11], r[12]) + pts(r[10], r[11], r[12], r[13], r[14])
+        + pts(r[12], r[13], r[14], r[15], r[16]) + pts(r[14], r[15], r[16], r[17], r[18]) + pts(r[16], r[17], r[18], r[19], r[19])
+        + r[18] + r[19] + r[20];
+    }
+    // can these rolls happen? Never more than ten pins on a rack, and extra balls only after a strike or a spare
+    function rollsOk(r) {
+      return r is list && r.size() == 21 && r.hasOnly([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+        && r[0] + r[1] <= 10 && r[2] + r[3] <= 10 && r[4] + r[5] <= 10 && r[6] + r[7] <= 10 && r[8] + r[9] <= 10
+        && r[10] + r[11] <= 10 && r[12] + r[13] <= 10 && r[14] + r[15] <= 10 && r[16] + r[17] <= 10
+        && (r[18] == 10 ? r[19] == 10 || r[19] + r[20] <= 10 : r[18] + r[19] == 10 || (r[18] + r[19] < 10 && r[20] == 0));
+    }
+    // every bonus total that is possible against this rival, and nothing else
+    function bonusOk(b, rival) {
+      return b is int && b in ({{BONUS}});
+    }
+
+    // ---- nicknames
+    function plain(n) {
+      return n.matches('^[ -~]*$') ? n.lower() : n{{FOLD}}.lower();
+    }
+    function bad(s) {
+      return s.matches({{PART}})
+        || s.matches({{WHOLE}});
+    }
+    function clean(low) { return !bad(low.replace('[^a-z0-9!]+', ' ')) && !bad(low.replace('[^a-z0-9]+', ' ')); }
+    function nameOk(n, uid) {
+      let low = plain(n);
+      return n is string && n.size() >= {{NAME_MIN}} && n.size() <= {{NAME_MAX}} && n.matches({{SHAPE}})
+        && clean(low.replace({{ALLOWED}}, ' ')) && !banned(uid, low.replace('[^a-z0-9]+', ''));
+    }
+    function banned(uid, key) {
+      return key == '' || exists(/databases/$(database)/documents/bans/$(uid)) || exists(/databases/$(database)/documents/bans/$(key));
+    }
+
+    // ---- a match has three steps, each one its own request, because one request may only cost 1,000 expressions.
+    // 1. start: the ticket, { t: now, r: rival }. A new start wipes whatever was there
+    function start(n) {
+      return n.size() == 2 && n.t == request.time && n.r is int && n.r >= 0 && n.r <= {{MAX_RIVAL}};
+    }
+    // 2. game: the rolls, the bonus and the score, once per ticket
+    function game(o, n) {
+      return o.size() == 2 && n.size() == 5 && n.t == o.t && n.r == o.r && inTime(request.time.toMillis() - o.t.toMillis())
+        && bonusOk(n.bonus, n.r) && rollsOk(n.rolls) && n.score is int && n.score == tenPin(n.rolls) + n.bonus;
+    }
+    function inTime(ms) { return ms >= {{MIN_MS}} && ms <= {{MAX_MS}}; }
+    // 3. publish: the name, the time and the number of the day and the week, once per game. The rows go in the same request
+    function publish(o, n, uid) {
+      return o.size() == 5 && n.size() == 9 && n.diff(o).affectedKeys().hasOnly(['name', 'at', 'd', 'w']) && n.at == request.time
+        && request.time.toMillis() - o.t.toMillis() <= {{MAX_MS}} && today(n.d, n.w, request.time.toMillis()) && nameOk(n.name, uid);
+    }
+    function today(d, w, ms) {
+      return d is int && d * {{DAY}} <= ms && ms < (d + 1) * {{DAY}}
+        && w is int && w * {{WEEK}} <= ms + {{MONDAY}} && ms + {{MONDAY}} < (w + 1) * {{WEEK}};
+    }
+    match /tickets/{uid} {
+      allow get: if mine(uid);
+      allow create: if mine(uid) && start(request.resource.data);
+      allow update: if mine(uid) && (start(request.resource.data) || game(resource.data, request.resource.data)
+        || publish(resource.data, request.resource.data, uid));
+    }
+
+    // ---- a row on a board: an exact copy of the game that is published by the same request. That makes every game single use
+    function row(n, g, board) {
+      return g.at == request.time && n.size() == 4 && n.at == g.at && n.score is int && n.score == g.score && n.name == g.name && n.r == g.r
+        && (board == 'all' || board == 'day_' + string(g.d) || board == 'week_' + string(g.w));
+    }
+    match /boards/{board}/s/{uid} {
+      allow list: if request.query.limit <= {{TOP}};
+      allow get: if mine(uid);
+      allow create: if mine(uid) && row(request.resource.data, getAfter(/databases/$(database)/documents/tickets/$(uid)).data, board);
+      allow update: if mine(uid) && request.resource.data.score > resource.data.score
+        && row(request.resource.data, getAfter(/databases/$(database)/documents/tickets/$(uid)).data, board);
+    }
+  }
+}

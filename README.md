@@ -112,6 +112,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
 - **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
+- **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to post a score
 - **Switch as you go.** Open the menu during a match and change your ball, trail or pin outfits. With 2 players, each of you picks your own
 - **65 side quests** and 11 power-ups
 - **Things in the way.** You will find out
@@ -131,7 +132,13 @@ These are in the main menu, or behind the MENU button during a match.
 | **Lane** | Your rival picks, you pick, or it is a surprise |
 | **Start over** | Wipes your progress. It asks first |
 
-Progress is saved in your own browser and is not sent anywhere.
+Progress is saved in your own browser.
+
+### What the leaderboard sends
+
+When you start a Turf War match online, your browser gets a random player number from Google Firebase, so that the server knows when the match began. When you choose to post a score, we store your nickname, score, rival, the time and the balls of that game. The nickname, score, rival, time and player number are public. No e-mail address, no real name. Google sees your IP address, as every website does. Scores stay until they are deleted: [open an issue](https://github.com/RemcoConsten/GutterFunk/issues/new/choose) and yours goes. The offline versions send nothing at all.
+
+Scores are checked on the server: the rules count every ball again. How that works is in [leaderboard/README.md](leaderboard/README.md).
 
 ## Shortcuts for links
 
@@ -149,7 +156,7 @@ For example: `play.html?xmas=0&lane=MOON`
 - The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
 - All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
 - The font is Bangers, under the [SIL Open Font License](lib/OFL-Bangers.txt)
-- Every change is tested on real machines: Windows builds and starts the exe, and the game is played in Chromium, Firefox and Safari's engine on Windows, Mac and Linux. Machines without a graphics card only have to start it. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml) and [Tests on Mac](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test-mac.yml), which runs when the game itself changes
+- Every change is tested on real machines: Windows builds and starts the exe, and the game is played in Chromium, Firefox and Safari's engine on Windows, Mac and Linux. Machines without a graphics card only have to start it. The leaderboard has its own tests. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml) and [Tests on Mac](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test-mac.yml), which runs when the game itself changes
 
 ## Something broken?
 

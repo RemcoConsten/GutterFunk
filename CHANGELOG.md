@@ -3,6 +3,8 @@
 ## Not released yet
 
 **New**
+- Online leaderboard for Turf War: all time, this week, today and your personal best. No account, only a nickname if you want to post. Kevin and the other rivals are already on it
+- Share your score with a friend
 - One MENU button during a match, instead of seven. The game waits while it is open, and you see more of the lane
 - Change your ball, trail and pin outfits during a match. With 2 players, each picks their own
 - Side quests are now visible on phones too, in that menu
@@ -15,6 +17,8 @@
 - On phones, messages no longer cover the pins
 
 **Fixed**
+- You are never called Kevin while you play against Kevin
+- A name you typed yourself stays when you go back to the main menu
 - A finished side quest could get stuck in the list, and a prize could get lost, if you clicked on very quickly
 
 **Also**
