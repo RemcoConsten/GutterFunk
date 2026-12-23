@@ -147,9 +147,9 @@ function rest(b, l) {
   if (!on(l, x)) { burst(b); return; }
   men.push({ l, u: (x - l.x0) / l.w, balls: [b], sway: 0, doom: 0 }); b.l = null; b.fell = false;
 }
-function scoop(l, b) {
+function scoop(l, b, share = 1) {                              // share: a ball that rolls by itself slows down, and then picks up less
   const s = l.w / l.n, w = Math.max(6, b.r * .45); let a = 0;
-  for (let i = Math.max(0, (b.x - w - l.x0) / s | 0), e = Math.min(l.n - 1, (b.x + w - l.x0) / s | 0); i <= e; i++) { const q = l.h[i] * .45; l.h[i] -= q; a += q * s; }
+  for (let i = Math.max(0, (b.x - w - l.x0) / s | 0), e = Math.min(l.n - 1, (b.x + w - l.x0) / s | 0); i <= e; i++) { const q = l.h[i] * .45 * share; l.h[i] -= q; a += q * s; }
   b.r = Math.sqrt(b.r * b.r + a * (small() ? .8 : 1.25) / Math.PI);
 }
 // the bowling ball: does not melt, does not grow, does not apologise
@@ -184,7 +184,7 @@ function fly(b, dt) {                                          // returns false 
   if (b.iron) { bowl(b, dt); return true; }
   if (b.l) {
     if (!on(b.l, b.x)) b.l = null;
-    else { b.vx = b.vx * Math.exp(-2.6 * dt) + b.l.k * 500 * dt; b.x += b.vx * dt; b.a += b.vx * dt / b.r; if (!b.fell) scoop(b.l, b); b.y = crust(b.l, b.x) - b.r + 2; if (b.r > maxBall()) { shatter(b, b.vx); return false; } if (Math.abs(b.vx) < 28) { rest(b, b.l); return false; } }
+    else { b.vx = b.vx * Math.exp(-2.6 * dt) + b.l.k * 500 * dt; b.x += b.vx * dt; b.a += b.vx * dt / b.r; if (!b.fell) scoop(b.l, b, Math.min(1, Math.abs(b.vx) / 420)); b.y = crust(b.l, b.x) - b.r + 2; if (b.r > maxBall()) { say(pick(['TOO BIG.', 'AVALANCHE.', 'IT GOT AWAY FROM YOU.']), b.x, b.y - b.r); shatter(b, b.vx); return false; } if (Math.abs(b.vx) < 28) { rest(b, b.l); return false; } }
   }
   if (!b.l) { b.vy += G * dt; b.py = b.y; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt / b.r * .6; }
   b.cool = Math.max(0, (b.cool || 0) - dt); const v = Math.hypot(b.vx, b.vy);
@@ -198,7 +198,9 @@ function fly(b, dt) {                                          // returns false 
   }
   for (const l of seen) if (!b.l && b.vy > 0 && on(l, b.x)) {
     const y = crust(l, b.x); if (b.y + b.r < y || b.py + b.r > y + 8) continue;
-    if (Math.hypot(b.vx * .5, b.vy) > (b.fell ? rnd(360, 640) - b.r * 3 : 880 - b.r * 6)) { shatter(b, b.vx * .7, 0, b.x, y, clamp(b.vy * .3, 110, 300)); return false; }
+    const hard = Math.hypot(b.vx * .5, b.vy) / (b.fell ? rnd(360, 640) - b.r * 3 : 760 - b.r * 6);          // small drops are fine, a bit higher chips it, high breaks it
+    if (hard > 1) { shatter(b, b.vx * .7, 0, b.x, y, clamp(b.vy * .3, 110, 300)); return false; }
+    if (hard > .68 && b.r > 11) { const q = b.r * rnd(.4, .52), d = Math.sign(b.vx) || pick([-1, 1]); b.r = Math.sqrt(b.r * b.r - q * q); shatter({ x: b.x - d * b.r * .6, y: b.y + b.r * .3, r: q }, b.vx * .3 - d * 90, -120, b.x, y, 120); }
     b.y = y - b.r + 2; b.vy = 0; b.l = l;
   }
   for (const [q, act] of [['#chair', () => window.chair(true)]]) if (v > 380) { const e = find(q), r = e.getBoundingClientRect(), y = b.y - scrollY; if (r.width && b.x > r.left && b.x < r.right && y > r.top && y < r.bottom && e.ariaPressed !== 'true') { act(e); shatter(b, b.vx * .2, b.vy * .2, b.x + b.vx / v * b.r, b.y + b.vy / v * b.r, 190); return false; } }
