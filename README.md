@@ -17,6 +17,7 @@ Runs in your browser, on a computer or a phone. Free, no account, no ads, one du
 <br>
 <a href="https://threejs.org"><img alt="three.js: 0.170" src="https://img.shields.io/badge/three.js-0.170-000000?style=flat-square&logo=threedotjs&logoColor=white"></a>
 <a href="https://github.com/pmndrs/cannon-es"><img alt="cannon-es: 0.20" src="https://img.shields.io/badge/cannon--es-0.20-8a4b08?style=flat-square"></a>
+<a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-2f6fde?style=flat-square"></a>
 <img alt="tracking: none" src="https://img.shields.io/badge/tracking-none-1fa54e?style=flat-square">
 <img alt="ducks: 1" src="https://img.shields.io/badge/ducks-1-ffb800?style=flat-square">
 <img alt="chairs: in the way" src="https://img.shields.io/badge/chairs-in%20the%20way-c9762e?style=flat-square">
@@ -144,7 +145,7 @@ For example: `play.html?xmas=0&lane=MOON`
 - [three.js](https://threejs.org) draws it, [cannon-es](https://github.com/pmndrs/cannon-es) helps with the physics. Both are included, both are MIT licensed, see [lib/LICENSES.txt](lib/LICENSES.txt)
 - The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
 - All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
-- The font is Bangers, under the SIL Open Font License
+- The font is Bangers, under the [SIL Open Font License](lib/OFL-Bangers.txt)
 - Every change is tested on real machines: Windows builds and starts the exe, and the game is played in Chromium, Firefox and Safari's engine on Windows, Mac and Linux. Machines without a graphics card only have to start it. See [Tests](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml) and [Tests on Mac](https://github.com/RemcoConsten/GutterFunk/actions/workflows/test-mac.yml), which runs when the game itself changes
 
 ## Something broken?
@@ -152,6 +153,10 @@ For example: `play.html?xmas=0&lane=MOON`
 [Open an issue](https://github.com/RemcoConsten/GutterFunk/issues/new/choose) and say what you were bowling on. Want to change something yourself? Read [CONTRIBUTING](CONTRIBUTING.md). What changed when is in the [CHANGELOG](CHANGELOG.md).
 
 **Black screen or a message about 3D?** Turn on hardware acceleration in your browser, or try another one. **Slow?** Set *Picture* to low and leave *Rays* off.
+
+## License
+
+[MIT](LICENSE). Use it, change it, translate it, share it. Just keep the copyright notice in. The libraries and the font keep their own licenses, see above.
 
 ## Credits
 

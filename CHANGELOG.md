@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- The game now has a license: MIT
+
 ## 1.0.0-rc.1, 23 December 2026
 
 The release candidate. If the chair behaves, this becomes 1.0.
