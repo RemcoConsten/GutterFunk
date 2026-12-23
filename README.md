@@ -117,7 +117,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **65 side quests** and 11 power-ups
 - **Things in the way.** You will find out
 - **Christmas mode.** For every lane, with its own music. Also works in July
-- **Real snow on [the website](https://remcoconsten.github.io/GutterFunk/).** Roll it, stack it, put a hat on it, then bowl it over
+- **Real snow on [the website](https://remcoconsten.github.io/GutterFunk/).** Roll it, stack it, put a hat on it, then bowl it over. In normal mode there is a lane on top of the page, and junk on everything else
 
 <p align="center"><img src="lane-ice.jpg" width="19%" alt="Ice rink"> <img src="lane-roof.jpg" width="19%" alt="Rooftop"> <img src="lane-market.jpg" width="19%" alt="Supermarket"> <img src="lane-moon.jpg" width="19%" alt="Moon"> <img src="xlane-street.jpg" width="19%" alt="The street at Christmas"></p>
 

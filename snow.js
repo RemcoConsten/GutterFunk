@@ -13,9 +13,10 @@ const pick = a => a[Math.random() * a.length | 0];
 // ---- where snow can lie ----
 function ledge(el, kind, cap) {
   const inset = el.matches('.bits .card') ? 112 : 0;             // the big numbers stay free
-  const n = Math.max(6, Math.round((el.offsetWidth - inset) / COL)), h = new Float32Array(n), a = rnd(0, 6), b = rnd(0, 6);
+  const tag = matchMedia('(hover:none)').matches ? el.querySelector('.hit') : null, end = tag ? tag.offsetWidth - 4 : 0;   // on phones the PLAY THIS label is always there
+  const n = Math.max(6, Math.round((el.offsetWidth - inset - end) / COL)), h = new Float32Array(n), a = rnd(0, 6), b = rnd(0, 6);
   for (let i = 0; i < n; i++) h[i] = cap * (.42 + .13 * Math.sin(i * .06 + a) + .08 * Math.sin(i * .17 + b)) * (kind ? 1 : Math.min(1, i / 5, (n - 1 - i) / 5));
-  return { el, kind, inset, cap, h, n, x0: 0, y0: 0, w: 1, k: 0, cx: 0, cy: 0, at: clock };
+  return { el, kind, inset, end, cap, h, n, x0: 0, y0: 0, w: 1, k: 0, cx: 0, cy: 0, at: clock };
 }
 function survey() {                                            // on load and after a resize
   const old = new Map(ledges.map(l => [l.el, l]));
@@ -38,6 +39,7 @@ function place(l) {                                            // the top edge o
   const ax = cx - m.a * w - m.c * h, ay = cy - m.b * w - m.d * h, bx = cx + m.a * w - m.c * h, by = cy + m.b * w - m.d * h;
   l.x0 = ax; l.y0 = ay; l.w = Math.max(1, bx - ax); l.k = (by - ay) / l.w;
   if (l.inset) { const q = l.w * l.inset / l.el.offsetWidth; l.x0 += q; l.y0 += q * l.k; l.w -= q; }
+  if (l.end) l.w -= l.w * l.end / l.el.offsetWidth;
   l.moved = Math.hypot(cx - l.cx, cy - l.cy); l.cx = cx; l.cy = cy;
   return r;
 }
@@ -203,7 +205,7 @@ const here = e => [e.clientX, e.clientY + scrollY];
 function what(x, y, more, finger) {
   for (const m of men) for (let i = m.balls.length; i--;) if (Math.hypot(x - m.balls[i].x, y - m.balls[i].y) < m.balls[i].r + more) return { m, i };
   for (const b of loose) if (Math.hypot(x - b.x, y - b.y) < b.r + more + 8) return { b };
-  for (const l of seen) if ((l.kind || !finger) && on(l, x) && deep(l, x) > 2 && y > crust(l, x) - more && y < line(l, x) + (l.kind ? more : 1)) return { l };
+  for (const l of seen) if ((l.kind || finger !== true) && on(l, x) && deep(l, x) > 2 && y > crust(l, x) - more && y < line(l, x) + (l.kind ? more : 1)) return { l };
 }
 function grab(x, y, finger) {
   if (!running || hand) return false; const w = what(x, y, finger ? 14 : 5, finger); if (!w) return false;
@@ -234,13 +236,15 @@ function let_go() {
   if (v < 300) for (const m of men) { const t = m.balls[m.balls.length - 1]; if (!m.doom && Math.abs(b.x - t.x) < t.r && b.y < t.y && Math.hypot(b.x - t.x, b.y - t.y) < (b.r + t.r) * 1.5) { b.l = null; stack(m, b); return; } }
   const s = Math.min(1, 1700 / (v || 1)); b.vx *= s; b.vy *= s; if (b.l && b.vy < -120) b.l = null; b.py = b.y; loose.push(b);
 }
-let ate = false, finger = null;
+let ate = false, finger = null, maybe = null;                    // maybe: a finger on card snow. Sideways rolls it, up or down scrolls the page
 addEventListener('mousedown', e => { ate = false; if (e.button === 0 && !e.target.closest('#mode,#mini') && grab(...here(e), false)) { ate = true; e.preventDefault(); } }, true);
 addEventListener('mousemove', e => { if (hand && finger === null) { hand.x = e.clientX; hand.y = e.clientY; if (!e.buttons) let_go(); } else if (running) root.classList.toggle('grab', !!what(...here(e), 5, false) && !e.target.closest?.('#mode,#mini')); });
 addEventListener('mouseup', () => { if (finger === null) let_go(); });
 addEventListener('click', e => { if (ate && e.detail) { ate = false; e.preventDefault(); e.stopPropagation(); } }, true);
-addEventListener('touchstart', e => { const t = e.changedTouches[0]; if (e.touches.length === 1 && !e.target.closest('#mode,#mini') && grab(...here(t), true)) { finger = t.identifier; e.preventDefault(); } }, { passive: false, capture: true });
-addEventListener('touchmove', e => { if (finger === null) return; e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === finger && hand) { hand.x = t.clientX; hand.y = t.clientY; } }, { passive: false });
+addEventListener('touchstart', e => { const t = e.changedTouches[0]; maybe = null; if (e.touches.length !== 1 || !running || e.target.closest('#mode,#mini')) return; if (grab(...here(t), true)) { finger = t.identifier; e.preventDefault(); } else if (what(...here(t), 16, 'maybe')) maybe = [t.identifier, t.clientX, t.clientY]; }, { passive: false, capture: true });
+addEventListener('touchmove', e => {
+  if (maybe && e.touches.length === 1) { const t = e.touches[0], dx = Math.abs(t.clientX - maybe[1]), dy = Math.abs(t.clientY - maybe[2]); if (dx + dy > 2) { if (dx > dy * 1.2 && e.cancelable && grab(maybe[1], maybe[2] + scrollY, 'maybe')) finger = t.identifier; maybe = null; } else { e.preventDefault(); } }
+  if (finger === null) return; e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === finger && hand) { hand.x = t.clientX; hand.y = t.clientY; } }, { passive: false });
 for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { for (const t of e.changedTouches) if (t.identifier === finger) { finger = null; let_go(); } });
 addEventListener('blur', let_go);
 

@@ -10,6 +10,7 @@
 - Side quests are now visible on phones too, in that menu
 - Strikes and spares earn cans
 - The website has real snow. It lands, it piles up, and you can roll it into snowballs and stack them into a snowman. There is also a bowling ball. You see where this is going
+- The normal website has no snow, so it has junk: pins on a lane, cans, melons, ducks and a chair. Pick it up, stack it, knock it over
 - The website also hides more things that should not be there. Some need a keyboard, some need patience
 
 **Better**
