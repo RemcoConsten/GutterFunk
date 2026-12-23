@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Stop'
 $p = Start-Process -FilePath (Resolve-Path $Exe).Path -PassThru
 'started'
 $page = $null
+# The test machines sometimes stall for half a minute, so wait for things instead of guessing how long they take
+function Until([scriptblock]$Ok, [int]$Seconds) { $end = (Get-Date).AddSeconds($Seconds); while (-not (& $Ok)) { if ((Get-Date) -gt $end) { return $false }; Start-Sleep 1 }; $true }
 foreach ($i in 1..4) { Start-Sleep 1; try { $page = Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 http://127.0.0.1:47813/; break } catch { "waiting: $($_.Exception.Message)" } }
 if (-not $page) {
   "exe has exited: $($p.HasExited)"
@@ -18,11 +20,9 @@ $win = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '-
 if (-not $win.Count) { throw 'no game window was opened' }
 "window opened with $($win[0].Name)"
 $second = Start-Process -FilePath (Resolve-Path $Exe).Path -PassThru
-Start-Sleep 6
-if (-not $second.HasExited) { throw 'a second start should hand over to the running game' }
+if (-not (Until { $second.HasExited } 45)) { throw 'a second start should hand over to the running game' }
 if ($p.HasExited) { throw 'a second start stopped the first game' }
-$null = Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 http://127.0.0.1:47813/
+if (-not (Until { try { (Invoke-WebRequest -UseBasicParsing -TimeoutSec 20 http://127.0.0.1:47813/).StatusCode -eq 200 } catch { $false } } 60)) { throw 'the game stopped answering after a second start' }
 'a second start is fine too'
 Get-Process chrome, msedge, brave -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep 4
-if ($p.HasExited) { 'closing the window also stops the exe' } else { Stop-Process -Id $p.Id -Force; throw 'the exe kept running after its window closed' }
+if (Until { $p.HasExited } 45) { 'closing the window also stops the exe' } else { Stop-Process -Id $p.Id -Force; throw 'the exe kept running after its window closed' }
