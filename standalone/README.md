@@ -1,0 +1,30 @@
+# Gutter Funk without the website
+
+Keep these three files together in one folder.
+
+| File | What it does |
+|---|---|
+| `gutter-funk.html` | The whole game in one file |
+| `play-gutter-funk.bat` | Opens the game in its own window, without building anything. Needs internet |
+| `make-gutter-funk-exe.bat` | Builds `GutterFunk.exe`, which works offline |
+
+## Make the exe
+
+1. Double-click `make-gutter-funk-exe.bat`
+2. It downloads the 3D and physics libraries, packs them with the game and compiles one program
+3. When it says *Done*, `GutterFunk.exe` is in this folder
+
+## What you need
+
+- Windows 10 or 11. The compiler is already part of Windows, there is nothing to install
+- Internet while building, not while playing
+- Edge or Chrome. The exe uses it to show the game in its own window
+
+## If something complains
+
+- **"Windows protected your PC"**: that appears because the file is home-made and not signed. Choose *More info*, then *Run anyway*. The bat file is plain text, so you can read what it does first
+- **"gutter-funk.html is not in this folder"**: unzip the download first, do not run the bat from inside the zip
+- **"That did not work"**: check your internet connection and run it again
+- **"Could not write GutterFunk.exe"**: the game is still open. Close it and try again
+
+Progress in the exe is kept separately from the website.

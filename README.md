@@ -27,6 +27,23 @@ Gutter Funk is a web app you can install. It gets its own icon, fills the screen
 
 Open it once while you are online. After that the train tunnel is no longer an excuse.
 
+## Get it as a Windows program
+
+Prefer a real `.exe`? Everything for that is in the [`standalone`](standalone) folder.
+
+1. Download this repository: green **Code** button, then **Download ZIP**, and unzip it
+2. Open the `standalone` folder and double-click **`make-gutter-funk-exe.bat`**
+3. Wait for *Done*. **`GutterFunk.exe`** is now in the same folder
+
+You need internet once, while it builds. After that the exe works offline, and you can move it or give it to somebody else. More in the [standalone README](standalone/README.md).
+
+## Watch the trailers
+
+- [The Christmas trailer](trailers/gutter-funk-christmas-trailer.mp4): the official rules of a quiet Christmas
+- [The original trailer](trailers/gutter-funk-trailer.mp4): the official rules of bowling
+
+Press **Download** (or *View raw*) if GitHub does not play them.
+
 ## What is in the box
 
 - **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
