@@ -112,6 +112,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
 - **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
+- **A lane with oil, like a real one.** The ball slides on oil and curves on dry wood. Every ball takes oil with it and leaves a pale streak, so the same shot curves more the next time
 - **Insides for your ball.** Rubber curves more but is slower, lead hits harder but curves less, and so on. Every one has a good and a bad side
 - **Pranks to go.** Pack a card that ruins one frame of your next rival
 - **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to save your score on it

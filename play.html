@@ -183,6 +183,9 @@ body.intro #btns{visibility:visible;position:fixed;right:max(12px,env(safe-area-
 @media(orientation:landscape) and (max-height:500px){#btns button{width:42px!important}}
 .grid button u{display:block;text-decoration:none;color:#d0006a;font-size:17px;line-height:1.1;margin-top:auto;padding-top:4px}.grid button.on u{color:var(--ink)}@media(max-width:560px){.grid{grid-template-columns:1fr 1fr!important;gap:9px!important}.grid button{padding:8px 6px!important}.grid button b{font-size:18px}.grid button span{font-size:14px;line-height:1.1!important}}
 .gh{font-weight:400;font-size:26px;line-height:1;margin:14px 0 8px}.grid button span{white-space:pre-line}.grid.ins span{line-height:1.25}
+#oshop{background:var(--yel)}
+body.oiling :is(#side,#hand){visibility:hidden}
+#laneBox{position:fixed;pointer-events:none;visibility:hidden}
 #look{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;text-align:left;margin-bottom:16px;font-size:18px;line-height:1.1}#look button{min-width:172px}#look span{padding-left:2px}#pause:not(.d) #look,#pause.d #todo{display:none!important}#pause.d{background:#1a0b2e59}#pause.d .box{width:min(560px,94vw)}#sheet .todo{max-width:520px;margin:0 auto 12px;font-size:18px}.todo div{position:relative;background:#fff;border:3px solid var(--ink);margin-bottom:6px;padding:7px 12px;display:flex;justify-content:space-between;gap:8px;overflow:hidden;text-align:left}.todo i{position:absolute;left:0;top:0;bottom:0;background:#12d8f577}.todo span,.todo b{position:relative;font-weight:400;line-height:1.1}.todo small{display:none}
 @media(min-width:1180px){#btns{gap:7px!important}#btns button{font-size:16px;min-height:36px;padding:4px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}#toasts,#toasts:not(.x){top:284px!important}#pause.d{place-items:start end;padding:14px 190px 0 0}}
 @media(max-width:1179px){#btns,#btns.x{flex-wrap:nowrap!important;gap:4px!important;max-width:none!important}#btns button{flex-direction:column;justify-content:center;gap:1px!important;width:46px;min-height:44px!important;padding:2px 0!important;font-size:11px!important;letter-spacing:0;border-width:3px;box-shadow:3px 3px 0 var(--ink)}#btns b{display:none}#btns svg{width:19px;height:19px}}
@@ -252,7 +255,7 @@ const T_=document.getElementById('bt'),L=['OILING THE LANE','COUNTING THE PINS. 
 <div class="hud" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="hud" id="drips"></div>
 <div class="hud" id="stamp"></div>
-<div class="hud" id="about"></div><div class="hud" id="side"><div id="now" hidden></div><div id="evt" hidden></div><div id="job" hidden></div><div id="quests"></div></div><div class="hud" id="hand"></div><div class="hud" id="toasts"></div>
+<div class="hud" id="about"></div><div id="laneBox" aria-hidden="true"></div><div class="hud" id="side"><div id="now" hidden></div><div id="evt" hidden></div><div id="job" hidden></div><div id="quests"></div></div><div class="hud" id="hand"></div><div class="hud" id="toasts"></div>
 <div class="hud" id="pause"><div class="box"><h2>TIME OUT</h2><div id="todo"></div><div id="look"><button id="xm">CHRISTMAS: OFF</button><span>Snow, other songs, and Santa lost his chair</span><button id="ray">RAYS: OFF</button><span>Real reflections. Your graphics card will notice</span><button id="pic">PIC: AUTO</button><span>Lower it if the game stutters</span></div><div class="rw big"><button id="on_">BACK TO THE LANE</button></div></div></div>
 <div class="hud" id="menu"></div>
 <div class="hud" id="helm"><span>&#9664;</span><p><b>STEER</b><i></i></p><span>&#9654;</span></div>
@@ -262,7 +265,7 @@ const T_=document.getElementById('bt'),L=['OILING THE LANE','COUNTING THE PINS. 
 <div class="hud" id="title"><canvas id="logo2" width="1280" height="880"></canvas><div id="pick"><button data-n="turf" type="button"><i class="t-turf"></i><strong>TURF WAR</strong><span id="d_turf">Beat 8 rivals, one by one</span></button><button data-n="dare" type="button"><i class="t-dares"></i><strong>DARES</strong><span id="d_dare">43 short challenges</span></button><button data-n="duel" type="button"><i class="t-duel"></i><strong>2 PLAYERS</strong><span id="d_duel">One screen, taking turns</span></button></div><p id="next" hidden></p><div id="more"><button id="lock" type="button">SHOP</button><button id="brd" type="button" hidden>LEADERBOARD</button><button id="tr2" type="button">TAKE THE TOUR</button><button id="how" type="button">HOW TO PLAY</button><button id="wipe_" type="button">START OVER</button><button id="place" type="button" hidden></button><button id="pic2" type="button" hidden></button></div><p id="by">A GAME BY <b>REMCO CONSTEN</b><small>CODE BY CLAUDE OPUS 5.6, WHICH HAS NEVER HELD A BOWLING BALL. IT SHOWS.</small></p></div>
 <div class="hud" id="setup"><div class="box"><h2></h2><p id="whom"></p><div id="names"><div class="ln"><label for="p1"><u>YOUR NAME</u><input id="p1" maxlength="16" spellcheck="false" autocomplete="off" placeholder="TYPE IT HERE"></label><label for="p2" id="l2"><u>PLAYER 2</u><input id="p2" maxlength="16" spellcheck="false" autocomplete="off" placeholder="TYPE IT HERE"></label><button id="dice" type="button">RANDOM</button></div></div><h3>WHERE?</h3><div id="lanes" role="radiogroup" aria-label="Lane"></div><div class="opt"><button id="chaos" type="button">CHAOS: ON</button><span>Furniture, weather and ducks in the way. Off is plain bowling</span></div><div class="rw big"><button id="go_" type="button">START</button><button id="no_" type="button">BACK</button></div></div></div>
 <div class="hud" id="splash"><div id="sp"><div class="burst"></div><div class="word"></div></div></div>
-<div class="hud" id="over"><div id="card"><h1 id="fin"></h1><p id="rank"></p><div id="tally"></div><div id="lbrow" hidden><span></span><button id="post" type="button">PUT ME ON THE LEADERBOARD</button><button id="tell" type="button">TELL A FRIEND</button></div><ul id="facts"></ul><button id="again">RUN IT BACK</button> <button id="home">MAIN MENU</button><p id="by2">GUTTER FUNK, BY REMCO CONSTEN</p></div></div>
+<div class="hud" id="over"><div id="card"><h1 id="fin"></h1><p id="rank"></p><div id="tally"></div><div id="lbrow" hidden><span></span><button id="post" type="button">PUT ME ON THE LEADERBOARD</button><button id="tell" type="button">TELL A FRIEND</button></div><ul id="facts"></ul><button id="again">RUN IT BACK</button> <button id="oshop" type="button">SHOP</button> <button id="home">MAIN MENU</button><p id="by2">GUTTER FUNK, BY REMCO CONSTEN</p></div></div>
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
@@ -315,6 +318,7 @@ const [PIN_CG, PIN_IXX, PIN_IYY] = (() => {
 
 /* ---------- renderer ---------- */
 if (!document.createElement('canvas').getContext('webgl2')) { clearInterval(window.bootTalk); const p = $('bt'); p.style.cssText = 'max-width:min(560px,86vw);text-align:center;line-height:1.35'; p.textContent = 'THIS BROWSER CANNOT SHOW 3D RIGHT NOW. TRY CHROME, EDGE, FIREFOX OR SAFARI, OR TURN ON HARDWARE ACCELERATION. THE CHAIR WILL WAIT.'; throw Error('no WebGL 2'); }
+const LITE = matchMedia('(pointer:coarse)').matches, sg = (n, low) => LITE ? Math.max(low, Math.round(n * 0.6)) : n;   // fewer facets on a small screen
 const renderer = new T.WebGLRenderer({ canvas: $('c'), powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -329,7 +333,7 @@ const hemi = new T.HemisphereLight(0xa99bff, 0xff4f9a, 1);
 scene.add(hemi);
 const sun = new T.DirectionalLight(0xffd6a0, 2.9);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.setScalar(LITE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 6, bottom: -6, near: 0.5, far: 20 });
 sun.shadow.bias = -0.0009; sun.shadow.normalBias = 0.035; sun.shadow.radius = 2.5;
 const fill = new T.DirectionalLight(0xfff1e4, 0.85);      // soft camera-side fill
@@ -744,11 +748,11 @@ function part(geo, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, s
   g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz)));
   return g;
 }
-const Ball_ = (r, a = 18, b = 12) => new T.SphereGeometry(r, a, b), Cone_ = (r, h, a = 16) => new T.ConeGeometry(r, h, a), Cube_ = (w, h, d) => new T.BoxGeometry(w, h, d);
-const Round_ = (w, h, d, r = 0.02, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
-const Tube_ = (pts, r, seg = 24, a = 10) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), seg, r, a);
-const Lathe_ = (pts, seg = 40, smooth = 0) => new T.LatheGeometry((smooth ? new T.SplineCurve(pts.map(p => new T.Vector2(...p))).getPoints(smooth) : pts.map(p => new T.Vector2(...p))), seg);
-const Torus_ = (R0, r0, a = 12, b = 36, arc = 6.2832) => new T.TorusGeometry(R0, r0, a, b, arc), Rod_ = (r0, r1, h, a = 20) => new T.CylinderGeometry(r0, r1, h, a);
+const Ball_ = (r, a = 18, b = 12) => new T.SphereGeometry(r, sg(a, 8), sg(b, 6)), Cone_ = (r, h, a = 16) => new T.ConeGeometry(r, h, a < 7 ? a : sg(a, 7)), Cube_ = (w, h, d) => new T.BoxGeometry(w, h, d);
+const Round_ = (w, h, d, r = 0.02, seg = 3) => new RoundedBoxGeometry(w, h, d, LITE ? Math.min(seg, 2) : seg, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
+const Tube_ = (pts, r, seg = 24, a = 10) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), sg(seg, 8), r, sg(a, 5));
+const Lathe_ = (pts, seg = 40, smooth = 0) => new T.LatheGeometry((smooth ? new T.SplineCurve(pts.map(p => new T.Vector2(...p))).getPoints(sg(smooth, 6)) : pts.map(p => new T.Vector2(...p))), seg < 9 ? seg : sg(seg, 12));
+const Torus_ = (R0, r0, a = 12, b = 36, arc = 6.2832) => new T.TorusGeometry(R0, r0, sg(a, 5), sg(b, 9), arc), Rod_ = (r0, r1, h, a = 20) => new T.CylinderGeometry(r0, r1, h, a < 9 ? a : sg(a, 8));
 const speckN = normalTex(256, 256, 1.2, (x, w, h) => { for (let i = 0; i < 9000; i++) { x.fillStyle = grey(rnd(100, 160) | 0); x.fillRect(rnd(0, w), rnd(0, h), 2, 2); } }, 2, 2);
 const MAT = {
   paint: toon(0xffffff, null, { vc: true, rim: 0.25, phys: { roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.06 } }),
@@ -1115,7 +1119,7 @@ let treeLights = 0; const twinkles = [];                                       /
   put(green, MAT.matte, false);
   const twig = [], leaf = new T.Color(0x0d6b34), tip = new T.Color(0x35a653), ice = new T.Color(0xf4f9ff);      // one bough: tapered core plus needle tufts, snow on top
   twig.push(part(Lathe_([[0.001, 0], [0.13, 0.12], [0.15, 0.4], [0.09, 0.8], [0.001, 1.04]], 7, 6), 0xffffff));
-  for (let i = 0; i < 34; i++) { const t = 0.08 + i / 34 * 0.92, a = i * 2.4, w = 0.2 * (1 - t * 0.55); twig.push(part(new T.ConeGeometry(0.035, w * 1.5, 4, 1, true), 0xffffff, Math.cos(a) * w * 0.75, t, Math.sin(a) * w * 0.75, Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1)); }
+  const tufts = LITE ? 20 : 34; for (let i = 0; i < tufts; i++) { const t = 0.08 + i / tufts * 0.92, a = i * 2.4, w = (LITE ? 0.24 : 0.2) * (1 - t * 0.55); twig.push(part(new T.ConeGeometry(0.035, w * 1.5, 4, 1, true), 0xffffff, Math.cos(a) * w * 0.75, t, Math.sin(a) * w * 0.75, Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1)); }
   const bough = mergeGeometries(twig), bp = bough.attributes.position, bn = bough.attributes.normal, bc = bough.attributes.color, mix = new T.Color();
   for (let i = 0; i < bp.count; i++) { mix.copy(leaf).lerp(tip, clamp(bp.getY(i), 0, 1) * 0.8); if (bn.getZ(i) > 0.35 && bp.getZ(i) > 0.02) mix.lerp(ice, 0.92); bc.setXYZ(i, mix.r, mix.g, mix.b); }
   const forest = new T.InstancedMesh(bough, toon(0xffffff, null, { vc: true, sss: 0.45, rim: 0.12, wind: 1, phys: { roughness: 0.7, sheen: 0.8, sheenRoughness: 0.5 } }), boughs.length), o = new T.Object3D();
@@ -1123,7 +1127,7 @@ let treeLights = 0; const twinkles = [];                                       /
   forest.castShadow = forest.receiveShadow = true; scene.add(forest); festive.push(forest);
   const orb = new T.InstancedMesh(mergeGeometries([part(Ball_(1, 24, 18), 0xffffff), part(Rod_(0.28, 0.3, 0.3, 14), 0xd0a040, 0, 1.05, 0), part(Torus_(0.16, 0.05, 6, 14), 0xd0a040, 0, 1.3, 0)]), toon(0xffffff, null, { vc: true, gloss: 0.5, phys: { roughness: 0.12, metalness: 0.45, clearcoat: 1, clearcoatRoughness: 0.03 } }), baubles.length);
   baubles.forEach(([x, y, z, q, c], i) => { orb.setMatrixAt(i, new T.Matrix4().makeScale(q, q, q).setPosition(x, y, z)); orb.setColorAt(i, new T.Color([0xd8142a, 0xffb52e, 0x2f7de0, 0xf4f4ff, 0xb01860][c % 5])); });
-  orb.castShadow = true; scene.add(orb); festive.push(orb);
+  orb.castShadow = !LITE; scene.add(orb); festive.push(orb); if (LITE) { forest.castShadow = false; forest.layers.set(1); orb.layers.set(1); }     // phone: not in the shadows, not in the reflection
   put(gifts, MAT.paint, true);
   put(white, toon(0xffffff, null, { vc: true, sss: 0.5, rim: 0.2, phys: { roughness: 0.85, sheen: 1, sheenRoughness: 0.4 } }), false);
   treeSet.push(...festive.slice(tree0)); treeLights = twinkles.length;
@@ -1872,10 +1876,12 @@ $('ray').onclick = () => { initAudio(); rebuild($('ray'), () => { rtOn = !rtOn; 
 /* Ball on lane: Coulomb friction at the contact patch. b = {x,z,vx,vz,wx,wz}.
    The impulse is capped at the value that exactly cancels slip, K/(1+K)·m·u, which is the switch to pure roll.
    House oil pattern: slickest in the middle, drier outside, buffed thin toward 12 m, then dry boards. */
+const DX = 14, DZ = 24, dry = new Float32Array(DX * DZ); let dryOn = false, dryTold = false;
+const dryAt = (x, d) => { const i = Math.floor((x / HALF_W + 1) / 2 * DX), j = Math.floor(d / OIL_END * DZ); return i < 0 || i >= DX || j < 0 || j >= DZ ? 0 : dry[j * DX + i]; };
 function muAt(x, z) {
   const wet = laneMu(x, z); if (wet >= 0) return wet;
   const d = -z, side = clamp((Math.abs(x) / HALF_W - 0.5) / 0.5, 0, 1), thin = clamp((d - 8.5) / 3.5, 0, 1);
-  const oil = MU_OIL + 0.03 * side * side + 0.015 * thin;
+  let oil = MU_OIL + 0.03 * side * side + 0.015 * thin; if (dryOn) oil += Math.max(0, 0.12 - oil) * dryAt(x, d);
   return (oil + (MU_DRY - oil) * clamp((d - OIL_END + 0.4) / 0.8, 0, 1)) * muK * iceK;
 }
 function laneFriction(b, dt) {
@@ -1940,13 +1946,26 @@ const arrow = ribbon(130, 0.17, CY, 0), trails = [ribbon(300, 0.09, LIME, 1), ri
 const headShape = new T.Shape([[-0.17, 0], [0, 0.42], [0.17, 0]].map(p => new T.Vector2(...p)));
 const head = new T.Mesh(new T.ShapeGeometry(headShape).rotateX(-Math.PI / 2), neon(MAG, 1.8));
 scene.add(head);
-let trailPts = [];
+let trailPts = [], pinsWalk = null, hitX = 0;
 function drawTrail() {
   const l = trailPts.length, W = plan ? plan.trail : 'lanes', S = Math.sin;
   const f = { lanes: (k, z) => [0, -0.085, 0.085][k] * (1 + 0.35 * S(z * 3 + k)), braid: (k, z) => 0.09 * S(z * 3.2 + k * 2.094), zig: (k, z) => [0, -0.07, 0.07][k] + 0.05 * (Math.abs((z * 1.6 % 1 + 1) % 1 - 0.5) * 4 - 1), solo: (k, z) => k ? 9 : 0, dna: (k, z) => k === 0 ? 0 : 0.11 * S(z * 4.4) * (k === 1 ? 1 : -1), fat: (k, z) => [0, -0.05, 0.05][k], wild: (k, z) => 0.13 * S(z * (2 + k) + k) * S(z * 0.7) }[W];
   if ((second() ? SV.trail2 : SV.trail) === 'RAINBOW') trails.forEach((r_, k) => r_.material.uniforms.col.value.setHSL((time.value * 0.9 + k * 0.18) % 1, 1, 0.52));
   trails.forEach((r_, k) => r_.set(trailPts.map(([x, z], i) => [x + f(k, z) * Math.min(1, (l - i) / 6 + 0.35), z]), 0.007 + k * 0.001));
 }
+// the dry streak: chalky where balls have rolled
+const dryCan = document.createElement('canvas'); dryCan.width = 70; dryCan.height = 360; const dryTex = new T.CanvasTexture(dryCan); dryTex.colorSpace = T.SRGBColorSpace;
+const dryMesh = new T.Mesh(new T.PlaneGeometry(HALF_W * 2, OIL_END), new T.MeshBasicMaterial({ map: dryTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); dryMesh.rotation.x = -Math.PI / 2; dryMesh.position.set(0, 0.002, -OIL_END / 2); dryMesh.visible = false; scene.add(dryMesh);
+function dryWipe() { dry.fill(0); dryCan.getContext('2d').clearRect(0, 0, 70, 360); dryTex.needsUpdate = true; dryOn = dryMesh.visible = false; repeats.length = 0; }
+function dryRoll(path) {
+  const x = dryCan.getContext('2d'), hit_ = new Set(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#0002'; x.fillRect(0, 0, 70, 360); x.globalCompositeOperation = 'source-over'; for (let i = 0; i < dry.length; i++) dry[i] *= 0.87;
+  for (const [px, pz] of path) { const d = -pz, i = Math.floor((px / HALF_W + 1) / 2 * DX), j = Math.floor(d / OIL_END * DZ); if (d < 0.3 || d > OIL_END - 0.1) continue; x.fillStyle = '#fff6d8'; x.globalAlpha = 0.26; x.fillRect((px / HALF_W + 1) * 35 - 4, 360 - d / OIL_END * 360 - 1, 8, 3); if (Math.random() < 0.5) x.fillRect((px / HALF_W + 1) * 35 + rnd(-8, 7), 360 - d / OIL_END * 360, 1, 2); hit_.add(j * DX + i); }
+  x.globalAlpha = 1; for (const c of hit_) for (const [o, w] of [[0, 0.17], [-1, 0.09], [1, 0.09]]) { const i = c % DX + o; if (i >= 0 && i < DX) { const q = c + o; dry[q] = Math.min(1, dry[q] + w); } }
+  dryTex.needsUpdate = true; dryOn = dryMesh.visible = true;
+}
+// the pins remember your last first balls
+const repeats = [];
+function pinsLearn(P, n, x, s) { repeats.push([P, n, x, s]); const l = repeats.filter(q => q[0] === P).slice(-2); return l.length === 2 && l.every(q => q[1] > 6) && Math.abs(l[0][2] - l[1][2]) < 0.07 && Math.abs(l[0][3] - l[1][3]) < 0.22; }
 let sway = 0; const wildness = (v, s) => (core() === 'gyro' ? 0.4 : 1) * (clamp((v - 7.6) / 1.4, 0, 1) ** 1.4 + clamp((Math.abs(s) - 0.7) / 0.3, 0, 1) * 0.35);
 function showArrow() {
   const b = release(aimX, charging ? speedOf(power) : 7.6, aimA + (charging ? sway : 0), spin), line = [];
@@ -2426,6 +2445,10 @@ function toAim() {
   state = 'aim'; phase = 'READY'; camCut = armed = entered = party = react = charging = wiped = false; replay = null; lookOn = 0; slow = hits = power = 0; shot = '';
   pins.forEach(p => { p.mesh.geometry = pinGeo; });
   if (ball.world) world.removeBody(ball);
+  if (!title && MODE !== 'dare') {
+    if (trailPts.length > 6) { dryRoll(trailPts); if (!dryTold && Math.abs(plan?.spin || 0) > 0.15) { dryTold = true; after(1.2, () => toast('DRY STREAK', 'Your ball took the oil with it. There it curves more now. Follow the arrow', '')); } }
+    aimX = rnd(0.08, 0.3) * sgn(); spin = 0; if (fingers) aimA = 0;
+  }
   aimX = clamp(aimX, -0.4, 0.4);
   ball.position.set(aimX, R, 0.25); ball.quaternion.setFromEuler(-0.12, 0, 0);
   ball.velocity.setZero(); ball.angularVelocity.setZero(); extras.ufo.visible = false; inGutter = false;
@@ -2433,6 +2456,7 @@ function toAim() {
   oddArm(); unit = ['km/h', 3.6]; $('pow').lastElementChild.textContent = 'POWER';
   throwReady(); aimClock = 0;
   if (freshRack) dealFaces();
+  if (!title && freshRack && pinsWalk === players[pi]) { pinsWalk = null; rackMove = 0.13; after(0.9, () => { stamp(any('WE SAW THAT ONE TWICE', 'NOT THIS AGAIN', 'THE PINS ARE ON TO YOU')); toast('PINS ON THE MOVE', 'Same throw twice? They step aside now. Time it', 'bad'); }); }
   if (!title && lastFrame !== cur * 2 + pi) {                         // new frame: new weather, new signs, new tune
     lastFrame = cur * 2 + pi; const l = xmas ? XMOODS : MOODS; if (cur || Math.random() < 0.7) moodI = draw(xmas ? 'xmood' : 'mood', l.map((_, i) => i)); signs.length = 0; for (let i = 0; i < 4; i++) signs.push(draw(xmas ? 'xsign' : 'sign', xmas ? XSIGNS : SIGNS)); signDraw.forEach((f, i) => booted && !title ? after(0.15 + i * 0.12, f) : f());
     compose(); applyMood(); if (!rtOn || cur) bakeStep = title || !booted ? -1 : 0; if (bakeStep < 0 && (!rtOn || cur)) bakeLight(1);
@@ -2445,7 +2469,7 @@ function newGame() {
   players = Array.from({ length: MODE === 'dare' ? 1 : 2 }, (_, i) => ({ name: MODE === 'turf' && i ? rival()[0] : pname(i), cpu: MODE === 'turf' && i === 1, hand: [], curse: null, frames: Array.from({ length: 10 }, () => []), cur: 0, streak: 0, gutters: 0, st: { throws: 0, strikes: 0, spares: 0, gut: 0, split: 0, fast: 0, slow: 99, bend: 0, aim: 0, down: 0, odd: 0, best: 0 } })); pi = 0; frames = players[0].frames; cur = 0; throwsAll = 0; freshRack = true; streak = 0; clean = null; aimX = 0;
   if (sweeper.world) world.removeBody(sweeper);
   sweepMesh.position.set(0, 1.2, -17.95);
-  if (MODE !== 'dare') { rack = null; rackMove = 0; } laneKey = ''; cu = ''; flip = false; cv.style.transform = ''; job = null; wipeLane();
+  if (MODE !== 'dare') { rack = null; rackMove = 0; } dryWipe(); trailPts = []; pinsWalk = null; laneKey = ''; cu = ''; flip = false; cv.style.transform = ''; job = null; wipeLane();
   pins.forEach(p => { pinOut(p); rackPin(p); if (p.live) pinIn(p); });
   if (!title && MODE === 'turf') after(0.6, () => toast(`RIVAL ${SV.rival + 1}: ${rival()[0]}`, rival()[3])); if (!title && MODE !== 'dare' && chaos()) after(1.8, () => { const n = MODE === 'turf' ? SV.bag.length : 0, k = draw('power', Object.keys(POWERS)); if (n < 3) players.forEach(P => { if (!P.cpu) giveCard(P, k); }); for (let i = 0; i < n; i++) after(0.6 + i * 0.6, () => { if (!SV.bag.length || players[0].hand.length > 2) return; giveCard(players[0], SV.bag.shift()); keep(); });
     players.forEach((P, i) => { if (P.cpu || (i ? SV.core2 : SV.core) !== 'lucky') return; const Q = players[1 - i]; after(2.6 + i, () => { giveCard(P); if (Q.cpu) P.unlucky = 2 + (Math.random() * 6 | 0); else giveCard(Q); toast('LUCKY SOCK', Q.cpu ? `One for you. ${Q.name} got a prank` : `One for each of you`); }); }); });
@@ -2539,6 +2563,7 @@ function record() {
   const P = players[pi], st = P.st, sp0 = plan.speed || 0, info = tally(n, all, standing); if (freshRack) P.split = split(standing); questEvent(info); st.throws++; st.down += n; st.fast = Math.max(st.fast, sp0); st.slow = Math.min(st.slow, sp0); st.bend += Math.abs(plan.spin || 0); st.aim += aimClock; aimClock = 0;
   if (all) { if (!title && MODE !== 'dare') earn(freshRack ? 2 : 1); freshRack ? st.strikes++ : st.spares++; } else if (!n && !entered) st.gut++; else if (freshRack && split(standing)) st.split++; st.best = Math.max(st.best, streak); if (oddity) st.odd++;
   if (MODE === 'dare') { frames[cur].length = 0; return dareThrow(info); }
+  rackMove = 0; if (info.first && chaos() && plan && pinsLearn(P, n, hitX, plan.spin)) { pinsWalk = P; repeats.length = 0; }
   const done = frameDone(cur); info.last = done; jobThrow(info); evtThrow(info); if (info.strike && chaos() && P.streak > 0 && P.streak % 2 === 1) giveCard(P); if (done && players[1]?.cpu) rivalFrame(cur); fullNext = done || all; freshRack = fullNext; P.streak = streak; P.gutters = gutters; if (done) P.cur = cur + 1; setCurse(''); dark = 0;
   const over = players.every(q => q.cur > 9);
   if (done && !over) { if (!players[1]?.cpu) pi = (pi + 1) % players.length; const Q = players[pi]; frames = Q.frames; cur = Q.cur; streak = Q.streak; gutters = Q.gutters; turned = players.length > 1 && !players[1].cpu; }
@@ -2566,7 +2591,7 @@ function gameOver() {                                       // the ceremony: sco
   const sc = players.map(p => totals(p.frames)[9] + (p.bonus || 0)), two = players.length > 1, tie = two && sc[0] === sc[1], w = two && sc[1] > sc[0] ? 1 : 0, S = sc[w];
   $('fin').textContent = !two ? 'GAME OVER' : tie ? 'A TIE?! SERIOUSLY?' : `${players[w].name} WINS!`;
   $('rank').textContent = tie ? any('NOBODY WINS. NOBODY LOSES. NOBODY IS HAPPY.', 'SETTLE IT WITH THUMB WRESTLING') : two ? any(`BY ${Math.abs(sc[0] - sc[1])} PINS AND A LOT OF LUCK`, 'THE LOSER BUYS SNACKS', 'PLEASE SHAKE HANDS. WASH THEM FIRST.') : S >= 200 ? 'LANE LEGEND. STATUE PENDING.' : S >= 150 ? 'CERTIFIED FUNKY' : S >= 100 ? 'STREET READY-ISH' : S >= 60 ? 'FRESH PAINT, STILL WET' : 'THE PINS SENT A THANK YOU CARD';
-  endOfMatch(); { const w0 = players[1]?.cpu && !tie && w === 0; questEvent({ score: players[1]?.cpu ? sc[0] : Math.max(...sc), win: w0 ? 1 : 0 }); $('again').textContent = players[1]?.cpu ? w0 ? 'NEXT RIVAL' : 'REMATCH' : 'RUN IT BACK'; if (players[1]?.cpu) { $('rank').textContent = tie ? $('rank').textContent : `${players[1].name}: "${w0 ? rival()[4] : any('Better luck in the next life.', 'Come back when you can bowl.', 'I barely looked.')}"`; if (w0) { const g = 20 + SV.rival * 5; SV.rival++; { const n = players[1].name; after(1, () => earn(g, `You beat ${n}`), 1); } } keep(); } }
+  after(0.5, () => earn(40, 'You finished a game')); endOfMatch(); { const w0 = players[1]?.cpu && !tie && w === 0; questEvent({ score: players[1]?.cpu ? sc[0] : Math.max(...sc), win: w0 ? 1 : 0 }); $('again').textContent = players[1]?.cpu ? w0 ? 'NEXT RIVAL' : 'REMATCH' : 'RUN IT BACK'; if (players[1]?.cpu) { $('rank').textContent = tie ? $('rank').textContent : `${players[1].name}: "${w0 ? rival()[4] : any('Better luck in the next life.', 'Come back when you can bowl.', 'I barely looked.')}"`; if (w0) { const g = 20 + SV.rival * 5; SV.rival++; { const n = players[1].name; after(1, () => earn(g, `You beat ${n}`), 1); } } keep(); } }
   $('tally').innerHTML = players.map((p, i) => `<div><span></span><b>${sc[i]}</b><small>${totals(p.frames)[9]} pins and ${p.bonus || 0} bonus<br>${p.st.strikes} strikes / ${p.st.spares} spares / ${p.st.gut} gutters</small></div>`).join(''); document.querySelectorAll('#tally span').forEach((e, i) => { e.textContent = players[i].name; });
   const pool = [], add = (name, fact) => pool.push([name, fact]), R_ = (a, b) => Math.round(rnd(a, b));
   players.forEach(p => { if (p.cpu) return; const t = p.st, n = p.name; add(n, `fastest ball ${Math.round(t.fast * 3.6)} km/h, the pins filed a complaint`); add(n, `aimed for ${Math.round(t.aim)} seconds in total. ${t.aim > 60 ? 'It did not help.' : 'Brave.'}`); if (t.gut) add(n, `owns ${t.gut} metre${t.gut > 1 ? 's' : ''} of gutter by now`); else add(n, 'never met the gutter. The gutter is hurt.'); add(n, `average curve ${Math.round(t.bend / Math.max(1, t.throws) * 100)}%, ${t.bend / Math.max(1, t.throws) > 0.4 ? 'basically a banana' : 'straight as a boring ruler'}`); if (t.split) add(n, `${t.split} split${t.split > 1 ? 's' : ''}, zero apologies`); if (t.best > 1) add(n, `${t.best} strikes in a row, then remembered it was them`); if (t.odd) add(n, `blames ${t.odd} throw${t.odd > 1 ? 's' : ''} on "outside interference"`); add(n, `knocked over ${t.down} pins, picked up 0`); add(n, `rat approval rating: ${R_(3, 97)}%`); });
@@ -2653,6 +2678,7 @@ function lookLane(e, now) {                                       // mouse: rest
 }
 // what is inside the ball. Only with chaos on, never in a dare
 function core() { return title || MODE === 'dare' || !SV.chaos ? '' : MODE === 'duel' && pi === 1 ? SV.core2 : SV.core; }
+$('oshop').onclick = () => { initAudio(); squeak(700); quick = true; showLocker(SV.ownC.length < 2 ? 'INSIDES' : shelf_); };
 function drawHand() {
   hideInfo();
   $('hand').classList.toggle('new', !seen_('gf-card'));
@@ -3070,7 +3096,7 @@ function questEvent(q) {
   SV.quests.forEach(s => { const Q = QUESTS[s[0]], v = Number(Q[3](q)) || 0; if (v > 0 && s[1] < Q[1]) { s[1] = Math.min(Q[1], s[1] + v); ch = true; if (s[1] >= Q[1]) { s.push(1); SV.lastQ = s[0]; SV.done++; after(0.5, () => { earn(Q[2], 'Side quest: ' + Q[0]); horn(); if (MODE !== 'dare' && chaos() && !players[pi].cpu) giveCard(players[pi]); }, 1); } } });
   if (ch) { drawQuests(); if (SV.quests.some(s => s[2])) after(1.6, () => { SV.quests = SV.quests.filter(s => !s[2]); refill(); keep(); drawQuests(); }, 1); else keep(); }
 }
-function hudStats() { $('cans').textContent = `${SV.cans} CANS`; $('rk').textContent = rankOf(SV.life); }
+function hudStats() { $('oshop').textContent = `SPEND ${SV.cans} CANS`; $('cans').textContent = `${SV.cans} CANS`; $('rk').textContent = rankOf(SV.life); }
 
 // ---- leaderboard: only Turf War, only when the player wants to
 let LB = null, lastGame = null, boardTab = 'all';
@@ -3181,6 +3207,7 @@ $('menu').onclick = e => { const m = $('menu'); if (e.target === m && ['locker',
 let toured = seen_('gf-tour'), tourAt = -1, tourWait = 0;
 const TOUR = [
   ['#panel', 'HOW TO THROW', () => touchy ? '1. Drag the ball left or right.\n2. Set the CURVE bar, if you want.\n3. Swipe up the lane, towards your target.\nOr: tap where to aim, hold the black bar for power, and let go.' : '1. Drag the ball left or right.\n2. Curve: hold the right button and slide, or use the wheel.\n3. Point where it should go.\n4. Hold the left button for power, let go to throw.'],
+  ['#laneBox', 'WHY IS THE LANE OILY?', () => 'Real bowling lanes are oiled. True story. On oil your ball slides, on dry wood it curves. See the pale streak? A ball rolled there and took the oil with it, so the next one curves more. The arrow always knows.', () => MODE !== 'dare'],
   ['#hand', 'YOUR POWER-UPS', () => (touchy ? 'Tap a card to use it. Hold it a bit longer to read what it does, then nothing is used.' : 'Hover over a card to read what it does. Click it, then throw.') + ' Coloured ones help you, dark ones go to ' + (players[1 - pi]?.name || 'the other one') + '. You get new ones as you play. Yes, it is cheating. It is allowed.', () => $('hand').children.length],
   ['#job', 'A JOB', () => 'Do what the yellow note says in this frame and you get paid. No contract, no pension. Strange things on the lane? ' + (touchy ? 'Tap' : 'Point at') + ' them to see what they do.', () => !$('job').hidden && $('job').offsetWidth],
   ['#gear', 'THE SHOP', () => 'We pay you in empty cans. It is a real currency, do not google it. Swap them here for new balls, better insides, and pranks for your rival. Side quests are in here too.'],
@@ -3188,7 +3215,14 @@ const TOUR = [
   ['#btns', 'THE OTHER BUTTONS', () => ($('full').hidden ? '' : 'FULL SCREEN: hides your work.\n') + 'SOUND: for when the boss walks by.\nTOUR: this, again. Hello.\nRESTART: that last throw never happened.\nLEAVE: we will tell the pins you said bye.']
 ];
 const steps = () => TOUR.filter(t => !t[3] || t[3]());
+let demoOil = false;
+function oilDemo(on) { document.body.classList.toggle('oiling', on);                                            // draws a streak for the explanation, and cleans up after itself
+  if (on) { const at = (x, z) => { const v = new T.Vector3(x, 0, z).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, a = at(-HALF_W, -0.4), b = at(HALF_W, -0.4), c = at(0, -7), q = $('laneBox').style; q.left = Math.max(6, a[0]) + 'px'; q.width = Math.min(innerWidth - 6, b[0]) - Math.max(6, a[0]) + 'px'; q.top = c[1] + 'px'; q.height = a[1] - c[1] + 'px';
+    if (!dryOn && !demoOil) { demoOil = true; const l = []; for (let i = 0; i < 150; i++) { const d = i / 150 * 11.8; l.push([0.3 - d * 0.004 - d * d * 0.0034, -d]); } for (let k = 0; k < 3; k++) dryRoll(l.map(([x, z]) => [x + rnd(-0.02, 0.02), z])); } }
+  else if (demoOil) { demoOil = false; dryWipe(); }
+}
 function tourStep(n) {
+  oilDemo(steps()[n]?.[0] === '#laneBox');
   const l = steps(), t = l[n]; if (!t) return tourOff(); tourAt = n; const q = document.querySelector(t[0]).getBoundingClientRect(), m = 9, tip = $('tip'), sp = $('spot').style; let { left, top, right, bottom } = q;
   if (t[0] === '#hand') { top -= 24; if (innerWidth > 1179) left = Math.min(left, right - 224); }
   left = Math.max(4, left - m); top = Math.max(4, top - m); right = Math.min(innerWidth - 4, right + m); bottom = Math.min(innerHeight - 4, bottom + m); sp.left = left + 'px'; sp.top = top + 'px'; sp.width = right - left + 'px'; sp.height = bottom - top + 'px';
@@ -3203,7 +3237,7 @@ let tourNow = false;
 function tourMatch() { toured = false; tourNow = true; try { localStorage.removeItem('gf-tour'); } catch { /* storage blocked */ } shut(); setup('turf'); }
 $('tr2').onclick = () => { initAudio(); squeak(700); tourMatch(); };
 $('trb').onclick = e => { e.currentTarget.blur(); if (compiling || title || tourAt >= 0) return; initAudio(); squeak(700); if ($('pause').classList.contains('on')) pauseOff(); shut(); paused = quick = false; toured = false; tourNow = true; if (state !== 'aim') toast('THE TOUR', 'Starts after this throw', 'good'); };
-function tourOff() { tourNow = false; tourAt = -1; toured = true; mark('gf-tour'); $('tour').className = 'hud'; pauseOff(); }
+function tourOff() { oilDemo(false); tourNow = false; tourAt = -1; toured = true; mark('gf-tour'); $('tour').className = 'hud'; pauseOff(); }
 function tourCheck(dt) { if (toured || title || paused || compiling || state !== 'aim' || (MODE === 'dare' && !tourNow) || !human() || charging || document.querySelector('#boot')) { tourWait = 0; return; } tourWait += dt; if (tourWait < (tourNow ? 0.35 : 1.2) || (chaos() && !$('hand').children.length && tourWait < 4)) return; halt(); tourStep(0); }
 $('t_go').onclick = () => { squeak(800); tourStep(tourAt + 1); }; $('t_no').onclick = () => { squeak(500); tourOff(); };
 addEventListener('keydown', e => { if (tourAt < 0) return; e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); tourOff(); } }, true);
@@ -3230,10 +3264,10 @@ const SKINS = {
 };
 const TRAILS = { MIXED: [0], LEMON: [10, 0xffe600, 0xfff6a0, 0xb6ff1a], BUBBLEGUM: [18, 0xff5ab0, 0xffc0e2, 0xff1f8f], ICE: [25, 0xa9f2ff, 0xffffff, 0x2f9dff], TOXIC: [32, 0x39ff14, 0xb6ff1a, 0x0f8a2a], FIRE: [45, 0xff3b00, 0xffe600, 0xff9a00], CANDY: [55, 0xe3122f, 0xffffff, 0x1fa54e], INK: [70, 0x120818, 0xffffff, 0x120818], ROYAL: [95, 0xffb82e, 0xfff0b0, 0x7a2bff], RAINBOW: [150, 0xff2020, 0x20ff60, 0x2060ff] };
 const FITS = { SURPRISE: [0, 'Something new every lane'], NOTHING: [5, 'Brave'], party: [15, 'Party hats'], bowtie: [20, 'Bow ties'], shades: [25, 'Too cool to fall'], cone: [30, 'Under construction'], tash: [40, 'Ten moustaches'], propeller: [50, 'Ready for take-off'], chicken: [60, 'Cluck'], afro: [75, 'Ten afros'], crown: [120, 'Royal pins'] };
-const TOGO = { magnet: 12, turbo: 14, triple: 18, quake: 18, heavy: 20, bumpers: 22, steer: 24, light: 26, again: 30, homing: 32, bomb: 32 };
-const PRANK = { blind: 12, wind: 12, sticky: 15, wobble: 15, frantic: 15, soap: 18, feather: 22, lead: 22, fog: 26, mirror: 32 };
-const INSIDE = { STOCK: [0, 'NOTHING', 'An honest ball.', 'No tricks.', '#c9c2d6'], rubber: [120, 'RUBBER', '+ Curves a lot more', '- Lower top speed', '#3fae4a'], lead: [150, 'LEAD', '+ Heavier, hits harder', '- Curves less', '#5b6478'], magnet: [180, 'MAGNET', '+ Grabs cans from far away', '- A bit lighter', '#e3202f'], gyro: [220, 'GYRO', '+ Hard throws stay calm', '- The power bar runs faster', '#12d8f5'], lucky: [280, 'LUCKY SOCK', '+ One more power-up every match', '- The other side gets a present too', '#ffc61a'] };
-for (const l of [SKINS, TRAILS, FITS]) for (const S of Object.values(l)) if (S[0] > 45) S[0] = Math.round(S[0] * 0.15) * 10;
+const TOGO = { magnet: 11, turbo: 12, triple: 13, quake: 13, heavy: 15, bumpers: 15, steer: 18, light: 18, again: 20, homing: 24, bomb: 24 };
+const PRANK = { blind: 10, wind: 10, sticky: 12, wobble: 12, frantic: 12, soap: 14, feather: 16, lead: 16, fog: 20, mirror: 24 };
+for (const l of [SKINS, TRAILS, FITS]) for (const S of Object.values(l)) if (S[0] >= 20) S[0] = Math.round(S[0] * 0.22) * 5;
+const INSIDE = { STOCK: [0, 'NOTHING', 'An honest ball.', 'No tricks.', '#c9c2d6'], rubber: [40, 'RUBBER', '+ Curves a lot more', '- Lower top speed', '#3fae4a'], lead: [75, 'LEAD', '+ Heavier, hits harder', '- Curves less', '#5b6478'], magnet: [90, 'MAGNET', '+ Grabs cans from far away', '- A bit lighter', '#e3202f'], gyro: [110, 'GYRO', '+ Hard throws stay calm', '- The power bar runs faster', '#12d8f5'], lucky: [140, 'LUCKY SOCK', '+ One more power-up every match', '- The other side gets a present too', '#ffc61a'] };
 const skinMaps = {};
 const second = () => MODE === 'duel' && pi === 1 && !title;
 function paintBall() {
@@ -3306,7 +3340,7 @@ function logic(dt) {
   timer += dt;
   if (state === 'roll') {
     const p = ball.position, l = trailPts[trailPts.length - 1];
-    if (Math.abs(p.x) < HALF_W && p.z > DECK_END && (!l || l[1] - p.z > 0.075)) { trailPts.push([p.x, p.z]); drawTrail(); }
+    if (Math.abs(p.x) < HALF_W && p.z > DECK_END && (!l || l[1] - p.z > 0.075)) { trailPts.push([p.x, p.z]); hitX = p.x; drawTrail(); }
     if (phase === 'GUTTER' && !inGutter && !camCut) { inGutter = true; gutterGag(draw('gg', ['boat', 'letters', 'cloud', 'ducks', 'boat', 'tomato', 'letters', 'chase', 'bubbles', 'mourn', 'slime']), Math.sign(p.x), p.z, ball.velocity.z); shake = 0.6; splat(2, 0.08); smoke(p.x, 0.05, p.z, 5, 0.1, 0.7); squeak(240); }
     if (p.z < -9.5 && !plan.scared) { plan.scared = true; scare(true); if (Math.random() < 0.55) { const q = pins[Math.random() * 3 | 0]; if (q.live) say(draw('fear', FEAR), q.mesh, 0.24, 0.3, 1.7); } }
     if (p.z < -16.6 && !armed) { armed = true; pins.forEach(q => { if (q.live) { q.b.wakeUp(); q.b.allowSleep = false; } }); }
@@ -3655,11 +3689,11 @@ function resize() {
   finish.uniforms.asp.value = cam.aspect; lens.width = innerWidth; lens.height = innerHeight; cam.updateProjectionMatrix();
 }
 // keep it smooth: first redraw shadows and reflections every other frame, then lower the resolution a little, never to mush
-let ease = 0, beatN = 0, sizeDue = false, pace_ = [];
+let ease = LITE ? 1 : 0, beatN = 0, sizeDue = false, pace_ = [];
 const lowQ = () => Math.min(devicePixelRatio, touchy ? Math.max(1.3, devicePixelRatio * 0.5) : 0.85);
 const PICS = ['AUTO', 'HIGH', 'MEDIUM', 'LOW']; let pic = 'AUTO'; try { const q = localStorage.getItem('gf-pic'); if (PICS.includes(q)) pic = q; } catch { /* storage blocked */ }
-const picQ = () => Math.min(devicePixelRatio, rtOn ? 1.5 : 2, pic === 'MEDIUM' ? 1.4 : pic === 'LOW' ? (touchy ? 1.1 : 0.8) : 2);
-function setPic(p) { pic = p; try { localStorage.setItem('gf-pic', p); } catch { /* storage blocked */ } quality = picQ(); sizeDue = true; ease = pic === 'MEDIUM' || pic === 'LOW' ? 1 : 0; cinema.enabled = bloom.enabled = pic !== 'LOW'; pace_ = []; picText(); }
+const picQ = () => Math.min(devicePixelRatio, rtOn ? 1.5 : 2, pic === 'MEDIUM' ? 1.4 : pic === 'LOW' ? (touchy ? 1.1 : 0.8) : LITE && pic === 'AUTO' ? 1.7 : 2);
+function setPic(p) { pic = p; try { localStorage.setItem('gf-pic', p); } catch { /* storage blocked */ } quality = picQ(); sizeDue = true; ease = LITE || pic === 'MEDIUM' || pic === 'LOW' ? 1 : 0; cinema.enabled = bloom.enabled = pic !== 'LOW'; pace_ = []; picText(); }
 const picText = () => { $('pic').textContent = 'QUALITY: ' + pic; };
 { const W = $('wipe_'), say = ['START OVER', 'WIPE EVERYTHING?', 'KEVIN WILL LAUGH. SURE?']; let n = 0, t = 0; W.onclick = () => { initAudio(); clearTimeout(t); if (++n < 3) { squeak(500 + n * 200); W.textContent = say[n]; t = setTimeout(() => { n = 0; W.textContent = say[0]; }, 4500); return; } n = 0; try { localStorage.removeItem('gf-save'); } catch { /* storage blocked */ } Object.assign(SV, { cans: 0, life: 0, rival: 0, stars: {}, quests: [], done: 0, own: ['STOCK'], skin: 'STOCK', trail: 'MIXED', skin2: 'STOCK', trail2: 'MIXED', ownT: ['MIXED'], fit: 'SURPRISE', ownF: ['SURPRISE'], core: 'STOCK', core2: 'STOCK', ownC: ['STOCK'], bag: [], best: 0 }); delete SV.lastQ; golden = false; keep(); paintBall(); dressPins(); newGame(); homeText(); trombone(); W.textContent = 'WHO ARE YOU AGAIN?'; t = setTimeout(() => { W.textContent = say[0]; }, 2500); }; }
 for (const id of ['pic', 'pic2']) $(id).onclick = e => { e.currentTarget.blur(); initAudio(); squeak(900); setPic(PICS[(PICS.indexOf(pic) + 1) % 4]); };
@@ -3667,7 +3701,7 @@ function tune(dt) {
   if (pic !== 'AUTO') return;
   pace_.push(dt); if (pace_.length < (booted ? 45 : 12)) return;
   const m = pace_.sort((a, b) => a - b)[pace_.length >> 1]; pace_ = [];                 // the median: one hiccup is not a slow machine
-  if (m <= (touchy ? 0.024 : 0.0205)) return;
+  if (m <= (touchy ? 0.0185 : 0.0205)) return;
   if (!ease) ease = 1;
   else if (quality > lowQ()) { quality = Math.max(lowQ(), quality * 0.85); sizeDue = true; }
   else if (m > 0.036 && cinema.enabled) cinema.enabled = false;
@@ -3901,7 +3935,7 @@ $('go_').onclick = go; $('no_').onclick = () => { squeak(500); setupOff(); }; $(
 for (const i of ['p1', 'p2']) { $(i).addEventListener('focus', () => $(i).select()); $(i).addEventListener('keydown', e => { if (e.code === 'Enter') { e.preventDefault(); go(); } if (e.code === 'Escape') setupOff(); }); }
 $('how').onclick = () => { initAudio(); squeak(700); open_('how', 'HOW TO PLAY', b => {
   const say = (h, l) => `<section><h3>${h}</h3><dl>${l.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl></section>`, mouse = say('WITH A MOUSE', [['1. MOVE', 'Drag the ball left or right'], ['2. CURVE', 'Hold the right button and slide, or use the wheel'], ['3. AIM', 'Point at the lane'], ['4. THROW', 'Hold the left button for power, then let go']]), touch = say('ON A PHONE', [['1. MOVE', 'Drag the ball sideways'], ['2. CURVE', 'Set the CURVE bar'], ['3. THROW', 'Swipe up the lane, towards your target'], ['OR', 'Hold the bar above CURVE and let go']]);
-  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('\u25BA TAKE THE TOUR', tourMatch), wt = document.createElement('p'); wt.className = 'walkt'; wt.textContent = 'Starts a match and shows you everything, step by step. One minute.'; w.id = 'walk'; b.append(w, wt, d, back()); }); };
+  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['PALE STREAK', 'Your ball rolled the oil away. It curves more there. The arrow knows'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('\u25BA TAKE THE TOUR', tourMatch), wt = document.createElement('p'); wt.className = 'walkt'; wt.textContent = 'Starts a match and shows you everything, step by step. One minute.'; w.id = 'walk'; b.append(w, wt, d, back()); }); };
 document.querySelectorAll('#pick button').forEach(b => { b.onclick = () => setup(b.dataset.n); }); $('dice').onclick = () => { reroll(); if (ac) squeak(700); named = false; try { localStorage.removeItem('gf-name'); } catch { /* storage blocked */ } }; reroll(); try { const n = localStorage.getItem('gf-name'); if (n) { $('p1').value = n; named = true; } } catch { /* storage blocked */ }
 $('home').onclick = () => { pauseOff(); wipe(); setTimeout(() => { $('over').classList.remove('on'); $('title').className = 'hud'; document.body.classList.add('intro'); title = true; MODE = 'turf'; newGame(); if (!named) reroll(); homeText(); }, 330); };
 const homeText = () => { $('d_turf').textContent = `Beat 8 rivals, one by one.
@@ -3911,7 +3945,7 @@ Next: ${rival()[0]}`; $('d_dare').textContent = `${DARES.length} short challenge
 let tapeT = 0;
 let prev = performance.now(), acc = 0, shownPhase = '';
 function frame(now) {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); if (LITE && now - prev < 10.2 && now >= prev) return;      // a phone screen of 120 or 144 Hz gets every second frame: half the heat, and it stays even
   if (compiling) return;
   const real = paused ? 0 : clamp((now - prev) / 1000, 0, 0.05); prev = now; tourCheck(real); drawNow(); if ($('about').className !== 'hud' && (state !== 'aim' || paused || title)) hideInfo();
   { const on = state === 'roll' && pw === 'steer' && !title; if ($('helm').classList.contains('on') !== on) $('helm').classList.toggle('on', on); if (on) $('helm').querySelector('i').style.left = 50 + steer * 46 + '%'; }
@@ -4013,7 +4047,7 @@ function frame(now) {
   bakeSome();
   beatN++; renderer.shadowMap.autoUpdate = !ease || !(beatN & 1);
   composer.readBuffer = composer.renderTarget1; composer.writeBuffer = composer.renderTarget2;
-  composer.render(); if (cinema.enabled && (beatN === 20 || (state === 'aim' && beatN % 240 === 0))) cinema.due = true;
+  composer.render(); if (cinema.enabled && (beatN === 20 || (!LITE && state === 'aim' && beatN % 240 === 0))) cinema.due = true;
   if (photoAt > 0 && (photoAt -= real) <= 0) { photo = document.createElement('canvas'); photo.width = 420; photo.height = Math.round(420 * cv.height / cv.width); photo.getContext('2d').drawImage(cv, 0, 0, photo.width, photo.height); }
   tune(real);
 }
