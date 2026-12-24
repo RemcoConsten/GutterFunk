@@ -27,7 +27,8 @@
 - A video about everything new, on the website, in a normal and a Christmas version, with its own music
 - The dry streak is much stronger now, also for a small curve: it grows faster with every ball on the same line. Older streaks fade sooner
 - The website speaks Dutch too: the switch with the two flags in the top right corner, or a link with `?lang=nl`. The duck as well
-- Lane oil only comes from the shop now, so it really is once a game
+- Lane oil only comes from the shop now, so it really is once a game. You can buy it halfway a match too: gear button, CARDS, and it goes straight into your hand
+- Every card in the shop has its own picture
 - The oil moves now. Your ball pushes it aside, so if you keep throwing from right to left it piles up on the left, in blue, and the ball slides there. Throw from the other side to push it back
 - The streak counts for less while something is in the way: a bit less for one cone or a chair, a lot less for a sofa or a fridge. Needing a hook there is hard enough
 - Lane oil: a card that sends out a small machine to make the lane new again. One can per game

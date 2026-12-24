@@ -48,7 +48,7 @@ const D = {
 'piles up on the left': 'hoopt alles zich links op',
 '. Throw from the other side to shove it back.': '. Gooi vanaf de andere kant om het terug te duwen.',
 'Too dry? Buy a can of': 'Te droog? Koop een blik', 'lane oil': 'baanolie',
-'in the shop, 12 empties. A small machine comes and makes the lane like new. For your rival too, sorry. Once a game. It does not say hello.': 'in de winkel, voor 12 lege blikjes. Er komt een machientje dat de baan weer als nieuw maakt. Ook voor je rivaal, sorry. Eén keer per potje. Het zegt geen gedag.',
+'in the shop, 12 empties, also halfway a match. A small machine comes and makes the lane like new. For your rival too, sorry. Once a game. It does not say hello.': 'in de winkel, voor 12 lege blikjes, ook halverwege een potje. Er komt een machientje dat de baan weer als nieuw maakt. Ook voor je rivaal, sorry. Eén keer per potje. Het zegt geen gedag.',
 'OIL: SLIDES': 'OLIE: GLIJDT', 'DRY: CURVES': 'DROOG: DRAAIT', 'DOTS: 1ST BALL': 'STIPPELS: BAL 1', 'RED: SAME THROW, LATER': 'ROOD: ZELFDE WORP, LATER',
 'BLUE: THE OIL WENT HERE, IT SLIDES': 'BLAUW: HIER LIGT DE OLIE, GLAD', 'PALE: NO OIL LEFT, IT CURVES': 'BLEEK: OLIE WEG, HIJ DRAAIT',
 'STRAIGHT: BRAKES A BIT, NO CURVE': 'RECHT: REMT IETS, DRAAIT NIET', 'CURVE: ONLY FEELS IT WHILE CROSSING': 'CURVE: ALLEEN BIJ HET OVERSTEKEN',

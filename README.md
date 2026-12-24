@@ -113,7 +113,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
 - **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
-- **A lane with oil, like a real one.** The ball slides on oil and curves on dry wood. Every ball pushes the oil aside and leaves a pale streak, so the same shot curves more every time. The oil piles up next to it, in blue, and there the ball slides. A can of lane oil from the shop brings out a small machine that fixes it, once a game
+- **A lane with oil, like a real one.** The ball slides on oil and curves on dry wood. Every ball pushes the oil aside and leaves a pale streak, so the same shot curves more every time. The oil piles up next to it, in blue, and there the ball slides. A can of lane oil from the shop, also halfway a match, brings out a small machine that fixes it, once a game
 
   <img src="oil.png" alt="Three lanes from above. The same shot curves more every time. The oil piles up on the left if you keep throwing from right to left. A straight ball that crosses an old streak slows down a bit but stays straight." width="760">
 
