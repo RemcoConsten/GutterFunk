@@ -104,7 +104,7 @@ Then open `http://localhost:8000`. On Windows the last command is `python -m htt
 - [The Christmas trailer](trailers/gutter-funk-christmas-trailer.mp4): the official rules of a quiet Christmas
 - [The Christmas trailer, small](trailers/gutter-funk-christmas-whatsapp.mp4): the same film under 16 MB, made for WhatsApp and other chats
 - [The original trailer](trailers/gutter-funk-trailer.mp4): the official rules of bowling
-- What is new, in one minute: [normal](news.mp4) and [Christmas](xmas-news.mp4)
+- What is new, in one minute and a bit: [normal](news.mp4) and [Christmas](xmas-news.mp4)
 
 Press **Download** (or *View raw*) if GitHub does not play them.
 
@@ -120,7 +120,8 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **Insides for your ball.** Rubber curves more but is slower, lead hits harder but curves less, and so on. Every one has a good and a bad side
 - **Pranks to go.** Pack a card that ruins one frame of your next rival
 - **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to save your score on it
-- **Switch as you go.** Press BALLS during a match and change your ball, trail or pin outfits. With 2 players, each of you picks your own
+- **A bag.** Everything you own is in it: balls, insides, trails, outfits for the pins and the cards you packed. Press BAG, tap something, and you use it, also halfway a match. The shop is next to it. With 2 players, each of you has a bag
+- **An arrow that says nothing.** It shows your throw on a fresh lane. What the worn oil does is up to you to read. Too hard? Turn on HINT under DISPLAY, and the arrow counts it
 - **65 side quests** and 12 power-ups
 - **Things in the way.** You will find out
 - **Christmas mode.** For every lane, with its own music. Also works in July
@@ -154,7 +155,7 @@ Scores are checked on the server: the rules count every ball again. How that wor
 
 - `?xmas=1` or `?xmas=0` for Christmas or not
 - `?lane=STREET`, `ICE`, `ROOF`, `MARKET` or `MOON` to start on that lane
-- `?go=turf`, `dare` or `duel` to start in that mode, `?go=shop` or `?go=board` for the shop or the leaderboard
+- `?go=turf`, `dare` or `duel` to start in that mode, `?go=bag`, `?go=shop` or `?go=board` for your bag, the shop or the leaderboard
 
 For example: `play.html?xmas=0&lane=MOON`
 
