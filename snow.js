@@ -114,7 +114,7 @@ function shed(l) { for (let i = 0; i < l.n; i += 3) if (l.h[i] > 2) { const x = 
 // ---- balls and snowmen ----
 let bubble = null;
 function say(text, x, y, ms = 1900) {
-  bubble?.remove(); const e = bubble = document.createElement('div'); e.className = 'wish out snowsay'; e.setAttribute('aria-hidden', 'true'); e.textContent = text; document.body.append(e);
+  bubble?.remove(); const e = bubble = document.createElement('div'); e.className = 'wish out snowsay'; e.setAttribute('aria-hidden', 'true'); e.textContent = window.tr?.(text) ?? text; document.body.append(e);
   e.style.left = clamp(x - e.offsetWidth / 2, 8, innerWidth - e.offsetWidth - 8) + 'px'; e.style.top = Math.max(8, y - scrollY - e.offsetHeight - 14) + 'px';
   e.animate([{ scale: 0 }, { scale: 1.12, offset: .08 }, { scale: 1, offset: .14 }, { scale: 1, offset: .9 }, { scale: 0 }], { duration: ms }).onfinish = () => e.remove();
 }

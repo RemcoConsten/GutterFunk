@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{if(localStorage.getItem('gf-site')==='normal')document.documentElement.className=''}catch{}</script>
+<script src="nl.js"></script>
 <style>
 @font-face{font-family:Bangers;src:url(bangers.woff2) format("woff2");font-display:swap}
 :root{--ink:#120818;--bg:#120818;--head:#ffe600;--btn:#ff1f8f;--key:#b6ff1a;--soft:#e9dcf5;--line:#fff;--focus:#12d8f5;--hero:url(hero.jpg);--ball:radial-gradient(circle at 34% 26%,#fff 0 7%,transparent 8%),radial-gradient(circle at 62% 38%,#120818 0 6%,transparent 7%),radial-gradient(circle at 74% 52%,#120818 0 6%,transparent 7%),radial-gradient(circle at 57% 56%,#120818 0 6%,transparent 7%),conic-gradient(from 40deg,#7a2bff,#12d8f5,#ff1f8f,#ff9a1f,#7a2bff)}
@@ -25,6 +26,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:#fff;font:400 20px/1.45 Bangers,"Comic Sans MS",sans-serif;letter-spacing:.03em;overflow-x:hidden}
 html:not(.xmas) .x,.xmas .n{display:none!important}
+#lang{position:absolute;z-index:30;right:14px;top:12px}#lang button{color:#fff;background:var(--ink);border:4px solid #fff;font:inherit;font-size:19px;line-height:1;padding:8px 13px 9px;cursor:pointer}#lang button:hover{background:#7a2bff}html:not([lang=nl]) .nl{display:none}@media(max-width:900px){#lang{top:7px;right:7px}#lang button{font-size:0;border-width:3px;min-width:44px;height:40px;padding:0 8px}#lang button::before{content:attr(data-s);font-size:20px}.top b{padding:0 44px}.warn b{max-width:calc(100% - 104px)}}
 .out{-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
 .top{position:relative;z-index:1;padding:14px 20px 40px;text-align:center;background:#c40d27;border-bottom:6px solid #fff}
 .top b{display:block;font-weight:400;font-size:clamp(36px,7vw,92px);line-height:1;text-wrap:balance}
@@ -128,6 +130,7 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 </style>
 </head>
 <body>
+<div id="lang"><button type="button" data-s="NL">NEDERLANDS</button></div>
 <div class="top x"><b class="out">MERRY CHRISTMAS 2026</b><span>From Remco. It is a card, but you can throw a ball at it.</span><em>DRAG THE SNOW: BUILD A SNOWMAN, THEN BOWL IT OVER</em><div class="bulbs" aria-hidden="true"></div></div>
 <div class="warn n"><b>WARNING: THERE IS A CHAIR ON THE LANE. WE KNOW.</b><em>THROW THE BALL</em></div>
 <header class="hero">
@@ -203,7 +206,7 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 <section class="band six"><div class="in">
   <div class="take">
     <img class="k" src="icon-512.png" alt="The app icon: a chair standing on a bowling ball" width="512" height="512" loading="lazy">
-    <div class="card k"><h3>Take it home</h3><p>Install the game as an app. It gets its own icon, fills the whole screen and also works without internet: in the train, on a plane, at a boring party.</p><button class="btn s" id="inst" type="button">INSTALL THE GAME</button><p id="how" role="status"></p><p class="gh">Rather have files? The Windows exe, an offline version for Mac and Linux, both trailers and the manual are on <a href="https://github.com/RemcoConsten/GutterFunk">GitHub</a>.</p></div>
+    <div class="card k"><h3>Take it home</h3><p>Install the game as an app. It gets its own icon, fills the whole screen and also works without internet: in the train, on a plane, at a boring party.</p><p class="nl">Het spel en de video's praten nog Engels. Kevin ook.</p><button class="btn s" id="inst" type="button">INSTALL THE GAME</button><p id="how" role="status"></p><p class="gh">Rather have files? The Windows exe, an offline version for Mac and Linux, both trailers and the manual are on <a href="https://github.com/RemcoConsten/GutterFunk">GitHub</a>.</p></div>
   </div>
 </div></section>
 
@@ -243,7 +246,7 @@ function dress(){
   vid.setAttribute('aria-label',x?'The Christmas trailer':'The original trailer');vid2.setAttribute('aria-label','What is new in the game');
   all('.play').forEach(a=>a.href='play.html?xmas='+(x?1:0)+(a.dataset.q||''));for(const v of [vid,vid2]){v.controls=false;v.nextElementSibling.hidden=false}
   $('#mode').setAttribute('aria-checked',x);$('#mode').setAttribute('aria-label','Christmas mode');$('#mode span').textContent=x?'CHRISTMAS':'NORMAL-ISH';
-  if(x&&typeof duckBare==='function'&&dressed)duckBare();dressed=true;document.title=x?'Merry Christmas 2026 from Remco':'Gutter Funk';$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
+  if(x&&typeof duckBare==='function'&&dressed)duckBare();dressed=true;setTitle(x?'Merry Christmas 2026 from Remco':'Gutter Funk');$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
   if(!calm)x?window.letItSnow?.():window.dropJunk?.();
 }
 $('#mode').onclick=()=>{root.classList.toggle('xmas');store('gf-site',root.classList.contains('xmas')?'xmas':'normal');dress()};
@@ -284,11 +287,11 @@ $('#bowl').onclick=()=>{
 
 // asking it to stop does not help
 let wishes=0;
-$('#stop').onclick=()=>{const n=Math.min(9,1+(wishes>>1));for(let i=0;i<n;i++)setTimeout(()=>{const e=document.createElement('div');e.className='wish out x';e.setAttribute('aria-hidden','true');e.textContent=++wishes%7===0?'STILL CHRISTMAS':`MERRY CHRISTMAS #${wishes}`;document.body.append(e);e.style.left=rnd(0,Math.max(0,innerWidth-e.offsetWidth-8))+'px';e.style.top=rnd(10,innerHeight-90)+'px';e.animate([{scale:0,rotate:rnd(-30,30)+'deg'},{scale:1.15,offset:.08},{scale:1,rotate:rnd(-9,9)+'deg',offset:.14},{scale:1,rotate:rnd(-9,9)+'deg',offset:.9},{scale:0}],{duration:3600}).onfinish=()=>e.remove()},i*130);
+$('#stop').onclick=()=>{const n=Math.min(9,1+(wishes>>1));for(let i=0;i<n;i++)setTimeout(()=>{const e=document.createElement('div');e.className='wish out x';e.setAttribute('aria-hidden','true');e.textContent=tr(++wishes%7===0?'STILL CHRISTMAS':`MERRY CHRISTMAS #${wishes}`);document.body.append(e);e.style.left=rnd(0,Math.max(0,innerWidth-e.offsetWidth-8))+'px';e.style.top=rnd(10,innerHeight-90)+'px';e.animate([{scale:0,rotate:rnd(-30,30)+'deg'},{scale:1.15,offset:.08},{scale:1,rotate:rnd(-9,9)+'deg',offset:.14},{scale:1,rotate:rnd(-9,9)+'deg',offset:.9},{scale:0}],{duration:3600}).onfinish=()=>e.remove()},i*130);
   $('#stop').textContent=['NO, REALLY, STOP','I SAID STOP','WHO MADE THIS','STOP IT, REMCO','OK, ONE MORE'][Math.min(4,wishes>>2)]};
 
 // more things that should not be here. Do not read on if you want to find them yourself.
-let said=null;const shout=(t,x,y,ms=1900)=>{said?.remove();const e=said=document.createElement('div');e.className='wish out';e.setAttribute('aria-hidden','true');e.textContent=t;document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,x-e.offsetWidth/2))+'px';e.style.top=Math.max(6,Math.min(innerHeight-e.offsetHeight-6,y))+'px';e.animate([{scale:0},{scale:1.15,offset:.08},{scale:1,offset:.14},{scale:1,offset:.9},{scale:0}],{duration:ms}).onfinish=()=>e.remove()};
+let said=null;const shout=(t,x,y,ms=1900)=>{said?.remove();const e=said=document.createElement('div');e.className='wish out';e.setAttribute('aria-hidden','true');e.textContent=tr(t);document.body.append(e);e.style.left=Math.max(6,Math.min(innerWidth-e.offsetWidth-6,x-e.offsetWidth/2))+'px';e.style.top=Math.max(6,Math.min(innerHeight-e.offsetHeight-6,y))+'px';e.animate([{scale:0},{scale:1.15,offset:.08},{scale:1,offset:.14},{scale:1,offset:.9},{scale:0}],{duration:ms}).onfinish=()=>e.remove()};
 const mid=e=>{const r=e.getBoundingClientRect();return[(r.left+r.right)/2,r.top-20]};
 // the lights
 $('.bulbs').onclick=e=>{const b=e.target.closest('i');if(!b||b.classList.contains('off'))return;b.classList.add('off');const l=all('.bulbs i'),n=l.filter(i=>i.classList.contains('off')).length;if(n===1)shout('WHO DID THAT?',...mid(b));if(n===l.length){shout('YOU TURNED OFF CHRISTMAS.',innerWidth/2,innerHeight*.3,2600);setTimeout(()=>{l.forEach((i,k)=>setTimeout(()=>i.classList.remove('off'),k*60));shout('NICE TRY.',innerWidth/2,innerHeight*.3)},3200)}};
@@ -365,7 +368,7 @@ function fly(){lifts++;const fat=d.classList.contains('big');d.classList.remove(
 // the warning
 const WARN=['WARNING: THERE ARE NOW TWO CHAIRS.','WARNING: STOP PRESSING THE WARNING.','WARNING: KEVIN HAS SEEN THIS.','WARNING: THIS SIGN IS ALSO IN THE WAY.','WARNING: THERE IS A CHAIR ON THE LANE. WE KNOW.'];let warned=0;$('.warn').onclick=()=>{$('.warn b').textContent=WARN[warned++%WARN.length]};
 // leaving
-let title='';document.addEventListener('visibilitychange',()=>{if(document.hidden){title=document.title;document.title='The chair misses you'}else if(title)document.title=title});
+let title='';document.addEventListener('visibilitychange',()=>{if(document.hidden){title=document.title;document.title=tr('The chair misses you')}else if(title)document.title=title});
 // the day itself, and people who look late
 {const d=new Date(),m=d.getMonth(),n=d.getDate(),t=m===11&&(n===25||n===26)?'It is today. You may now open the chair.':m===11&&n===31?'Last game of the year. No pressure.':m===0&&n<15?'Yes, still up. So is your tree.':'';if(t)$('.top span').textContent=t}
 console.log('%cYou opened the console. Kevin also does that.','font-size:18px');
