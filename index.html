@@ -58,7 +58,7 @@ main{overflow-x:clip}
 .band.end::before{clip-path:polygon(0 0,100% 5vw,100% 100%,0 100%)}
 .in{max-width:1240px;margin:auto;padding:0 24px}
 .dark{--c:var(--bg);--dot:#ffffff0d}.one{--c:#ff1f8f}.two{--c:#0fa3d6}.three{--c:#ffd400}.four{--c:#6a24e0}.five{--c:#ff7a00}
-.seven{--c:#5a1fd0}.xmas .seven{--c:#c4262e}.six{--c:#12b886}.xmas .six{--c:#17924a}.xmas .one{--c:#d5122c}.xmas .two{--c:#2f7fe0}.xmas .three{--c:#17924a}.xmas .four{--c:#123a8c}.xmas .five{--c:#d5122c}
+.seven{--c:#5a1fd0}.xmas .seven{--c:#c4262e}.eight{--c:#ff7a00}.xmas .eight{--c:#17924a}.six{--c:#12b886}.xmas .six{--c:#17924a}.xmas .one{--c:#d5122c}.xmas .two{--c:#2f7fe0}.xmas .three{--c:#17924a}.xmas .four{--c:#123a8c}.xmas .five{--c:#d5122c}
 h2{width:fit-content;max-width:100%;margin:0 0 40px;padding:8px 26px 12px;font-weight:400;font-size:clamp(34px,5.4vw,68px);line-height:1;text-wrap:balance;color:#fff;background:var(--ink);transform:skewX(-8deg) rotate(-1.6deg);box-shadow:9px 9px 0 #fff}
 .dark h2{color:var(--ink);background:var(--head);box-shadow:9px 9px 0 var(--btn)}.band:nth-child(even) h2{margin-left:auto;rotate:2.6deg}
 .card{display:block;position:relative;color:var(--ink);background:#fff;border:6px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:16px 18px 18px;text-decoration:none;rotate:-1.3deg;transition:rotate .18s,scale .18s,translate .12s,box-shadow .12s}
@@ -76,10 +76,10 @@ div.three{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
 .bits .card:nth-child(1) b{color:#ff4fa8}.bits .card:nth-child(2) b{color:#ffe600}.bits .card:nth-child(3) b{color:#5ff08a}.bits .card:nth-child(4) b{color:#5ad8ff}.bits .card:nth-child(5) b{color:#ff9a3c}.bits .card:nth-child(6) b{color:#c79bff}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0;font-size:20px;line-height:1.25;align-content:start}dt{color:#d10f63}.xmas dt{color:#c40d27}dd{margin:0}
 .tv{position:relative;border:8px solid #fff;box-shadow:14px 14px 0 var(--btn);background:#000;rotate:-.6deg}video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
-#vp{position:absolute;inset:0;width:100%;display:grid;place-items:center;align-content:center;gap:12px;border:0;background:#12081855;color:#fff;font:inherit;font-size:clamp(24px,3.4vw,42px);line-height:1;cursor:pointer}
-#vp i{position:relative;width:clamp(96px,15vw,190px);aspect-ratio:1;border-radius:50%;border:7px solid var(--ink);box-shadow:0 0 0 6px #fff;background:var(--ball);transition:scale .2s cubic-bezier(.4,1.7,.6,1)}
-#vp i::after{content:"";position:absolute;left:37%;top:27%;width:36%;height:46%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 0 0 #000)}#vp i{--ball:conic-gradient(from 40deg,#7a2bff,#12a8d5,#ff1f8f,#ff7a1f,#7a2bff)}.xmas #vp i{--ball:linear-gradient(#e3122f 0 22%,#ffc93a 22% 27%,#157a3c 27% 73%,#ffc93a 73% 78%,#e3122f 78%)}
-#vp:hover i{scale:1.12}#vp[hidden]{display:none}
+.vp{position:absolute;inset:0;width:100%;display:grid;place-items:center;align-content:center;gap:12px;border:0;background:#12081855;color:#fff;font:inherit;font-size:clamp(24px,3.4vw,42px);line-height:1;cursor:pointer}
+.vp i{position:relative;width:clamp(96px,15vw,190px);aspect-ratio:1;border-radius:50%;border:7px solid var(--ink);box-shadow:0 0 0 6px #fff;background:var(--ball);transition:scale .2s cubic-bezier(.4,1.7,.6,1)}
+.vp i::after{content:"";position:absolute;left:37%;top:27%;width:36%;height:46%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 0 0 #000)}.vp i{--ball:conic-gradient(from 40deg,#7a2bff,#12a8d5,#ff1f8f,#ff7a1f,#7a2bff)}.xmas .vp i{--ball:linear-gradient(#e3122f 0 22%,#ffc93a 22% 27%,#157a3c 27% 73%,#ffc93a 73% 78%,#e3122f 78%)}
+.vp:hover i{scale:1.12}.vp[hidden]{display:none}
 .chair{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}
 #chair{background:none;border:0;padding:0 24px;cursor:pointer;color:#fff}
 #chair svg{display:block;width:230px;height:auto;transform-origin:88% 96%;transition:rotate .45s cubic-bezier(.5,0,.9,.6)}
@@ -122,6 +122,7 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 @media(max-height:820px) and (min-width:761px){.hero{padding-top:20px;gap:10px}.hero h1 img{max-height:33vh}.hero p{font-size:26px}.go{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}#snow,#junk{display:none}}
 .xmas .hero{padding-top:44px!important}@media(min-width:640px) and (max-height:760px){.xmas .hero{padding-top:28px!important}}@media(max-height:500px){#down{bottom:6px;padding:3px 12px 5px;font-size:16px;border-width:3px}}
+.news{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px;align-items:center}.news .tvw{width:100%}.news h3{margin-top:0}.news ul{margin:0;padding:0;list-style:none}.news li{padding:3px 0 4px 26px;position:relative}.news li::before{content:'';position:absolute;left:0;top:.52em;width:13px;height:13px;border-radius:50%;background:var(--btn);border:3px solid var(--ink)}@media(max-width:760px){.news{grid-template-columns:1fr;gap:30px}}
 .oil{margin-top:38px;display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}.oil h3{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:0 0 8px}.oil p{margin:0 0 10px}.oil p:last-child{margin:0}.oil svg{display:block;width:100%;height:auto;font-family:inherit}.oil b{font-weight:400;background:#fff3cf;color:#120818;padding:0 6px}@media(max-width:760px){.oil{grid-template-columns:1fr;gap:14px}}
 @media(prefers-reduced-motion:no-preference){.ob{cx:0;cy:0;offset-path:path("M30 160C190 164 360 134 560 66");offset-rotate:0deg;animation:ob 2.6s cubic-bezier(.4,.1,.8,.7) infinite}}@keyframes ob{0%,12%{offset-distance:0%}78%,100%{offset-distance:100%}}
 </style>
@@ -132,7 +133,7 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 <header class="hero">
   <h1><img class="x" src="xlogo.png" alt="Jingle Funk" width="1280" height="880"><img class="n" src="logo.png" alt="Gutter Funk" width="1280" height="880"></h1>
   <p class="out"><span class="x">Bowling with real physics. Santa is standing, we used his chair.</span><span class="n">Bowling with real physics. And a chair in the way.</span></p>
-  <div class="tvw" id="trailer"><p class="cap out">WATCH THE TRAILER</p><div class="tv k"><video preload="none" playsinline></video><button id="vp" type="button" aria-label="Play the trailer"><i></i><span class="out"><span class="x">PRESS THE BAUBLE</span><span class="n">PRESS THE BALL</span></span></button></div></div>
+  <div class="tvw" id="trailer"><p class="cap out">WATCH THE TRAILER</p><div class="tv k"><video preload="none" playsinline></video><button class="vp" type="button" aria-label="Play the trailer"><i></i><span class="out"><span class="x">PRESS THE BAUBLE</span><span class="n">PRESS THE BALL</span></span></button></div></div>
   <div class="go"><a class="btn play" href="play.html?xmas=1"><span class="x">UNWRAP AND PLAY</span><span class="n">PLAY FREE</span></a></div>
   <button id="mode" type="button" role="switch" aria-checked="true"><span>CHRISTMAS</span><i></i></button>
 </header>
@@ -144,6 +145,14 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
     <a class="card k play" data-q="&go=turf" href="play.html?xmas=1&go=turf"><img class="x" src="xturf.jpg" alt="Presents flying out of a strike in Turf War" width="1280" height="720" loading="lazy"><img class="n" src="turf.jpg" alt="Pins flying during a Turf War match" width="1280" height="720" loading="lazy"><h3>Turf War</h3><p><span class="x">Beat 8 rivals. One of them is Grandma, and she has been practising.</span><span class="n">Beat 8 rivals, one after another. Kevin is the easy one. Kevin knows.</span></p><i class="hit">PLAY THIS</i></a>
     <a class="card k play" data-q="&go=dare" href="play.html?xmas=1&go=dare"><img class="x" src="xdares.jpg" alt="A Dares challenge in the snow" width="1280" height="720" loading="lazy"><img class="n" src="dares.jpg" alt="A ball that just flew through a hoop in Dares" width="1280" height="720" loading="lazy"><h3>Dares</h3><p><span class="x">43 tiny disasters, three stars each. Batteries not included.</span><span class="n">43 tiny disasters, three stars each. One involves a bathtub.</span></p><i class="hit">PLAY THIS</i></a>
     <a class="card k play" data-q="&go=duel" href="play.html?xmas=1&go=duel"><img class="x" src="xduel.jpg" alt="The two player results board" width="1280" height="720" loading="lazy"><img class="n" src="duel.jpg" alt="The two player results board" width="1280" height="720" loading="lazy"><h3>2 Players</h3><p><span class="x">Settle who does the dishes. Both get the same amount of trouble.</span><span class="n">One screen, taking turns, and one friendship at risk.</span></p><i class="hit">PLAY THIS</i></a>
+  </div>
+</div></section>
+
+<section class="band eight" id="new"><div class="in">
+  <h2 class="k"><span class="x">Fresh out of the oven</span><span class="n">New, and slippery</span></h2>
+  <div class="news">
+    <div class="tvw"><p class="cap out">WHAT IS NEW, IN ONE MINUTE</p><div class="tv k"><video id="vid2" preload="none" playsinline></video><button class="vp" type="button" aria-label="Play the video about what is new"><i></i><span class="out"><span class="x">PRESS THIS BAUBLE TOO</span><span class="n">PRESS THIS BALL TOO</span></span></button></div></div>
+    <section class="card k"><h3>In this episode</h3><ul><li>Oil on the lane</li><li>A machine with no friends</li><li>Pins that learn</li><li>A duck, exactly there</li><li>New insides for your ball</li><li>Pranks for people you like</li><li>Kevin, on a leaderboard</li></ul></section>
   </div>
   <section class="card k oil"><div><h3>There is real oil on this lane</h3><p>Real bowling lanes are oiled. True story, ask anybody in ugly shoes. On oil your ball slides. On dry wood it grips and curves.</p><p>Every ball takes some oil with it and leaves a <b>pale streak</b>. Throw the same shot again and it curves more. And more. And more. By ball five you are hitting the neighbours.</p><p>Too dry? Play a can of <b>lane oil</b> and a small machine comes to fix it. It does not say hello.</p></div>
     <svg viewBox="0 0 640 250" role="img" aria-label="A lane from above. The first ball curves a little and leaves a pale streak in the oil. The second ball, thrown the same way, curves more."><g stroke="var(--ink)" stroke-width="5"><path d="M6 42h628v166H6z" fill="#e0a45c"/><path d="M6 42h420v166H6z" fill="#4fb4e8"/></g><path d="M40 66h120M210 96h90M90 186h150M300 184h90" stroke="#fff9" stroke-width="5" stroke-linecap="round"/><path d="M30 160C200 164 330 156 420 136" fill="none" stroke="#fff3cf" stroke-width="20" stroke-linecap="round" opacity=".85"/><path d="M30 160C220 166 400 152 566 112" fill="none" stroke="#120818" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/><path d="M30 160C190 164 360 134 560 66" fill="none" stroke="#e3122f" stroke-width="6" stroke-linecap="round"/><g fill="#fff" stroke="var(--ink)" stroke-width="4"><circle cx="582" cy="125" r="9"/><circle cx="600" cy="108" r="9"/><circle cx="600" cy="142" r="9"/><circle cx="618" cy="91" r="9"/><circle cx="618" cy="125" r="9"/><circle cx="618" cy="159" r="9"/></g><circle class="ob" r="15" fill="#1fa54e" stroke="var(--ink)" stroke-width="5" cx="30" cy="160"/><g font-size="31" fill="#fff" stroke="var(--ink)" stroke-width="6" paint-order="stroke" stroke-linejoin="round"><text x="14" y="30">OIL: SLIDES</text><text x="440" y="30">DRY: CURVES</text><text x="16" y="240">DOTS: 1ST BALL</text><text x="300" y="240">RED: SAME THROW, LATER</text></g></svg></section>
@@ -226,12 +235,12 @@ $('.bulbs').innerHTML=Array.from({length:N},(_,i)=>{const x=(i+.5)/N;return`<i s
 
 // the switch: colours, words, pictures, the video and the mode the game opens in
 addEventListener('scroll',()=>$('#down').classList.toggle('gone',scrollY>60),{passive:true});
-const vid=$('video');let dressed=false;
+const vid=$('#trailer video'),vid2=$('#vid2');let dressed=false;
 function dress(){
   const x=root.classList.contains('xmas');
-  vid.pause();vid.poster=x?'xposter.jpg':'poster.jpg';vid.src=x?'xmas-trailer.mp4':'trailer.mp4';
-  vid.setAttribute('aria-label',x?'The Christmas trailer':'The original trailer');
-  all('.play').forEach(a=>a.href='play.html?xmas='+(x?1:0)+(a.dataset.q||''));vid.controls=false;$('#vp').hidden=false;
+  vid.pause();vid.poster=x?'xposter.jpg':'poster.jpg';vid.src=x?'xmas-trailer.mp4':'trailer.mp4';vid2.pause();vid2.poster=x?'xnews.jpg':'news.jpg';vid2.src=x?'xmas-news.mp4':'news.mp4';
+  vid.setAttribute('aria-label',x?'The Christmas trailer':'The original trailer');vid2.setAttribute('aria-label','What is new in the game');
+  all('.play').forEach(a=>a.href='play.html?xmas='+(x?1:0)+(a.dataset.q||''));for(const v of [vid,vid2]){v.controls=false;v.nextElementSibling.hidden=false}
   $('#mode').setAttribute('aria-checked',x);$('#mode').setAttribute('aria-label','Christmas mode');$('#mode span').textContent=x?'CHRISTMAS':'NORMAL-ISH';
   if(x&&typeof duckBare==='function'&&dressed)duckBare();dressed=true;document.title=x?'Merry Christmas 2026 from Remco':'Gutter Funk';$('meta[name=theme-color]').content=x?'#0d1a44':'#120818';
   if(!calm)x?window.letItSnow?.():window.dropJunk?.();
@@ -239,7 +248,7 @@ function dress(){
 $('#mode').onclick=()=>{root.classList.toggle('xmas');store('gf-site',root.classList.contains('xmas')?'xmas':'normal');dress()};
 
 // the video starts on the big ball, after that it has normal controls
-$('#vp').onclick=()=>{$('#vp').hidden=true;vid.controls=true;vid.play().catch(()=>{});vid.focus({preventScroll:true})};
+for(const v of [vid,vid2])v.nextElementSibling.onclick=()=>{(v===vid?vid2:vid).pause();v.nextElementSibling.hidden=true;v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})};
 // play stays within reach once the big button has scrolled away
 const near=new Set,eye=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));$('#mini').classList.toggle('on',!near.size)});all('.hero .btn,.end .btn').forEach(e=>eye.observe(e));
 new IntersectionObserver(l=>{const e=l[l.length-1];$('#mode').classList.toggle('low',!e.isIntersecting&&e.boundingClientRect.bottom<=0)}).observe($('.go'));
