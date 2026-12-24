@@ -232,6 +232,7 @@ footer{overflow-x:clip;position:relative;padding:34px 20px 110px;text-align:cent
 <script src="snow.js"></script>
 <script src="junk.js"></script>
 <script>
+window.tr??=s=>s;window.setTitle??=t=>{document.title=t}; // without internet there is only English
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 {const few=innerWidth<700,S=few?2:4,N=few?10:24,D=20,dip=x=>{const k=x*S%1;return 4*k*(1-k)*D},d='M0 0'+Array.from({length:S},(_,i)=>`Q${(i+.5)*100/S} ${2*D} ${(i+1)*100/S} 0`).join('');
