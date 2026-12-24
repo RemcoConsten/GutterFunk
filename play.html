@@ -1876,20 +1876,23 @@ $('ray').onclick = () => { initAudio(); rebuild($('ray'), () => { rtOn = !rtOn; 
 /* Ball on lane: Coulomb friction at the contact patch. b = {x,z,vx,vz,wx,wz}.
    The impulse is capped at the value that exactly cancels slip, K/(1+K)·m·u, which is the switch to pure roll.
    House oil pattern: slickest in the middle, drier outside, buffed thin toward 12 m, then dry boards. */
-const DX = 14, DZ = 24, dry = new Float32Array(DX * DZ); let dryOn = false, dryTold = false;
-const dryAt = (x, d) => { const i = Math.floor((x / HALF_W + 1) / 2 * DX), j = Math.floor(d / OIL_END * DZ); return i < 0 || i >= DX || j < 0 || j >= DZ ? 0 : dry[j * DX + i]; };
+const WEAR = { k: 1, bite: 2.6, soft: 0.5, near: 0.12, block: 0.3, easy: 0.65 }, DX = 14, DZ = 24, OIL_CARRY = 3, dry = new Float32Array(DX * DZ); let dryOn = false, dryTold = false;
+const dryAt = (x, d) => { const f = (x / HALF_W + 1) / 2 * DX - 0.5, i = Math.floor(f), u = f - i, j = Math.floor(d / OIL_END * DZ); return j < 0 || j >= DZ ? 0 : ((i < 0 || i >= DX ? 0 : dry[j * DX + i]) * (1 - u) + (i < -1 || i >= DX - 1 ? 0 : dry[j * DX + i + 1]) * u) * WEAR.k; };
+// dry wood gives side spin more grip, so even a small hook bites harder there
+const bite = (b, jx) => dryOn && jx * b.wz < 0 && Math.abs(b.wz * R) > Math.abs(b.vx) ? 1 + WEAR.bite * Math.min(1, WEAR.soft / Math.abs(b.wz * R)) * Math.max(0, dryAt(b.x, -b.z)) ** 1.8 : 1;
 function muAt(x, z) {
   const wet = laneMu(x, z); if (wet >= 0) return wet;
   const d = -z, side = clamp((Math.abs(x) / HALF_W - 0.5) / 0.5, 0, 1), thin = clamp((d - 8.5) / 3.5, 0, 1);
-  let oil = MU_OIL + 0.03 * side * side + 0.015 * thin; if (dryOn) oil += Math.max(0, 0.2 - oil) * dryAt(x, d) ** 1.4;
-  return (oil + (MU_DRY - oil) * clamp((d - OIL_END + 0.4) / 0.8, 0, 1)) * muK * iceK;
+  let oil = MU_OIL + 0.03 * side * side + 0.015 * thin, end = OIL_END;
+  if (dryOn) { const w = dryAt(x, d); oil = w > 0 ? oil + Math.max(0, 0.18 - oil) * w ** 1.6 : oil * (1 + 0.7 * w); end += OIL_CARRY * Math.max(0, -dryAt(x, Math.min(d, OIL_END - 0.3))); }
+  return (oil + (MU_DRY - oil) * clamp((d - end + 0.4) / 0.8, 0, 1)) * muK * iceK;
 }
 function laneFriction(b, dt) {
   padForce(b, dt); const mu = muAt(b.x, b.z), stick = BALL_K / (1 + BALL_K);
   const ux = b.vx + b.wz * R, uz = b.vz - b.wx * R, u = Math.hypot(ux, uz), roll = u * stick <= mu * G * gK * dt;
   if (u > 1e-6) {
     const j = Math.min(mu * G * gK * dt, u * stick), jx = -ux / u * j, jz = -uz / u * j;
-    b.vx += jx; b.vz += jz;
+    b.vx += jx * bite(b, jx); b.vz += jz;
     b.wx -= jz / (BALL_K * R); b.wz += jx / (BALL_K * R);
   }
   if (roll) { const k = 1 - Math.min(1, MU_ROLL * G * gK * dt / (Math.hypot(b.vx, b.vz) + 1e-6)); b.vx *= k; b.vz *= k; b.wx *= k; b.wz *= k; }
@@ -1954,9 +1957,9 @@ function drawTrail() {
   trails.forEach((r_, k) => r_.set(trailPts.map(([x, z], i) => [x + f(k, z) * Math.min(1, (l - i) / 6 + 0.35), z]), 0.007 + k * 0.001));
 }
 // the dry streak: chalky where balls have rolled
-const dryCan = document.createElement('canvas'); dryCan.width = 70; dryCan.height = 360; const dryTex = new T.CanvasTexture(dryCan); dryTex.colorSpace = T.SRGBColorSpace;
-const dryMesh = new T.Mesh(new T.PlaneGeometry(HALF_W * 2, OIL_END), new T.MeshBasicMaterial({ map: dryTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); dryMesh.rotation.x = -Math.PI / 2; dryMesh.position.set(0, 0.002, -OIL_END / 2); dryMesh.visible = false; scene.add(dryMesh);
-function dryWipe() { if (oilT >= 0 && state !== 'aim') { oilT = -1; oiler.visible = false; } dry.fill(0); dryCan.getContext('2d').clearRect(0, 0, 70, 360); dryTex.needsUpdate = true; dryOn = dryMesh.visible = false; repeats.length = 0; }
+const dryCan = document.createElement('canvas'); dryCan.width = 70; dryCan.height = 450; const drySmall = document.createElement('canvas'), dryPaths = []; drySmall.width = DX; drySmall.height = DZ + 6; const dryTex = new T.CanvasTexture(dryCan); dryTex.colorSpace = T.SRGBColorSpace;
+const dryMesh = new T.Mesh(new T.PlaneGeometry(HALF_W * 2, OIL_END + 3), new T.MeshBasicMaterial({ map: dryTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); dryMesh.rotation.x = -Math.PI / 2; dryMesh.position.set(0, 0.002, -(OIL_END + 3) / 2); dryMesh.visible = false; scene.add(dryMesh);
+function dryWipe() { if (oilT >= 0 && state !== 'aim') { oilT = -1; oiler.visible = false; } dry.fill(0); dryPaths.length = 0; dryCan.getContext('2d').clearRect(0, 0, 70, 450); dryTex.needsUpdate = true; dryOn = dryMesh.visible = false; repeats.length = 0; }
 // the lane machine: out and back in two seconds, the streak disappears behind it
 let oiler = null, oilT = -1, prevOil = 0;
 function oilRun() {
@@ -1969,14 +1972,26 @@ function oilTick(dt) {
   if (oilT < 0) return; oilT += dt / 2.1; const u = Math.min(1, oilT), k = u < 0.5 ? u * 2 : 2 - u * 2, e = k * k * (3 - 2 * k), z = -0.38 - e * (OIL_END - 0.25);
   oiler.position.set(Math.sin(oilT * 60) * 0.004, 0.004 + Math.abs(Math.sin(oilT * 45)) * 0.004, z); oiler.rotation.y = u > 0.47 && u < 0.53 ? (u - 0.47) / 0.06 * Math.PI : u < 0.5 ? 0 : Math.PI;
   if (Math.random() < 0.5) burst(rnd(-0.4, 0.4), 0.05, z + (u < 0.5 ? 0.3 : -0.3), 1, 0.5, 0.5);
-  if (dryOn) { const y = 360 - Math.min(1, -z / OIL_END) * 360, j1 = Math.floor(-z / OIL_END * DZ); if (u < 0.5) { dryCan.getContext('2d').clearRect(0, y, 70, 360); for (let i = 0; i < Math.max(0, Math.min(DZ, j1)) * DX; i++) dry[i] = 0; dryTex.needsUpdate = true; } else { const r_ = [...repeats]; dryWipe(); repeats.push(...r_); } if (state === 'aim') showArrow(); }
+  if (dryOn) { const y = 450 - Math.min(OIL_END, -z) * 30 - (z < -OIL_END + 0.4 ? 100 : 0), j1 = Math.floor(-z / OIL_END * DZ); if (u < 0.5) { dryCan.getContext('2d').clearRect(0, y, 70, 450); for (let i = 0; i < Math.max(0, Math.min(DZ, j1)) * DX; i++) dry[i] = 0; dryTex.needsUpdate = true; } else { const r_ = [...repeats]; dryWipe(); repeats.push(...r_); } if (state === 'aim') showArrow(); }
   if (u >= 1) { oilT = -1; oiler.visible = false; oiler.position.y = -9; pop(1, 0, 0.5, 0, 0.4); if (state === 'aim' && !demoOil) { stamp(any('SQUEAKY', 'SLIPPERY AGAIN', 'GOOD AS NEW-ISH')); showArrow(); } }
 }
 function dryRoll(path) {
-  const x = dryCan.getContext('2d'), hit_ = new Set(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#0000000a'; x.fillRect(0, 0, 70, 360); x.globalCompositeOperation = 'source-over'; for (let i = 0; i < dry.length; i++) dry[i] *= 0.97;
-  for (const [px, pz] of path) { const d = -pz, i = Math.floor((px / HALF_W + 1) / 2 * DX), j = Math.floor(d / OIL_END * DZ); if (d < 0.3 || d > OIL_END - 0.1) continue; x.fillStyle = '#fff6d8'; x.globalAlpha = 0.17; x.fillRect((px / HALF_W + 1) * 35 - 5, 360 - d / OIL_END * 360 - 1, 10, 3); if (Math.random() < 0.5) x.fillRect((px / HALF_W + 1) * 35 + rnd(-8, 7), 360 - d / OIL_END * 360, 1, 2); hit_.add(j * DX + i); }
-  x.globalAlpha = 1; for (const c of hit_) for (const [o, w] of [[0, 0.12], [-1, 0.08], [1, 0.08]]) { const i = c % DX + o; if (i >= 0 && i < DX) { const q = c + o; dry[q] = Math.min(1, dry[q] + w); } }
-  dryTex.needsUpdate = true; dryOn = dryMesh.visible = true;
+  const hit_ = new Map(); for (let i = 0; i < dry.length; i++) dry[i] *= 0.8;
+  path.forEach(([px, pz], n) => { const d = -pz, i = Math.floor((px / HALF_W + 1) / 2 * DX), j = Math.floor(d / OIL_END * DZ); if (d < 0.3 || d > OIL_END - 0.1 || i < 0 || i >= DX) return; const a = path[Math.max(0, n - 5)], b = path[Math.min(path.length - 1, n + 5)]; hit_.set(j * DX + i, (b[0] - a[0]) / Math.max(0.01, a[1] - b[1])); });
+  const put = (c, o, w) => { const i = c % DX + o; if (i >= 0 && i < DX) dry[c + o] = clamp(dry[c + o] + w, -1, 1); };
+  for (const c of hit_.keys()) { put(c, 0, 0.27); put(c, -1, WEAR.near); put(c, 1, WEAR.near); }
+  for (const [c, slope] of hit_) for (const to of [-1, 1]) { const lean = to * clamp(slope / 0.05, -1, 1), w = 0.4 * (0.35 + 0.65 * Math.max(0, lean)) * (lean < -0.3 ? 0.3 : 1); put(c, to * 2, -0.6 * w); put(c, to * 3, -w); put(c, to * 4, -0.5 * w); }
+  dryPaths.unshift(path.filter(q => -q[1] < OIL_END - 0.05)); dryPaths.length = Math.min(dryPaths.length, 9); dryDraw(); dryOn = dryMesh.visible = true;
+}
+// pale where it is dry, blue and shiny where the oil went
+function dryDraw() {
+  const x = dryCan.getContext('2d'), I = drySmall.getContext('2d'), D = I.createImageData(DX, DZ + 6); x.clearRect(0, 0, 70, 450);
+  for (let j = 0; j < DZ + 6; j++) for (let i = 0; i < DX; i++) { const w = Math.max(0, -dry[Math.min(DZ - 1, j) * DX + i]), past = (j - DZ + 1) * 0.5, a = j < DZ ? w : past < OIL_CARRY * w ? w * 0.8 : 0, k = ((DZ + 5 - j) * DX + i) * 4; D.data[k] = 60; D.data[k + 1] = 190; D.data[k + 2] = 255; D.data[k + 3] = Math.min(190, a * 330); }
+  I.putImageData(D, 0, 0); x.imageSmoothingEnabled = true; x.drawImage(drySmall, 0, 0, 70, 450);
+  let seed = 5; const rr = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  dryPaths.forEach((p, n) => { for (const [px, pz] of p) { const w = dryAt(px, -pz) / WEAR.k, y = 450 + pz * 30; if (w < 0.04) continue; x.fillStyle = '#fff6d8'; x.globalAlpha = Math.min(0.5, 0.3 * 0.8 ** n * (0.5 + w)); const X = (px / HALF_W + 1) * 35; x.fillRect(X - 5, y - 1, 10, 3); if (rr() < 0.5) x.fillRect(X - 8 + rr() * 15, y, 1, 2); } });
+  for (let j = 1; j < DZ; j += 2) for (let i = 1; i < DX; i++) { const w = -dry[j * DX + i]; if (w > 0.2 && rr() < 0.45) { x.fillStyle = '#ffffff'; x.globalAlpha = Math.min(0.75, w * 1.3); x.fillRect(i * 5 + rr() * 3, 450 - (j + rr()) * 15, 1.6, 7 + rr() * 7); } }
+  x.globalAlpha = 1; dryTex.needsUpdate = true;
 }
 // the pins remember your last first balls
 const repeats = [];
@@ -2461,7 +2476,7 @@ function toAim() {
   pins.forEach(p => { p.mesh.geometry = pinGeo; });
   if (ball.world) world.removeBody(ball);
   if (!title && MODE !== 'dare') {
-    if (trailPts.length > 6) { dryRoll(trailPts); if (!dryTold && Math.abs(plan?.spin || 0) > 0.15) { dryTold = true; after(1.2, () => toast('DRY STREAK', 'Your ball took the oil with it. There it curves more now. Follow the arrow', '')); } }
+    if (trailPts.length > 6) { dryRoll(trailPts); if (!dryTold && Math.abs(plan?.spin || 0) > 0.15) { dryTold = true; after(1.2, () => toast('LOOK AT THE LANE', 'Your ball pushed the oil aside. PALE is dry: curves more. BLUE is oil: slides', '')); } }
     aimX = rnd(0.08, 0.3) * sgn(); spin = 0; if (fingers) aimA = 0;
   }
   aimX = clamp(aimX, -0.4, 0.4);
@@ -2745,6 +2760,7 @@ const bumperG = new T.Group(); { const k = new Kit(); for (const s of [-1, 1]) k
 const extra = [-1, 1].map(s => { const b = new C.Body({ mass: BALL_M, material: mBall, linearDamping: 0, angularDamping: 0, allowSleep: false, collisionFilterGroup: BALL_G }); b.addShape(new C.Sphere(R)); const m = outlined(ballMesh.geometry, toon(s < 0 ? CY : YEL, null, { phys: { roughness: 0.2, clearcoat: 1 } })); m.visible = false; scene.add(m); return { b, m, s }; });
 const lanePool = {}, obs = []; let laneCans = [];
 function put_(kind, x, z, o = {}) {
+  const B = BIG[kind]; if (B || GIRTH[kind]) wearK(WEAR.k < 1 || B?.block || B?.wide ? WEAR.block : WEAR.easy);   // easy to get around: most of the wear stays
   const pool = lanePool[kind] ??= [], g = pool.pop() || (SETS[kind] ? scene.add.call(scene, new T.Group()) && scene.children[scene.children.length - 1] : LK[kind].place(0, -9, 0));
   if (!g.userData.made) { g.userData.made = true; if (kind === 'fan') { const f = blades.place(0, 0.5, 0.03); g.add(f); g.userData.f = f; } if (kind === 'inA') g.add(swirl(0x3fe8ff)); if (kind === 'outB') g.add(swirl(0xff9a2a)); }
   g.visible = true; g.scale.setScalar(1); g.rotation.set(0, 0, 0); const q = { k: kind, x, x0: x, z, g, hit: false, ph: rnd(0, 6.28), ...o }; if (kind === 'ramp') g.scale.setScalar(1.45); if (kind === 'fan') { q.side = Math.sign(x); g.rotation.y = -q.side * 1.571; } g.position.set(x, 0, z); obs.push(q);
@@ -2755,7 +2771,8 @@ function put_(kind, x, z, o = {}) {
   if (kind === 'spring') { q.side = Math.sign(x); q.sink = 0; q.tw = o.tw ?? 0.035; g.rotation.y = q.side * (q.side > 0 ? 1 : 1) * 0 - q.side * q.tw * -1; g.userData.coils ??= [-0.28, 0, 0.28].map(a => { const c = coilK.place(0, 0.13, a); g.add(c); return c; }); g.userData.coils.forEach(c => { c.scale.x = q.side; }); }
   return q;
 }
-function wipeLane() { WATER.clear(); OIL.clear(); jet.visible = false; holeOn = null; holeG.visible = false; for (const o of obs) { if (o.parts) clearParts(o); o.g.visible = false; o.g.position.y = -9; (lanePool[o.k] ??= []).push(o.g); } obs.length = 0; laneCans.forEach(c => { c.g.visible = false; }); laneCans = []; }
+const wearK = k => { WEAR.k = k; dryMesh.material.opacity = 0.3 + 0.7 * k; };
+function wipeLane() { wearK(1); WATER.clear(); OIL.clear(); jet.visible = false; holeOn = null; holeG.visible = false; for (const o of obs) { if (o.parts) clearParts(o); o.g.visible = false; o.g.position.y = -9; (lanePool[o.k] ??= []).push(o.g); } obs.length = 0; laneCans.forEach(c => { c.g.visible = false; }); laneCans = []; }
 const canPool = []; function putCan(x, z) { let g = canPool.find(q => !q.visible); if (!g) { g = lcanK[canPool.length % 3].place(0, -9, 0); canPool.push(g); } g.visible = true; g.position.set(x, 0.17, z); g.scale.setScalar(1); laneCans.push({ g, x, z, ph: rnd(0, 6) }); }
 // cans sit on a line that really works: throw a hidden perfect ball and drop them along its path
 function cansOnLine(n) { for (let t = 0; t < 160; t++) { const x = rnd(-0.38, 0.38), b = release(x, rnd(6.5, 8.5), rnd(-0.05, 0.05), rnd(-0.9, 0.9)), path = []; let ok = true; while (b.z > -LANE_L + 0.4) { laneFriction(b, 0.004); b.x += b.vx * 0.004; b.z += b.vz * 0.004; if (Math.abs(b.x) > 0.42 || thud(b.x, b.z)) { ok = false; break; } path.push([b.x, b.z]); } if (!ok || Math.abs(b.x) > 0.11) continue; for (let i = 0; i < n; i++) { const w = path.find(p => p[1] < -4.2 - i * (10.5 / n)); if (w) putCan(...w); } return; } }
@@ -2769,7 +2786,7 @@ let DECK = [], JOBDECK = [], evt = null;
 /* One recipe per game, dealt to everybody: the same tiers, one of them worth double, the same single nuisance.
    Which object you get and in which frame is your own luck. */
 function fairPlan() {
-  DECK = shuffled([...Object.keys(POWERS), ...shuffled(Object.keys(NASTY)).slice(0, 5)]); JOBDECK = shuffled(JOBS.map((_, i) => i)).slice(0, 10).map(i => JOBS[i]());
+  DECK = shuffled([...Object.keys(POWERS).filter(q => q !== 'oil'), ...shuffled(Object.keys(NASTY)).slice(0, 5)]); JOBDECK = shuffled(JOBS.map((_, i) => i)).slice(0, 10).map(i => JOBS[i]());
   const n = MODE === 'turf' ? Math.min(6, 3 + (SV.rival >> 1)) : 4, recipe = ['big', 'medium', 'easy', 'hard', 'medium', 'hard'].slice(0, n), gold = Math.random() * n | 0, nuisance = any('odd', 'curse');
   players.forEach(P => {
     const f = shuffled([1, 2, 3, 4, 5, 6, 7, 8, 9]); P.plan = Array(10).fill(null); P.bonus = 0; P.cardN = 0; P.help = 0;
@@ -3226,7 +3243,7 @@ $('menu').onclick = e => { const m = $('menu'); if (e.target === m && ['locker',
 let toured = seen_('gf-tour'), tourAt = -1, tourWait = 0;
 const TOUR = [
   ['#panel', 'HOW TO THROW', () => touchy ? '1. Drag the ball left or right.\n2. Set the CURVE bar, if you want.\n3. Swipe up the lane, towards your target.\nOr: tap where to aim, hold the black bar for power, and let go.' : '1. Drag the ball left or right.\n2. Curve: hold the right button and slide, or use the wheel.\n3. Point where it should go.\n4. Hold the left button for power, let go to throw.'],
-  ['#laneBox', 'WHY IS THE LANE OILY?', () => 'Real bowling lanes are oiled. True story. On oil your ball slides, on dry wood it curves. See the pale streak? A ball rolled there and took the oil with it, so the next one curves more. And more. The arrow knows, and LANE OIL from the shop fixes it. There goes the machine.', () => MODE !== 'dare'],
+  ['#laneBox', 'WHY IS THE LANE OILY?', () => 'Real bowling lanes are oiled. True story. On oil your ball slides, on dry wood it curves. Every ball pushes the oil aside. PALE is dry: it curves more there, and more. BLUE is extra oil: it slides. The arrow knows, and LANE OIL from the shop fixes it, once a game. There goes the machine.', () => MODE !== 'dare'],
   ['#hand', 'YOUR POWER-UPS', () => (touchy ? 'Tap a card to use it. Hold it a bit longer to read what it does, then nothing is used.' : 'Hover over a card to read what it does. Click it, then throw.') + ' Coloured ones help you, dark ones go to ' + (players[1 - pi]?.name || 'the other one') + '. You get new ones as you play. Yes, it is cheating. It is allowed.', () => $('hand').children.length],
   ['#job', 'A JOB', () => 'Do what the yellow note says in this frame and you get paid. No contract, no pension. Strange things on the lane? ' + (touchy ? 'Tap' : 'Point at') + ' them to see what they do.', () => !$('job').hidden && $('job').offsetWidth],
   ['#gear', 'THE SHOP', () => 'We pay you in empty cans. It is a real currency, do not google it. Swap them here for new balls, better insides, and pranks for your rival. Side quests are in here too.'],
@@ -3956,7 +3973,7 @@ $('go_').onclick = go; $('no_').onclick = () => { squeak(500); setupOff(); }; $(
 for (const i of ['p1', 'p2']) { $(i).addEventListener('focus', () => $(i).select()); $(i).addEventListener('keydown', e => { if (e.code === 'Enter') { e.preventDefault(); go(); } if (e.code === 'Escape') setupOff(); }); }
 $('how').onclick = () => { initAudio(); squeak(700); open_('how', 'HOW TO PLAY', b => {
   const say = (h, l) => `<section><h3>${h}</h3><dl>${l.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl></section>`, mouse = say('WITH A MOUSE', [['1. MOVE', 'Drag the ball left or right'], ['2. CURVE', 'Hold the right button and slide, or use the wheel'], ['3. AIM', 'Point at the lane'], ['4. THROW', 'Hold the left button for power, then let go']]), touch = say('ON A PHONE', [['1. MOVE', 'Drag the ball sideways'], ['2. CURVE', 'Set the CURVE bar'], ['3. THROW', 'Swipe up the lane, towards your target'], ['OR', 'Hold the bar above CURVE and let go']]);
-  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['PALE STREAK', 'Your ball rolled the oil away. It curves more there, and more every time. The arrow knows. LANE OIL from the shop fixes it'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('\u25BA TAKE THE TOUR', tourMatch), wt = document.createElement('p'); wt.className = 'walkt'; wt.textContent = 'Starts a match and shows you everything, step by step. One minute.'; w.id = 'walk'; b.append(w, wt, d, back()); }); };
+  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['PALE STREAK', 'Your ball rolled the oil away. It curves more there, and more every time. The arrow knows'], ['BLUE SHINE', 'That is where the oil went. The ball slides there. Throw from the other side to push it back'], ['LANE OIL', 'A card from the shop, 12 cans. A machine makes the lane like new, for both players. Once a game'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('\u25BA TAKE THE TOUR', tourMatch), wt = document.createElement('p'); wt.className = 'walkt'; wt.textContent = 'Starts a match and shows you everything, step by step. One minute.'; w.id = 'walk'; b.append(w, wt, d, back()); }); };
 document.querySelectorAll('#pick button').forEach(b => { b.onclick = () => setup(b.dataset.n); }); $('dice').onclick = () => { reroll(); if (ac) squeak(700); named = false; try { localStorage.removeItem('gf-name'); } catch { /* storage blocked */ } }; reroll(); try { const n = localStorage.getItem('gf-name'); if (n) { $('p1').value = n; named = true; } } catch { /* storage blocked */ }
 $('home').onclick = () => { pauseOff(); wipe(); setTimeout(() => { $('over').classList.remove('on'); $('title').className = 'hud'; document.body.classList.add('intro'); title = true; MODE = 'turf'; newGame(); if (!named) reroll(); homeText(); }, 330); };
 const homeText = () => { $('d_turf').textContent = `Beat 8 rivals, one by one.

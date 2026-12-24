@@ -25,6 +25,9 @@
 - A TOUR button, on the main menu and during a match
 - The same shot no longer works forever. Ball and curve start fresh every turn, your ball rolls the oil away and leaves a pale streak where it curves more and more, and if you throw the same good shot twice, the pins start moving or somebody leaves a cone right on your line
 - A video about everything new, on the website, in a normal and a Christmas version, with its own music
+- The dry streak is much stronger now, also for a small curve: it grows faster with every ball on the same line. Older streaks fade sooner
+- The oil moves now. Your ball pushes it aside, so if you keep throwing from right to left it piles up on the left, in blue, and the ball slides there. Throw from the other side to push it back
+- The streak counts for less while something is in the way: a bit less for one cone or a chair, a lot less for a sofa or a fridge. Needing a hook there is hard enough
 - Lane oil: a card that sends out a small machine to make the lane new again. One can per game
 - Phones get a much lighter scene, about 60 pictures a second instead of 120, and stay cooler. A computer still gets everything
 - Almost 200 random names, most of them from films that deserve better. No repeats until you have seen them all
