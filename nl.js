@@ -162,7 +162,7 @@ const label = e => { for (const a of LABEL) { const v = e.getAttribute(a); if (!
 const walk = n => { if (n.nodeType === 3) return /^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName) || text(n); if (n.nodeType !== 1) return; label(n); for (const c of n.childNodes) walk(c); };
 new MutationObserver(l => { if (nl) for (const m of l) { if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'attributes') label(m.target); else walk(m.target); } }).observe(root, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: LABEL });
 let title = ''; window.setTitle = t => { title = t; document.title = window.tr(t); };
-const show = () => { root.lang = nl ? 'nl' : 'en'; const b = document.getElementById('lang'); if (b) { b.firstElementChild.textContent = nl ? 'ENGLISH' : 'NEDERLANDS'; b.firstElementChild.lang = nl ? 'en' : 'nl'; b.firstElementChild.dataset.s = nl ? 'EN' : 'NL'; } }; show();
+const show = () => { root.lang = nl ? 'nl' : 'en'; const b = document.getElementById('lang'); if (b) b.firstElementChild.setAttribute('aria-checked', nl); }; show();
 document.addEventListener('DOMContentLoaded', () => { show(); document.querySelector('#lang button').onclick = () => { nl = !nl; try { localStorage.setItem('gf-lang', nl ? 'nl' : 'en'); } catch { /* storage blocked */ } if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); walk(document.body); if (title) window.setTitle(title); show(); }; });
 window.LANG_CHECK = { D, find };
 })();
