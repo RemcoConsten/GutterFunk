@@ -51,9 +51,9 @@ const D = {
 'in the shop, 12 empties. A small machine comes and makes the lane like new. For your rival too, sorry. Once a game. It does not say hello.': 'in de winkel, voor 12 lege blikjes. Er komt een machientje dat de baan weer als nieuw maakt. Ook voor je rivaal, sorry. Eén keer per potje. Het zegt geen gedag.',
 'OIL: SLIDES': 'OLIE: GLIJDT', 'DRY: CURVES': 'DROOG: DRAAIT', 'DOTS: 1ST BALL': 'STIPPELS: BAL 1', 'RED: SAME THROW, LATER': 'ROOD: ZELFDE WORP, LATER',
 'BLUE: THE OIL WENT HERE, IT SLIDES': 'BLAUW: HIER LIGT DE OLIE, GLAD', 'PALE: NO OIL LEFT, IT CURVES': 'BLEEK: OLIE WEG, HIJ DRAAIT',
-'STRAIGHT: DOES NOT CARE': 'RECHT: MERKT ER NIKS VAN', 'CURVE: ONLY FEELS IT WHILE CROSSING': 'CURVE: ALLEEN BIJ HET OVERSTEKEN',
+'STRAIGHT: BRAKES A BIT, NO CURVE': 'RECHT: REMT IETS, DRAAIT NIET', 'CURVE: ONLY FEELS IT WHILE CROSSING': 'CURVE: ALLEEN BIJ HET OVERSTEKEN',
 'The oil moves. Same shot, dry line, and a puddle right next to it.': 'De olie beweegt. Zelfde worp, droge lijn, en een plas er pal naast.',
-'Crossing an old streak. Straight balls have no opinion about this.': 'Een oude streep oversteken. Rechte ballen hebben hier geen mening over.',
+'Crossing an old streak. Dry wood brakes a straight ball. It does not steer it.': 'Een oude streep oversteken. Droog hout remt een rechte bal. Sturen doet het niet.',
 // places
 'Five places to hide from the family': 'Vijf plekken om je voor de familie te verstoppen', 'Five places to miss a pin': 'Vijf plekken om een pin te missen',
 'The street': 'De straat', 'Parking: no.': 'Parkeren: nee.', 'BOWL HERE': 'HIER BOWLEN',
@@ -148,7 +148,7 @@ const D = {
 'The leaderboard with Kevin near the bottom': 'De ranglijst met Kevin bijna onderaan', 'The shop, full of silly balls': 'De winkel, vol rare ballen', 'The time out menu during a match': 'Het time-outmenu tijdens een potje', 'The app icon: a chair standing on a bowling ball': 'Het app-icoon: een stoel op een bowlingbal',
 'A lane from above. The first ball curves a little and leaves a pale streak in the oil. The second ball, thrown the same way, curves more.': 'Een baan van boven. De eerste bal draait een beetje en laat een bleke streep achter in de olie. De tweede bal, precies zo gegooid, draait meer.',
 'A lane from above. The ball rolls from right to left and pushes the oil to the left, where it piles up as a blue puddle. The line itself is dry and pale.': 'Een baan van boven. De bal rolt van rechts naar links en duwt de olie naar links, waar een blauwe plas ontstaat. De lijn zelf is droog en bleek.',
-'A lane from above with an old pale streak. A straight ball crosses it and stays straight. A ball with a curve crosses it and still curves, a bit less because of the oil beside the streak.': 'Een baan van boven met een oude bleke streep. Een rechte bal steekt over en blijft recht. Een bal met curve steekt over en draait nog steeds, iets minder door de olie naast de streep.',
+'A lane from above with an old pale streak. A straight ball crosses it, slows down a little and stays straight. A ball with a curve crosses it and still curves, a bit less because of the oil beside the streak.': 'Een baan van boven met een oude bleke streep. Een rechte bal steekt over, remt een beetje en blijft recht. Een bal met curve steekt over en draait nog steeds, iets minder door de olie naast de streep.',
 };
 // sentences with a number or two halves
 const P = [[/^Chairs put back so far: 0\. Typical\.$/, () => 'Stoelen teruggezet: 0. Typisch.'], [/^Chairs put back so far: (\d+)$/, m => `Stoelen teruggezet: ${m[1]}`], [/^MERRY CHRISTMAS #(\d+)$/, m => `VROLIJK KERSTFEEST NR. ${m[1]}`],

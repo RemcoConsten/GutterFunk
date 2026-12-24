@@ -115,7 +115,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
 - **A lane with oil, like a real one.** The ball slides on oil and curves on dry wood. Every ball pushes the oil aside and leaves a pale streak, so the same shot curves more every time. The oil piles up next to it, in blue, and there the ball slides. A can of lane oil from the shop brings out a small machine that fixes it, once a game
 
-  <img src="oil.png" alt="Three lanes from above. The same shot curves more every time. The oil piles up on the left if you keep throwing from right to left. Crossing an old streak hardly matters." width="760">
+  <img src="oil.png" alt="Three lanes from above. The same shot curves more every time. The oil piles up on the left if you keep throwing from right to left. A straight ball that crosses an old streak slows down a bit but stays straight." width="760">
 
 - **Insides for your ball.** Rubber curves more but is slower, lead hits harder but curves less, and so on. Every one has a good and a bad side
 - **Pranks to go.** Pack a card that ruins one frame of your next rival
