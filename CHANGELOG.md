@@ -55,6 +55,7 @@
 - On phones, messages no longer cover the pins
 
 **Fixed**
+- The pictures of the Dares said 43. There are 65
 - You are never called Kevin while you play against Kevin
 - On phones, the duck no longer pulls the website sideways
 - A name you typed yourself stays when you go back to the main menu
