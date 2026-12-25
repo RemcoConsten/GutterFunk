@@ -119,7 +119,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 
 - **Insides for your ball.** Rubber curves more but is slower, lead hits harder but curves less, and so on. Every one has a good and a bad side
 - **Pranks to go.** Pack a card that ruins one frame of your next rival
-- **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to save your score on it
+- **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to save your score on it, or press RANDOM NAME. Every name has its own row with its best game, up to 5 names per device, so you can pass your phone around
 - **A bag.** Everything you own is in it: balls, insides, trails, outfits for the pins and the cards you packed. Press BAG, tap something, and you use it, also halfway a match. The shop is next to it. With 2 players, each of you has a bag
 - **An arrow that says nothing.** It shows your throw on a fresh lane. What the worn oil does is up to you to read. Too hard? Turn on HINT under DISPLAY, and the arrow counts it
 - **65 side quests** and 12 power-ups

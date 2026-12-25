@@ -116,3 +116,17 @@ test('cost: far enough below the limit of 1,000 expressions, 20 documents', () =
   const db = server(); start(db, 'ann', 6); db.time += 3 * MIN; yes(hand(db, STRIKES, 48)); assert.ok(db.stats.expressions < 700, `game ${db.stats.expressions}`);
   yes(publish(db, 'Søren Łukasz Zoë')); assert.ok(db.stats.expressions < 700 && db.stats.documents <= 10, `publish ${JSON.stringify(db.stats)}`);
 });
+test('five names per player, each with its own row', () => {
+  const db = server(), at = i => db.data(`boards/all/s/${S.rowId('ann', i)}`);
+  for (let i = 0; i < S.NAMES; i++) { start(db); db.time += 3 * MIN; yes(hand(db, i % 2 ? FIVES : OPEN)); yes(publish(db, 'Name ' + i, { ticket: i ? { s: i } : {}, rowOwner: S.rowId('ann', i) })); }
+  for (let i = 0; i < S.NAMES; i++) assert.deepEqual([at(i).name, at(i).score], ['Name ' + i, i % 2 ? 150 : 70]);
+  for (const s of [S.NAMES, 9, 0, -1, 1.5, '1', null, new Float(1)]) no(publish(ready(), 'Ann', { ticket: { s }, rowOwner: 'ann_' + s }), String(s));
+  no(play(db, { frames: OPEN }), 'a lower score on the first row'); assert.ok(db.stats.expressions < 700, String(db.stats.expressions));
+});
+test('one game, one row: not two names with the same game, and not the row of somebody else', () => {
+  const T = { s: 1 }; no(publish(ready(), 'Ann', { ticket: T })); no(publish(ready(), 'Ann', { rowOwner: 'ann_1' })); no(publish(ready(), 'Ann', { ticket: T, rowOwner: 'ann_2' })); no(publish(ready(), 'Ann', { ticket: T, rowOwner: 'bob_1' }));
+  for (const other of ['ann', 'ann_2']) { const db = ready(), at = NOW, row = { name: 'Ann', score: 70, r: 0, at };
+    no(db.commit('ann', [{ path: 'tickets/ann', merge: true, data: { name: 'Ann', at, d: S.dayNumber(db.time), w: S.weekNumber(db.time), s: 1 } }, { path: 'boards/all/s/ann_1', data: row }, { path: 'boards/all/s/' + other, data: row }])); }
+  const db = ready(); yes(publish(db, 'Ann', { ticket: T, rowOwner: 'ann_1' })); no(publish(db, 'Bob', { ticket: { s: 2 }, rowOwner: 'ann_2' }), 'the same game again under another name');
+  assert.equal(db.get('ann', 'boards/all/s/ann_1').ok, true); assert.equal(db.get('bob', 'boards/all/s/ann_1').ok, false); assert.equal(db.get('ann', 'boards/all/s/ann_5').ok, false); assert.equal(db.get(null, 'boards/all/s/ann_1').ok, false);
+});

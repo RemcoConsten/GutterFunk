@@ -51,7 +51,7 @@ The reads run out first. If that happens often, make `TOP` in `shared/score.js` 
 All of this is in *Firestore Database*, tab *Data*.
 
 - **Remove a score.** Open `boards`, then `all`, then `s`. Find the row and delete that document. Do the same in the newest `day_...` and `week_...`.
-- **Ban a player.** The ID of the row is the number of that player. Create a collection `bans`, and in it a document with that number as the ID. It can stay empty.
+- **Ban a player.** The ID of the row is the number of that player. Leave out `_1` to `_4` at the end: that only says which of their names it is. Create a collection `bans`, and in it a document with that number as the ID. It can stay empty.
 - **Ban a name.** The same, but the ID is the name in small letters, without spaces, signs and accents: `K. Évin!` becomes `kevin`. This does not remove rows that are already there.
 - **Old boards.** Old days and weeks are not deleted by themselves, because that needs a paid plan. Nobody sees them in the game. Delete the old ones now and then. The highest number is the newest.
 - **More bad words.** They are in `shared/names.js`, in ROT13 (any ROT13 website can read it). Then run `npm test`, `npm run rules`, and publish again as in step 4. Put `firestore.rules` nowhere public, the words are readable in there.
@@ -59,6 +59,8 @@ All of this is in *Firestore Database*, tab *Data*.
 ## What it stops, and what not
 
 The rules run at Google, not in the browser. They count the ten-pin score again from every ball. They check that the bonus is possible against that rival, that the match took between one minute and three hours, and that every game is used once. They check the name too. So 9999999 does not get in, and neither does a changed total.
+
+Every name has its own row, and a device has at most 5 names. The rules check that too: one game can only write one row. The name itself is not reserved. Two people can both be called Jan, and the page then makes the second one Jan 2.
 
 They cannot see whether somebody really threw a ball, because the game runs in the browser of the player. Somebody who can program can still make up a believable game, wait a minute and send it. Somebody can also waste the free amount of a day on purpose. No free solution stops this completely. For a bowling game with a chair in the way it is fine: remove the row.
 
@@ -83,7 +85,8 @@ const LB = await import('./web/leaderboard.js').catch(() => null);
 | Every throw | `LB.mark()` |
 | Match over | `LB.finish({ frames, bonus })` gives `{ score, newBest }`, only on this device |
 | Player wants to send | `await LB.submit({ name, frames, bonus })` gives `best.all`, `best.day` and `best.week`, each with `score`, `rank` and `improved` |
-| While typing a name | `LB.checkName(name)` |
+| Before asking for a name | `await LB.prepare()`: who is on the board, and which names this device has. `LB.names()` gives those |
+| While typing a name | `LB.place(name)` gives the `name` as it will be on the board. `taken` is true if somebody else had it and a number was added |
 | Show a board | `await LB.board('all')`, or `'day'`, `'week'`. `rows` is always filled, also when `ok` is false |
 | Something waits to be sent | `LB.pending()`, then `await LB.retry()` |
 | Share | `LB.shareText({ score, rival })`, for `navigator.share` or the clipboard |

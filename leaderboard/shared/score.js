@@ -4,6 +4,8 @@
 export const MIN_MATCH_S = 60;         // the fastest real match, 12 strikes at 6 seconds or more per throw, takes over 70 seconds
 export const MAX_MATCH_H = 3;          // a match ticket is worth nothing after this
 export const TOP = 100;                // rows on a board. The rules refuse to give more
+export const NAMES = 5;                // names per device, so that a phone can go round the table. Each name has its own row
+export const rowId = (uid, slot) => slot ? `${uid}_${slot}` : uid;
 
 const isPins = n => Number.isInteger(n) && n >= 0 && n <= 10;
 

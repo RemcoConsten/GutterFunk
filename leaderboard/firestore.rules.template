@@ -5,7 +5,8 @@ rules_version = '2';
 // a score only gets in if everything below agrees. All paths that are not mentioned are closed.
 //
 //   tickets/{player}            start of a match, then the game that was played, then its name
-//   boards/{board}/s/{player}   one row per player, only the best score. Boards: all, day_N, week_N (counted from 1970, UTC)
+//   boards/{board}/s/{row}      one row per name, only the best score. A player has at most {{NAMES}} names: row {player}, {player}_1, {player}_2 ...
+//                               Boards: all, day_N, week_N (counted from 1970, UTC)
 //   bans/{player or name}       made by the owner in the console. Nobody can read or write it from outside
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -62,9 +63,11 @@ service cloud.firestore {
         && bonusOk(n.bonus, n.r) && rollsOk(n.rolls) && n.score is int && n.score == tenPin(n.rolls) + n.bonus;
     }
     function inTime(ms) { return ms >= {{MIN_MS}} && ms <= {{MAX_MS}}; }
-    // 3. publish: the name, the time and the number of the day and the week, once per game. The rows go in the same request
+    // 3. publish: the name, the time and the number of the day and the week, once per game. The rows go in the same request.
+    // s: which of the names of this player it is. Not there for the first one
     function publish(o, n, uid) {
-      return o.size() == 5 && n.size() == 9 && n.diff(o).affectedKeys().hasOnly(['name', 'at', 'd', 'w']) && n.at == request.time
+      return o.size() == 5 && (n.size() == 9 || (n.size() == 10 && n.s is int && n.s >= 1 && n.s < {{NAMES}}))
+        && n.diff(o).affectedKeys().hasOnly(['name', 'at', 'd', 'w', 's']) && n.at == request.time
         && request.time.toMillis() - o.t.toMillis() <= {{MAX_MS}} && today(n.d, n.w, request.time.toMillis()) && nameOk(n.name, uid);
     }
     function today(d, w, ms) {
@@ -83,12 +86,16 @@ service cloud.firestore {
       return g.at == request.time && n.size() == 4 && n.at == g.at && n.score is int && n.score == g.score && n.name == g.name && n.r == g.r
         && (board == 'all' || board == 'day_' + string(g.d) || board == 'week_' + string(g.w));
     }
-    match /boards/{board}/s/{uid} {
+    // the one row that this game may write, so that a game can never fill more than one
+    function rowOf(uid, g) { return 's' in g ? uid + '_' + string(g.s) : uid; }
+    function put(id, n, g, board) { return id == rowOf(request.auth.uid, g) && row(n, g, board); }
+    function game3() { return getAfter(/databases/$(database)/documents/tickets/$(request.auth.uid)).data; }
+    match /boards/{board}/s/{id} {
       allow list: if request.query.limit <= {{TOP}};
-      allow get: if mine(uid);
-      allow create: if mine(uid) && row(request.resource.data, getAfter(/databases/$(database)/documents/tickets/$(uid)).data, board);
-      allow update: if mine(uid) && request.resource.data.score > resource.data.score
-        && row(request.resource.data, getAfter(/databases/$(database)/documents/tickets/$(uid)).data, board);
+      allow get: if request.auth != null && id in {{ROWS}};
+      allow create: if request.auth != null && put(id, request.resource.data, game3(), board);
+      allow update: if request.auth != null && request.resource.data.score > resource.data.score
+        && put(id, request.resource.data, game3(), board);
     }
   }
 }

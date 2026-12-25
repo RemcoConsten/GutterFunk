@@ -10,7 +10,8 @@ const FILL = {
   BONUS: `rival < 2 ? ${list(0)}\n        : rival < 4 ? ${list(2)}\n        : rival < 6 ? ${list(4)}\n        : ${list(6)}`,
   FOLD: N.FOLD.map(([re, to]) => `.replace(${text(re)}, '${to}')`).join(''),
   PART: text(N.PART), WHOLE: N.WHOLE.map(w => `s.matches(${text(w)})`).join('\n        || '), SHAPE: text(N.SHAPE), ALLOWED: text(N.ALLOWED), NAME_MIN: N.NAME_MIN, NAME_MAX: N.NAME_MAX,
-  MAX_RIVAL: S.MAX_RIVAL, TOP: S.TOP, MIN_MS: S.MIN_MATCH_S * 1e3, MAX_MS: S.MAX_MATCH_H * 36e5, DAY: S.DAY, WEEK: S.WEEK, MONDAY: S.MONDAY
+  MAX_RIVAL: S.MAX_RIVAL, TOP: S.TOP, NAMES: S.NAMES,
+  ROWS: `[${[...Array(S.NAMES)].map((_, i) => i ? `request.auth.uid + '_${i}'` : 'request.auth.uid').join(', ')}]`, MIN_MS: S.MIN_MATCH_S * 1e3, MAX_MS: S.MAX_MATCH_H * 36e5, DAY: S.DAY, WEEK: S.WEEK, MONDAY: S.MONDAY
 };
 export const buildRules = () => readFileSync(new URL('../firestore.rules.template', import.meta.url), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in FILL)) throw Error('unknown ' + k); return FILL[k]; });

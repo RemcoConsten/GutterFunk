@@ -108,7 +108,7 @@ export class FakeFirestore {
       case 'index': { const o = ev(n.e), i = ev(n.i); return Array.isArray(o) && Number.isInteger(i) && i >= 0 && i < o.length ? o[i] : fail('no item ' + i); }
       case 'method': { const o = ev(n.e), a = n.a.map(ev), m = METHODS[typeName(o)]?.[n.n]; return m ? m(o, ...a) : fail(`no ${n.n}() on ${typeName(o)}`); }
       case 'bin': {
-        const a = ev(n.l), b = ev(n.r); if (n.o === '==') return same(a, b); if (n.o === '!=') return !same(a, b); if (n.o === 'in') return Array.isArray(b) ? b.some(x => same(a, x)) : fail('in');
+        const a = ev(n.l), b = ev(n.r); if (n.o === '==') return same(a, b); if (n.o === '!=') return !same(a, b); if (n.o === 'in') return Array.isArray(b) ? b.some(x => same(a, x)) : isMap(b) && typeof a === 'string' ? Object.hasOwn(b, a) : fail('in');
         if (n.o === '+' && typeof a === 'string' && typeof b === 'string') return a + b;
         const x = num(a), y = num(b); if (x === null || y === null) fail(`${n.o} on ${typeName(a)}`);
         if ('<>=<='.includes(n.o)) return { '<': x < y, '>': x > y, '<=': x <= y, '>=': x >= y }[n.o];

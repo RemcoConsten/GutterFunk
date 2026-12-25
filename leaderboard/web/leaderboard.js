@@ -4,13 +4,13 @@
 // { ok: true, ... } or { ok: false, reason, detail? }. Reasons:
 //   off       no config, the leaderboard does not exist     offline   no connection, or something blocks it
 //   slow      no answer in time                             closed    the free quota of today is used up
-//   rate      too many new players at the moment            name      detail: short, long, chars, bad or server
+//   rate      too many new players at the moment            name      detail: short, long, chars, bad, full or server
 //   rejected  the rules said no. detail: frames, bonus, expired, no-match or server
 //   none      there is nothing to retry, or no best score yet          error     something else, detail has the code
 import { config as defaults } from './leaderboard.config.js';
 import { HOUSE, RIVALS } from './house.js';
 import * as S from '../shared/score.js';
-import { checkName as check } from '../shared/names.js';
+import { checkName as check, plain, NAME_MAX } from '../shared/names.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';   // the official Firebase files, only loaded when needed
 const WAIT = 8000, GIVE_UP = 20000, FRESH = 60000, VALID = S.MAX_MATCH_H * 36e5;
@@ -54,6 +54,34 @@ export function createLeaderboard({ config = defaults, load = file => import(SDK
     await auth.authStateReady(); return { a, auth };
   });
   const signIn = async () => { const { a, auth } = await getAuth(), u = auth.currentUser || (await a.signInAnonymously(auth)).user; if (read('me') !== u.uid) write('me', u.uid); return u.uid; };
+
+  // ---- names: every name on this device has its own place, 0 to 4, and with that its own row. { k: as typed, n: as on the board }
+  const places = () => { const l = read('names'); return Array.isArray(l) ? l.filter(p => p && typeof p.k === 'string' && typeof p.n === 'string').slice(0, S.NAMES) : []; };
+  const names = () => places().map(p => p.n);
+  const own = id => { const me = read('me'); return !!me && (id === me || String(id).startsWith(me + '_')); };
+  const known = () => ['all', 'week', 'day'].flatMap(w => { const id = S.boardIds(now())[w], b = cache.get(id) || read('board-' + id); return Array.isArray(b?.list) ? b.list : []; });
+  // which name and which place. A name that somebody else has gets a number: two people can both be called Jan
+  function place(input) {
+    const c = check(input); if (!c.ok) return no('name', c.detail);
+    const key = plain(c.name), list = places(); let slot = list.findIndex(p => plain(p.n) === key);
+    if (slot >= 0) return { ok: true, name: c.name, key: list[slot].k, slot, taken: false };
+    slot = list.findIndex(p => p.k === key); if (slot >= 0) return { ok: true, name: list[slot].n, key, slot, taken: true };
+    if (list.length >= S.NAMES) return no('name', 'full');
+    const used = new Set([...known().filter(p => !own(p.id)).map(p => plain(String(p.name))), ...HOUSE.map(h => plain(h.name)), ...list.map(p => plain(p.n))]); let name = c.name;
+    for (let i = 2; used.has(plain(name)) && i < 1000; i++) name = [...c.name].slice(0, NAME_MAX - 1 - String(i).length).join('').trim() + ' ' + i;
+    return { ok: true, name, key, slot: list.length, taken: name !== c.name };
+  }
+  // before the question for a name: who is on the board, and the name that this device used before it could have more than one
+  async function prepare() { if (!enabled()) return no('off'); const [r] = await Promise.all([first(), board('all'), board('week')]); return r; }
+  let asked = null;
+  async function first() {
+    const me = read('me'); if (places().length || !me || asked === me) return { ok: true };
+    return safe(async () => {
+      const uid = await signIn(), { fs, db } = await getDb(), d = (await fs.getDoc(fs.doc(db, 'boards', 'all', 's', uid))).data();
+      if (typeof d?.name === 'string' && !places().length) write('names', [{ k: plain(d.name), n: d.name }]);
+      asked = uid; return { ok: true };
+    });
+  }
 
   // ---- a match
   let match = null;
@@ -102,16 +130,17 @@ export function createLeaderboard({ config = defaults, load = file => import(SDK
       if (uid !== g.uid || T?.t.toMillis() !== g.t || time() - g.t > VALID) return done(no('rejected', 'expired'));
       if (!T.rolls) await fs.updateDoc(ref, { rolls: g.rolls, bonus: g.bonus, score: g.score });
       else if (T.score !== g.score || T.rolls.join() !== g.rolls.join()) return done(no('rejected', 'expired'));
-      const boards = {}; let ids, improved = [];
+      if (T.at && ((T.s || 0) !== (g.slot || 0) || T.name !== g.name)) g = { ...g, slot: T.s || 0, name: T.name, key: plain(T.name) };     // this game is on the board already, with that name
+      const slot = g.slot || 0, boards = {}; let ids, improved = [];
       for (let turn = 0; ; turn++) {
         ids = S.boardIds(time());
-        const row = id => fs.doc(db, 'boards', id, 's', uid);
+        const row = id => fs.doc(db, 'boards', id, 's', S.rowId(uid, slot));
         await Promise.all(Object.entries(ids).map(async ([k, id]) => { boards[k] = (await fs.getDoc(row(id))).data() || null; }));
         if (T.at) break;                                              // an earlier try did arrive, only the answer got lost
         improved = Object.keys(ids).filter(k => !(boards[k]?.score >= g.score));
         if (!improved.length) break;
         const at = fs.serverTimestamp(), batch = fs.writeBatch(db), ms = time();
-        batch.update(ref, { name: g.name, at, d: S.dayNumber(ms), w: S.weekNumber(ms) });
+        batch.update(ref, { name: g.name, at, d: S.dayNumber(ms), w: S.weekNumber(ms), ...(slot && { s: slot }) });
         for (const k of improved) batch.set(row(ids[k]), { name: g.name, score: g.score, r: g.rival, at });
         try { await batch.commit(); } catch (e) {
           if (why(e).reason !== 'rejected') throw e;
@@ -122,7 +151,7 @@ export function createLeaderboard({ config = defaults, load = file => import(SDK
         break;
       }
       const old = read('best'); if (boards.all && !(old?.score >= boards.all.score)) write('best', { score: boards.all.score, rival: boards.all.r, at: now() });
-      done({ ok: true });
+      done({ ok: true }); const list = places(); if (slot <= list.length) { list[slot] = { k: g.key ?? plain(g.name), n: g.name }; write('names', list); }
       for (const id of Object.values(ids)) { cache.delete(id); write('board-' + id, null); }
       // the place on each board. Nice to have: without an answer the score is still saved
       const best = {};
@@ -136,14 +165,16 @@ export function createLeaderboard({ config = defaults, load = file => import(SDK
   }
   const keep = r => LATER.has(r.reason) && read('pending') ? { ...r, kept: true } : r;
   async function submit({ name, frames, bonus = 0 } = {}) {
-    const m = match, n = check(name);
+    const m = match; let n = check(name);
     if (!enabled()) return no('off');
     if (!n.ok) return no('name', n.detail);
     if (!m) return no('rejected', 'no-match');
     const f = finish({ frames, bonus }); if (!f.ok) return f;
     if (m.starting) await safe(() => m.starting);
     if (!m.ticket) return m.reason || no('slow');
-    const g = { ...m.ticket, rival: m.rival, rolls: S.packRolls(frames), bonus, score: f.score, name: n.name };
+    await first();
+    n = place(name); if (!n.ok) return n;
+    const g = { ...m.ticket, rival: m.rival, rolls: S.packRolls(frames), bonus, score: f.score, name: n.name, key: n.key, slot: n.slot };
     write('pending', g);
     return keep(await safe(() => inLine(() => send(g))));
   }
@@ -158,7 +189,7 @@ export function createLeaderboard({ config = defaults, load = file => import(SDK
   // ---- boards. rows is always filled, also when it fails: the last known board, and the regulars
   const cache = new Map(), busy = new Map();
   function rows(list) {
-    const me = read('me'), real = list.map(p => ({ house: false, name: p.name, score: p.score, note: '', rank: 1 + list.filter(q => q.score > p.score).length, rival: RIVALS[p.r % RIVALS.length] ?? null, me: p.id === me }));
+    const real = list.map(p => ({ house: false, name: p.name, score: p.score, note: '', rank: 1 + list.filter(q => q.score > p.score).length, rival: RIVALS[p.r % RIVALS.length] ?? null, me: own(p.id) }));
     return [...real, ...HOUSE].sort((a, b) => b.score - a.score || a.house - b.house);
   }
   async function board(which = 'all') {
@@ -186,12 +217,12 @@ export function createLeaderboard({ config = defaults, load = file => import(SDK
   // the last safety net: a mistake in here must not reach the game either
   const guard = f => (...a) => { try { const r = f(...a); return r instanceof Promise ? r.catch(why) : r; } catch (e) { return why(e); } };
   return { enabled, begin: guard(begin), mark: guard(mark), finish: guard(finish), submit: guard(submit), pending: guard(pending), retry: guard(retry),
-    board: guard(board), best: guard(best), shareText, checkName: guard(checkName) };
+    board: guard(board), prepare: guard(prepare), names: guard(names), place: guard(place), best: guard(best), shareText, checkName: guard(checkName) };
 }
 
-export const { enabled, begin, mark, finish, submit, pending, retry, board, best, shareText, checkName } = createLeaderboard();
+export const { enabled, begin, mark, finish, submit, pending, retry, board, prepare, names, place, best, shareText, checkName } = createLeaderboard();
 
 // Short texts for the reasons, ready for on the screen
-const NAMES = { short: 'Two letters or more, please', long: 'That name is too long. 16 is the limit', chars: "Letters, digits and . - _ ' ! & + only", bad: 'Not that name. Try another one', server: 'Not that name. Try another one' };
+const NAMES = { short: 'Two letters or more, please', long: 'That name is too long. 16 is the limit', chars: "Letters, digits and . - _ ' ! & + only", bad: 'Not that name. Try another one', full: `This device has ${S.NAMES} names already. Pick one of those`, server: 'Not that name. Try another one' };
 const TEXTS = { off: '', offline: 'The leaderboard is not reachable. The game does not mind', slow: 'The leaderboard is taking too long', closed: 'The leaderboard is closed for today', rate: 'Too busy right now. Try again later', rejected: 'This score was not accepted', none: '', error: 'The leaderboard tripped over something' };
 export const explain = ({ reason, detail } = {}) => reason === 'name' ? NAMES[detail] || NAMES.bad : detail === 'expired' ? 'This game is too old to send, or a newer one was started' : TEXTS[reason] ?? '';

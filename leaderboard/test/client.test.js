@@ -43,7 +43,7 @@ test('refused before anything is sent', async () => {
   assert.equal((await setup().lb.submit({ name: 'Ann', frames: OPEN })).detail, 'no-match');
 });
 test('a banned name: choose another one, the game is not lost', async () => {
-  const x = setup(); x.db.docs.set('bans/kevin', {}); const { s } = await match(x, { name: 'Kevin' }); assert.deepEqual(s, { ok: false, reason: 'name', detail: 'server' }); assert.equal(x.lb.pending(), null);
+  const x = setup(); x.db.docs.set('bans/kelvin', {}); const { s } = await match(x, { name: 'Kelvin' }); assert.deepEqual(s, { ok: false, reason: 'name', detail: 'server' }); assert.equal(x.lb.pending(), null);
   assert.equal((await x.lb.submit({ name: 'Bob', frames: OPEN })).ok, true);
 });
 for (const [mode, reason] of [['offline', 'offline'], ['blocked', 'offline'], ['hang', 'slow'], ['closed', 'closed']]) test(`service ${mode}: the game goes on`, async () => {
@@ -77,4 +77,31 @@ test('storage blocked or damaged', async () => {
 test('regulars and sharing', () => {
   assert.equal(HOUSE.length, 9); for (const h of HOUSE) assert.ok(h.house && h.note.length <= 40 && h.rank === null); assert.equal(HOUSE.find(h => h.name === 'KEVIN').score, 83); assert.deepEqual([HOUSE.at(-1).name, HOUSE.at(-1).score, HOUSE.at(-1).note], ['THE CHAIR', 0, 'was in the way']);
   assert.match(real.shareText({ score: 187, rival: 4 }), /187 against OIL SLICK RICK .*https:\/\/remcoconsten\.github\.io\/GutterFunk\//); assert.match(real.shareText({ score: 90, rival: 8 }), /KEVIN/); assert.ok(real.shareText());
+});
+test('a phone that goes round the table: every name its own row, best game per name', async () => {
+  const x = setup(), rows = async () => real_(await x.lb.board('all')).map(r => [r.name, r.score, r.me]);
+  assert.equal((await match(x, { name: 'Remco', frames: STRIKES })).s.ok, true); const { s } = await match(x, { name: 'Mum', frames: OPEN }); assert.deepEqual(s.best.all, { score: 70, rank: 2, improved: true });
+  assert.deepEqual(await rows(), [['Remco', 300, true], ['Mum', 70, true]]); await match(x, { name: 'mum', frames: FIVES }); await match(x, { name: 'REMCO', frames: OPEN });
+  assert.deepEqual(await rows(), [['Remco', 300, true], ['mum', 150, true]]); for (const n of ['Three', 'Four', 'Five']) assert.equal((await match(x, { name: n })).s.ok, true);
+  assert.deepEqual((await match(x, { name: 'Six' })).s, { ok: false, reason: 'name', detail: 'full' }); assert.ok(explain({ reason: 'name', detail: 'full' }).includes('5')); assert.equal((await x.lb.submit({ name: 'Mum', frames: STRIKES })).ok, true);
+  assert.equal(x.lb.names().length, 5); assert.equal((await rows()).length, 5);
+});
+test('a name of somebody else gets a number, and keeps it', async () => {
+  const x = setup(); play(x.db, { uid: 'zed', name: 'Jan' }); play(x.db, { uid: 'yan', name: 'JAN 2' }); await x.lb.prepare(); assert.deepEqual([x.lb.place('jan').name, x.lb.place('jan').taken], ['jan 3', true]); assert.equal(x.lb.place('Janna').taken, false);
+  const { s } = await match(x, { name: 'jan' }); assert.equal(s.name, 'jan 3'); assert.deepEqual([x.lb.place('Jan').name, x.lb.place('Jan').slot, x.lb.place('jan 3').slot], ['jan 3', 0, 0]); await match(x, { name: 'JAN', frames: STRIKES });
+  assert.deepEqual(real_(await x.lb.board('all')).map(r => [r.name, r.score]), [['jan 3', 300], ['Jan', 70], ['JAN 2', 70]]); assert.equal(x.lb.place('Kevin').name, 'Kevin 2');
+  play(x.db, { uid: 'wil', name: 'SIXTEEN LETTERS!' }); x.db.time += 61e3; await x.lb.prepare(); const long = x.lb.place('Sixteen Letters!'); assert.equal(long.name, 'Sixteen Letter 2'); assert.equal((await match(x, { name: 'Sixteen Letters!' })).s.ok, true);
+});
+test('somebody who was on the board before names had their own row', async () => {
+  const x = setup(); await match(x, { name: 'Remco', frames: FIVES }); x.storage.removeItem('gf-lb-names'); const y = { ...x, lb: x.make() }; await y.lb.prepare(); assert.deepEqual(y.lb.names(), ['Remco']);
+  await match(y, { name: 'BadB' }); assert.deepEqual(real_(await y.lb.board('all')).map(r => [r.name, r.score]), [['Remco', 150], ['BadB', 70]]);
+  x.storage.removeItem('gf-lb-names'); const z = { ...x, lb: x.make() }; assert.equal((await match(z, { name: 'Third' })).s.ok, true, 'also without the question first'); assert.equal(z.db.data('boards/all/s/ann').name, 'Remco');
+});
+test('a waiting score keeps its name and its row', async () => {
+  const x = setup(); await match(x, { name: 'Remco' }); await x.lb.begin(0); x.db.time += 3 * MIN; x.net.mode = 'offline'; assert.equal((await x.lb.submit({ name: 'Mum', frames: FIVES })).kept, true); assert.deepEqual(x.lb.names(), ['Remco']);
+  x.net.mode = 'ok'; assert.equal((await x.lb.retry()).ok, true); assert.deepEqual(x.lb.names(), ['Remco', 'Mum']); assert.equal(x.db.data('boards/all/s/ann_1').name, 'Mum');
+});
+test('the answer got lost and the player types another name: the game stays where it is', async () => {
+  const x = setup(); await match(x, { name: 'Remco' }); await x.lb.begin(0); x.db.time += 3 * MIN; x.net.failAfter = 'batch'; await x.lb.submit({ name: 'Mum', frames: FIVES }); const s = await x.lb.submit({ name: 'Dad', frames: FIVES });
+  assert.deepEqual([s.ok, s.name, s.best.all.score], [true, 'Mum', 150]); assert.deepEqual(x.lb.names(), ['Remco', 'Mum']); assert.equal(real_(await x.lb.board('all')).length, 2);
 });
