@@ -29,6 +29,9 @@
 - The website speaks Dutch too: the switch with the two flags in the top right corner, or a link with `?lang=nl`. The duck as well
 - Lane oil only comes from the shop now, so it really is once a game. You can buy it halfway a match too: BAG, then LANE OIL, and it goes straight into your hand
 - Every card in the shop has its own picture
+- PUT ME ON THE LEADERBOARD is now the biggest button at the end of a match. TELL A FRIEND moved down
+- The spinner is a revolving door. It turns while you aim, takes your ball round and lets it out again. How it comes out depends on where and how you go in. The arrow only tells you with HINT on
+- The dare LONER had a cone exactly where you had to throw. The cone has been spoken to
 - Every name has its own row on the leaderboard now, up to 5 names per device, so one phone can go around the table. Names you used before are buttons. RANDOM NAME picks one for you. Somebody else is Jan already? Then you are Jan 2
 - A tap in the shop no longer spends your cans. It goes in your cart, you can fill it across all the shelves, and nothing is paid until you press CHECKOUT. You get a receipt. No refunds
 - MY BAG: everything you own in one bag, with a handle. Press BAG during a match, tap something and you use it. The shop got its own front, and is one tap away
