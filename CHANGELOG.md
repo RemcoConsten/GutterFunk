@@ -29,6 +29,7 @@
 - The website speaks Dutch too: the switch with the two flags in the top right corner, or a link with `?lang=nl`. The duck as well
 - Lane oil only comes from the shop now, so it really is once a game. You can buy it halfway a match too: BAG, then LANE OIL, and it goes straight into your hand
 - Every card in the shop has its own picture
+- Seen enough? Tap the lane or press space after your throw, and it skips the celebration, the replay and the setting up of the pins. The game tells you, until you know
 - 22 new dares, so 65 now, and they do not all ask for the same thing. Lanes with one dry line, no oil or far too much oil, where you have to curve. Only the pin with the crown. 1 pin, then 2, then 3. Two strikes in a row. The gutter, on purpose. Some are on the moon, the ice rink, the roof and in aisle 7
 - The dares go from easy to mean now, and most of the old ones ask for more pins. The stars you have stay yours
 - PUT ME ON THE LEADERBOARD is now the biggest button at the end of a match. TELL A FRIEND moved down

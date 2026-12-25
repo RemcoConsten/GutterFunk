@@ -151,7 +151,7 @@ body.xmas{--mag:#e3122f;--lime:#1fc45a;--cy:#a9e4ff;--yel:#ffc93a}
 #menu.locker #body>button:last-child,#menu.dares #body>button:last-child{position:sticky;bottom:-10px;z-index:3}
 #lbrow{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;margin:0 0 12px}#lbrow[hidden]{display:none}#lbrow span{flex-basis:100%;font-size:19px;line-height:1.1;color:var(--ink)}#lbrow span:empty{display:none}#lbrow{position:relative;z-index:3}#tell[hidden],#post[hidden]{display:none}#card #post{background:var(--mag);color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;font-size:clamp(25px,3.4vw,40px);line-height:1.05;padding:.42em .8em;border-width:6px;width:min(640px,96%);box-shadow:7px 7px 0 var(--ink)}#card #post.done{font-size:24px;-webkit-text-stroke-width:4px;width:auto;border-width:4px}@media(max-width:560px){#card #post{padding:.5em .3em}}@media(max-height:500px){#card #post{font-size:26px;padding:.3em .8em;width:auto}}@media(prefers-reduced-motion:no-preference){#post:not(.done){animation:postme 1.5s ease-in-out infinite alternate}#post:hover,#post:focus-visible{animation-play-state:paused}}@keyframes postme{70%{scale:1}to{scale:1.045}}#card .c-more{display:none}
 .lb{list-style:none;margin:0 auto 6px;padding:0;max-width:640px;text-align:left}.lb li{display:flex;gap:10px;align-items:baseline;background:#fff;border:3px solid var(--ink);margin-bottom:5px;padding:5px 11px;font-size:19px;line-height:1.1}.lb li em{font-style:normal;min-width:34px;color:var(--mag)}.lb li span{flex:1;min-width:0;overflow-wrap:anywhere}.lb li small{display:block;font-size:13px;opacity:.65;-webkit-text-stroke:0;text-align:left}.lb li b{font-weight:400;font-size:22px}.lb .house{background:#ffffff8c}.lb .me{background:var(--lime)}.board .tabs,.post .tabs{justify-content:center}
-#nicks[hidden],#nickdice[hidden]{display:none}#nicks{margin:2px 0 10px}#nicks button{font-size:18px;text-transform:uppercase}#nick,#nickdice{vertical-align:middle}#sheet #nickdice{margin:8px 0 8px 12px;font-size:18px}#nick{font:inherit;font-size:26px;text-align:center;width:min(330px,80vw);padding:8px;border:4px solid var(--ink);background:#fff;color:var(--ink);text-transform:uppercase}#menu.board #body>button:last-child{position:sticky;bottom:-10px;z-index:3}#sheet .fine{font-size:15px;opacity:.75;max-width:520px;margin:8px auto}
+#nicks[hidden],#nickdice[hidden],#skip[hidden]{display:none}#skip{left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;transform:skewX(-8deg);font-size:24px;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;white-space:nowrap;pointer-events:none}@media(max-height:500px){#skip{font-size:19px;bottom:8px}}#nicks{margin:2px 0 10px}#nicks button{font-size:18px;text-transform:uppercase}#nick,#nickdice{vertical-align:middle}#sheet #nickdice{margin:8px 0 8px 12px;font-size:18px}#nick{font:inherit;font-size:26px;text-align:center;width:min(330px,80vw);padding:8px;border:4px solid var(--ink);background:#fff;color:var(--ink);text-transform:uppercase}#menu.board #body>button:last-child{position:sticky;bottom:-10px;z-index:3}#sheet .fine{font-size:15px;opacity:.75;max-width:520px;margin:8px auto}
 #menu,#pause{z-index:9!important}#toasts{z-index:10}@media(max-height:820px){#facts li:nth-child(n+5){display:none}}@media(max-height:500px){#title #by{bottom:auto!important;top:8px}#facts li:nth-child(n+3){display:none}#lbrow{margin:4px 0 8px}}
 #btns svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}#btns button{display:flex;align-items:center;gap:7px}#btns b{font-weight:400}#btns .b,#btns .on .a,#btns .off .a{display:none}#btns .on .b,#btns .off .b{display:block}#btns .off{background:#cfc6d8}#btns .sure,#btns #full.on{background:var(--mag);color:#fff}#btns button[hidden]{display:none}#btns #mus.off{background:#cfc6d8}#pic2{display:none}
 body.intro #btns{visibility:visible;position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));flex-direction:row}body.intro #top{z-index:5}body.intro #toasts{display:flex!important;top:76px!important}body.intro :is(#gear,#re,#quit){display:none}
@@ -264,6 +264,7 @@ const T_=document.getElementById('bt'),L=['OILING THE LANE','COUNTING THE PINS. 
 <canvas class="hud" id="paint"></canvas>
 <div class="hud" id="panel"><div id="step"></div><div class="meter" id="pow"><i></i><b>POWER</b></div><div class="meter" id="crv"><i></i><u></u><b></b></div></div>
 <div class="hud" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="hud" id="skip" hidden></div>
 <div class="hud" id="drips"></div>
 <div class="hud" id="stamp"></div>
 <div class="hud" id="about"></div><div id="laneBox" aria-hidden="true"></div><div class="hud" id="side"><div id="now" hidden></div><div id="evt" hidden></div><div id="job" hidden></div><div id="quests"></div></div><div class="hud" id="hand"></div><div class="hud" id="toasts"></div>
@@ -3489,8 +3490,22 @@ addEventListener('pointermove', e => { if (state !== 'roll' || pw !== 'steer') r
 addEventListener('pointerdown', e => { if (state === 'roll') { hold = cx(e); steer = 0; } });
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerType === 'touch') { hold = null; steer = 0; } });
 addEventListener('keyup', e => { if (/^(Arrow(Left|Right)|Key[AD])$/.test(e.code)) steer = 0; });
-addEventListener('pointerdown', e => { if (e.target === cv && (state === 'show' || state === 'clean') && !title) { hurry = true; if (state === 'show' && timer > 0.5) timer = 99; } });
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (/^Digit[123]$/.test(e.code)) playCard(+e.code[5] - 1); if (state === 'roll' && pw === 'steer') steer = e.code === 'ArrowLeft' || e.code === 'KeyA' ? -1 : e.code === 'ArrowRight' || e.code === 'KeyD' ? 1 : steer; if (e.code === 'Space' && !title && (state === 'show' || state === 'clean')) { hurry = true; if (state === 'show' && timer > 0.5) timer = 99; } });
+const canSkip = () => !title && !paused && (state === 'clean' || state === 'show' && timer > 0.25 || !!replay && replay.t > 0.25);
+function skipShow() {
+  if (!canSkip() || hurry) return; hurry = true; if (replay) { replay = null; lookOn = 0; }
+  SV.skips = (SV.skips || 0) + 1; keep(); squeak(900);
+}
+addEventListener('pointerdown', e => { if (e.target === cv) skipShow(); });
+let skipAt = -9e9;
+// what the machine does in two seconds, in one go
+function skipClean() {
+  if (sweeper.world) world.removeBody(sweeper); sweepMesh.position.set(0, 1.2, -17.95);
+  if (clean.step < 2) pins.forEach(p => { pinOut(p); if (fullNext) rackPin(p); });
+  scare(false); extras.ufo.visible = false; pins.forEach(p => { p.mesh.scale.setScalar(1); p.popped = false; if (p.live) { setPin(p, p.x, p.z); p.b.allowSleep = true; pinIn(p); } });
+  const told = wiped; clean = null; toAim(); snapCam(); endArrive(); if (!told) wipe(); skipAt = performance.now();
+}
+function skipText() { const on = canSkip() && !hurry && (SV.skips || 0) < 4, e = $('skip'); if (e.hidden === on) { e.hidden = !on; if (on) e.textContent = fingers ? 'TAP TO SKIP' : 'CLICK OR SPACE TO SKIP'; } }
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (/^Digit[123]$/.test(e.code)) playCard(+e.code[5] - 1); if (state === 'roll' && pw === 'steer') steer = e.code === 'ArrowLeft' || e.code === 'KeyA' ? -1 : e.code === 'ArrowRight' || e.code === 'KeyD' ? 1 : steer; if (e.code === 'Space' && !e.repeat) skipShow(); });
 
 // called by toAim: a new throw, maybe a new frame
 let laneKey = '';
@@ -3533,7 +3548,7 @@ function substep() {
   world.step(STEP);
 }
 function logic(dt) {
-  if (hurry && state === 'clean') dt *= 2;
+  if (hurry && state === 'show' && timer > 0.3) timer = 99; else if (hurry && state === 'clean') return skipClean();
   timer += dt;
   if (state === 'roll') {
     const p = ball.position, l = trailPts[trailPts.length - 1];
@@ -3682,7 +3697,7 @@ function overBall(e) {
   const p = ballMesh.position.clone().project(cam), dx = (p.x * 0.5 + 0.5) * innerWidth - cx(e), dy = (0.5 - p.y * 0.5) * innerHeight - e.clientY;
   return Math.hypot(dx, dy) < Math.max(48, innerHeight * 0.075);
 }
-function startCharge() { clearTimeout(lookT); hideInfo(); sway = 0; charging = true; held = 0; power = 0; spin0 = spin; drawPanel(); }
+function startCharge() { if (performance.now() - skipAt < 350) return; clearTimeout(lookT); hideInfo(); sway = 0; charging = true; held = 0; power = 0; spin0 = spin; drawPanel(); }
 function moveBall(x) { aimX = clamp(x, -0.4, 0.4); ball.position.x = aimX; showArrow(); }
 const byHand = e => { if (e.pointerType === 'mouse') return false; if (!fingers) { fingers = true; document.body.classList.add('touch'); drawPanel(); } return true; };
 cv.addEventListener('pointerdown', e => {
@@ -4166,7 +4181,7 @@ function frame(now) {
   }
   if (clean) deckShow(); else if (state === 'aim') pins.forEach(p => { if (p.mesh.scale.x !== 1) p.mesh.scale.setScalar(1); });
   if (replay) playTape(real); else if (camCut && (state === 'roll' || state === 'settle')) { tapeFrame(tapeT); if (hits && !plan.marked) { plan.marked = true; tape[tape.length - 1].hit = true; } }
-  arrow.visible = head.visible = state === 'aim' && !title; laneTick(real, dt);
+  arrow.visible = head.visible = state === 'aim' && !title; laneTick(real, dt); skipText();
   animateFx(real, dt, time.value);
   const kick = clamp(1 - (now - kickAt) / 180, 0, 1);
   hype *= Math.exp(-real * 0.9); lines *= Math.exp(-real * 3.2); wave += real * 1.7;
