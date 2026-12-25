@@ -1,3 +1,5 @@
+Main version: all development happens here
+
 <p align="center"><img src="logo.png" alt="Gutter Funk" width="520"></p>
 
 <p align="center"><b>Bowling with real physics. And a chair in the way.</b><br>

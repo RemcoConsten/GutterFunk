@@ -1,0 +1,3 @@
+THIS IS THE MAIN VERSION OF GUTTERFUNK.
+All development happens here. Make every change, fix and release in this repository first.
+Any other copy is only a mirror. Never develop in a copy.
