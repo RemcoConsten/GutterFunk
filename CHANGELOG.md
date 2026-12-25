@@ -29,6 +29,7 @@
 - The website speaks Dutch too: the switch with the two flags in the top right corner, or a link with `?lang=nl`. The duck as well
 - Lane oil only comes from the shop now, so it really is once a game. You can buy it halfway a match too: BAG, then LANE OIL, and it goes straight into your hand
 - Every card in the shop has its own picture
+- A tap in the shop no longer spends your cans. It goes in your cart, you can fill it across all the shelves, and nothing is paid until you press CHECKOUT. You get a receipt. No refunds
 - MY BAG: everything you own in one bag, with a handle. Press BAG during a match, tap something and you use it. The shop got its own front, and is one tap away
 - The aiming arrow shows your throw on a fresh lane now, so the worn oil is yours to read. HINT, under DISPLAY, makes the arrow count it. The game offers it once, after two balls that the oil sent somewhere else
 - The oil moves now. Your ball pushes it aside, so if you keep throwing from right to left it piles up on the left, in blue, and the ball slides there. Throw from the other side to push it back

@@ -71,7 +71,7 @@ const D = {
 'SEE WHO WINS': 'WIE STAAT ER BOVENAAN',
 'The shop': 'De winkel',
 '22 balls, 10 trails, hats for the pins and cards to go. You pay in empty cans, like Santa.': '22 ballen, 10 sporen, hoedjes voor de pins en kaarten voor onderweg. Je betaalt met lege blikjes, net als de Kerstman.',
-'22 balls, 10 trails, hats for the pins and cards to go. You pay in empty cans. Classy.': '22 ballen, 10 sporen, hoedjes voor de pins en kaarten voor onderweg. Je betaalt met lege blikjes. Chic.',
+'22 balls, 10 trails, hats for the pins and cards to go. You pay in empty cans and you get a receipt. Classy.': '22 ballen, 10 sporen, hoedjes voor de pins en kaarten voor onderweg. Je betaalt met lege blikjes en je krijgt een bonnetje. Chic.',
 'GO SHOPPING': 'GA WINKELEN',
 'Your bag': 'Je tas',
 'Everything you own is in here. Tap it, use it, also halfway a match. With 2 players you each get a bag. No sharing.': 'Alles wat van jou is zit hierin. Tik erop en je gebruikt het, ook halverwege een potje. Met 2 spelers krijgt ieder een eigen tas. Delen mag niet.',
