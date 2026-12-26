@@ -39,13 +39,14 @@ async function measure(o) {
     if (S.bad.some(([l, p]) => o.lv >= l && SAME_[o.pic] >= p)) { run.state = 'SKIPPED'; return run; }
     G.still(true); await rest(S.last_ === 'heavy' ? 5000 : o.lv > 1 ? 1500 : 800); G.still(false); S.last_ = '';
     kept('gf-speed-try', JSON.stringify([o.lv, SAME_[o.pic], o.text]));
-    if (G.now().lv !== o.lv) { const fine = await G.setRays(o.lv); if (S.dead) throw S.dead; if (!fine) { run.state = 'NOT HERE'; S.bad.push([Math.max(1, o.lv), 0]); return run; } }
+    if (G.now().lv !== o.lv) { const fine = await Promise.race([G.setRays(o.lv), new Promise((_, no) => { const i = setInterval(() => { if (S.dead) no(S.dead); if (S.dead || speed !== S || S.part) clearInterval(i); }, 200); })]); if (S.dead) throw S.dead; if (!fine) { run.state = 'NOT HERE'; S.bad.push([Math.max(1, o.lv), 0]); return run; } }
     G.setPic(o.pic);
     for (let i = 0; i < 3; i++) { S.dirty = false; run.parts.forEach(p => { p.dt = []; p.js = []; p.gpu = []; p.gaps = []; }); run.down = await G.throw(o, { till, for: hold_ }, n => { if (n < 0) { S.last = performance.now(); S.near = []; S.nearT = 0; S.guard = false; S.part = null; } else { S.part = run.parts[n]; S.guard = true; } }); S.part = null; S.guard = false; if (!S.dirty) break; }
     const all = run.parts.flatMap(p => p.dt); run.res = G.now().size; run.avg = all.length * 1000 / sum(all); run.low = lowOf(all); run.hitch = Math.max(...all); run.at = run.parts.findIndex(p => p.dt.includes(run.hitch));
     run.state = grade(S, run);
   } catch (e) { S.part = null; S.guard = false; if (e !== 'heavy') { run.state = e === 'stop' ? 'STOPPED' : e === 'time' ? 'NO TIME' : e === 'lost' ? 'PICTURE LOST' : 'ERROR'; if (typeof e !== 'string') S.oops = String(e && e.message || e).slice(0, 120); throw e; } const all = run.parts.flatMap(p => p.dt); run.avg = all.length * 1000 / sum(all); run.low = lowOf(all); run.hitch = Math.max(...all); run.state = 'HEAVY'; }
   finally { kept('gf-speed-try', ''); if (run.avg) S.took.push(performance.now() - began); }
+  S.keep();
   if (run.state === 'HEAVY') { if (!o.busy) S.bad.push([o.lv, SAME_[o.pic]]); S.last_ = 'heavy'; }
   return run;
 }
@@ -93,7 +94,7 @@ export function open(door) {                                         // the scre
   const no = { dare: 'Leave the dare first, then start the speed test.', throw: 'Finish this throw first, then start the speed test.' }[G.now().busy], e = document.createElement('div'); e.id = 'srep'; document.body.append(e);
   e.innerHTML = `<div class="in"><h3>SPEED TEST</h3><p class="big">${no || 'The game plays the same throw with different settings and measures how fast it goes. At the end you get advice. You can stop at any time.'}</p>${no ? '' : `<p class="big">Your ${device} may get warm during this test. That's normal. Just give it a little break before you run it again.</p><p class="big">Nothing counts, and your match and settings come back afterwards. Leave the game open and don't touch it.</p>`}<div class="bt"></div></div>`;
   const b = (t, f, stay, say) => { const q = document.createElement('button'), box = document.createElement('div'); q.textContent = t; q.onclick = () => { if (!stay) e.remove(); f(q); }; box.append(q); if (say) { const p = document.createElement('span'); p.textContent = say; box.className = 'w'; box.append(p); } e.querySelector('.bt').append(box); return box; };
-  const time = k => minutes(PLAN[k] * EACH), go = (k, lane) => speedRun(k, lane).catch(x => console.error(x));
+  const time = k => minutes(PLAN[k] * EACH), go = (k, lane) => speedRun(k, lane).catch(x => { console.error(x); speedShow(`<h3>SPEED TEST</h3><p class="big">The test could not start: ${plain(x?.message || x)}</p>`, `GUTTER FUNK SPEED TEST\nCould not start: ${x?.stack || x}`); });
   if (!no) {
     b('SHORT', () => go('SHORT'), false, `${time('SHORT')}. The heaviest lane, up to where it gets too much`);
     b('ONE LANE', () => { const p = e.querySelector('.bt'); p.textContent = ''; for (const l of G.lanes) b(LANE_NAME(l), () => go('ONE LANE', l)); b('BACK', () => {}); }, true, `${time('ONE LANE')}. You pick the lane`);
@@ -107,27 +108,31 @@ async function speedRun(kind, lane) {
   if (broke) { S.bad.push([broke[0], broke[1]]); S.broke = broke[2]; }
   S.fail = why => { S.dead = why === 'heavy' ? null : why; S.cond = null; S.part = null; S.no?.(why); S.no = null; };
   const total = PLAN[kind], bar = document.createElement('div'); bar.id = 'sbar'; bar.innerHTML = '<div><span></span><button>STOP</button></div>'; bar.querySelector('button').onclick = () => { S.fail('stop'); bar.querySelector('span').textContent = 'STOPPING'; };
-  let doing = '', since = 0; const show = () => { if (S.dead || !doing) return; const each = S.took.length ? mean(S.took) : EACH * 1000, left = Math.max(0, each - (performance.now() - since)) + Math.max(0, total - S.n) * each, t = Math.ceil(left / 5000) * 5; bar.querySelector('span').textContent = `${doing}, ${t < 60 ? t + ' s' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')} left`; }, clock = setInterval(show, 1000);
+  let doing = '', since = 0; const show = () => { if (S.dead || !doing) return; const each = S.took.length ? mean(S.took) : EACH * 1000, left = Math.max(0, each - (performance.now() - since)) + Math.max(0, total - S.n) * each, t = Math.ceil(left / 5000) * 5; bar.querySelector('span').textContent = `${doing}, ${t < 60 ? t + ' s' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')} left`; }, clock = setInterval(() => { show(); if (!document.hidden && !S.dead && ++seen * 1000 > S.limit * 2) S.fail('time'); }, 1000); let seen = 0;
+  // after every throw the report so far is kept, in case the page disappears
+  S.keep = () => { const e = S.end, b = S.best; S.end = 'gone'; S.best ||= advise(S.rows); try { kept('gf-speed-last', JSON.stringify([speedHtml(S), speedText(S)])); } catch { /* the test itself goes on */ } S.end = e; S.best = b; };
   S.now = o => { S.n++; since = performance.now(); doing = `${o.text}${o.busy ? ', BUSY' : ''}, ${S.n} of ${total}`; show(); };
   const keys_ = e => { e.stopImmediatePropagation(); if (e.code === 'Escape') bar.querySelector('button').click(); }, lost = () => S.fail('lost'), KEYS = ['keydown', 'keyup'];
   KEYS.forEach(k => window.addEventListener(k, keys_, true)); G.canvas.addEventListener('webglcontextlost', lost);
   const lock = await navigator.wakeLock?.request('screen').catch(() => null);
   G.still(true); { const t = []; await new Promise(f => { const g = n => { t.push(n); t.length > 45 ? f() : requestAnimationFrame(g); }; requestAnimationFrame(g); }); const d = t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b)[22]; let k = 1; while (G.LITE && k * d < 10.2) k++; S.hz = Math.round(1000 / d); S.cap = 1000 / d / k; S.half = k > 1; } G.still(false);
-  const back = G.putAside(); speed = S; G.watch = watch; document.body.append(bar); document.body.classList.add('speeding'); G.resume();
+  const done = () => { gpuQ.length = 0; speed = null; G.watch = null; document.body.classList.remove('speeding'); bar.remove(); clearInterval(clock); KEYS.forEach(k => window.removeEventListener(k, keys_, true)); G.canvas.removeEventListener('webglcontextlost', lost); lock?.release?.(); };
+  let back; try { back = G.putAside(); } catch (e) { done(); throw e; } speed = S; kept('gf-speed-open', '1'); G.watch = watch; document.body.append(bar); document.body.classList.add('speeding'); G.resume();
   let end = ''; try { await { SHORT: shortRun, 'ONE LANE': laneRun, FULL: fullRun }[kind](S); } catch (e) { end = typeof e === 'string' ? e : 'error'; if (typeof e !== 'string') { S.oops ||= String(e.message); console.error(e); } }
   S.end = end; S.part = null; S.guard = false; S.cond = null; G.still(false);
   if (end === 'lost') for (let i = 0; i < 80 && (G.renderer.getContext().isContextLost() || G.now().loading); i++) await new Promise(f => setTimeout(f, 100));
-  while (G.now().loading) await new Promise(f => setTimeout(f, 100));
-  gpuQ.length = 0; S.best ||= advise(S.rows); const text = speedText(S), html = speedHtml(S);
-  try { await back(end === 'lost' ? 0 : old); } finally { gpuQ.length = 0; speed = null; G.watch = null; document.body.classList.remove('speeding'); bar.remove(); clearInterval(clock); KEYS.forEach(k => window.removeEventListener(k, keys_, true)); G.canvas.removeEventListener('webglcontextlost', lost); lock?.release?.(); }
-  G.pause(); kept('gf-speed-try', ''); kept('gf-speed-last', JSON.stringify([html, text])); G.words(); speedShow(html, text, S.best && S.end !== 'lost' ? S.best : null);
+  for (let i = 0; i < 200 && G.now().loading; i++) await new Promise(f => setTimeout(f, 100));
+  gpuQ.length = 0; S.best ||= advise(S.rows);
+  try { await back(end === 'lost' ? 0 : old); } catch (e) { S.undone = String(e?.message || e); console.error(e); } finally { done(); }
+  let html, text; try { html = speedHtml(S); text = speedText(S); } catch (e) { console.error(e); html = `<h3>SPEED REPORT</h3><p class="big">The table could not be made: ${plain(e.message)}</p>`; text = `GUTTER FUNK SPEED REPORT\nThe table could not be made: ${e.stack}`; }      // whatever happened: always a report
+  kept('gf-speed-try', ''); kept('gf-speed-open', ''); kept('gf-speed-last', JSON.stringify([html, text])); try { G.pause(); G.words(); } catch (e) { console.error(e); } speedShow(html, text, S.best && S.end !== 'lost' ? S.best : null);
 }
-const f0 = n => n ? Math.round(n) : '-', fpsOf = p => p.dt.length > 2 ? p.dt.length * 1000 / sum(p.dt) : 0;
+const plain = t => String(t).replace(/[<&]/g, ''), f0 = n => n ? Math.round(n) : '-', fpsOf = p => p.dt.length > 2 ? p.dt.length * 1000 / sum(p.dt) : 0;
 let who = '?'; navigator.userAgentData?.getHighEntropyValues?.(['model', 'platformVersion', 'fullVersionList']).then(u => { who = [u.model, u.platform + ' ' + u.platformVersion, (u.fullVersionList || []).filter(b => !/not/i.test(b.brand)).map(b => b.brand + ' ' + b.version.split('.')[0]).pop()].filter(Boolean).join(', '); }).catch(() => {});
 function speedFacts(S) {
   const gl = G.renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info');
   return [`${S.kind} | ${new Date().toLocaleString('en-GB').slice(0, 17)} | ${Math.round(S.used / 1000)} s | ${who !== '?' ? who : navigator.userAgent.slice(0, 120)}`, `Chip: ${x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'} | screen ${innerWidth}x${innerHeight} x${+devicePixelRatio.toFixed(2)}`, `The browser draws ${S.hz} times a second with the 3D standing still${G.LITE ? '. The game itself also keeps phones and tablets at about 60, to save heat' : ''}`, `Christmas ${G.now().xmas ? 'ON' : 'OFF'} | hint ${S.hint ? 'ON' : 'OFF'} | your QUALITY ${S.pic}${S.pic === 'AUTO' ? ' (kept still during the test)' : ''} | uniforms ${G.renderer.capabilities.maxFragmentUniforms}, textures ${G.renderer.capabilities.maxTextures}`,
-    ...S.broke ? [`An earlier speed test broke off at: ${S.broke}. That and heavier was skipped`] : [], ...S.end ? [`Ended early: ${{ stop: 'STOP was pressed', time: 'time was up', lost: 'the 3D picture was lost', error: 'error: ' + S.oops }[S.end]}`] : []];
+    ...S.broke ? [`An earlier speed test broke off at: ${S.broke}. That and heavier was skipped`] : [], ...S.end ? [`Ended early: ${{ stop: 'STOP was pressed', time: 'time was up', lost: 'the 3D picture was lost', error: 'error: ' + S.oops, gone: 'the page was closed or loaded again' }[S.end]}`] : [], ...S.undone ? [`Your match could not be put back completely: ${S.undone}`] : []];
 }
 const verdict = S => S.best ? `${S.best.state === 'GOOD' ? 'Our advice' : 'Nothing stayed smooth all the time. Our advice is the smoothest'}: QUALITY ${S.best.pic}, RAYS ${G.RAYS[S.best.lv]}` : 'No setting was measured to the end';
 const stuck = S => !S.half && S.hz > 66 && S.rows.some(r => r.avg > 58.5 && r.avg < 61.5) && !S.rows.some(r => r.avg >= 61.5);      // exactly 60 on a faster screen
