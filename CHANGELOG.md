@@ -18,6 +18,7 @@
 - The website also hides more things that should not be there. Some need a keyboard, some need patience
 
 **Better**
+- On phones, the cards with your speed, READY and your cans sit right under the buttons now
 - The steps of a throw are numbered above the bars, and the one you are doing lights up. The right mouse button now curves the ball
 - Everything explains itself: point at a card or at something on the lane (tap it on a phone) to read what it does. On a phone you tap a card to use it, and hold it to read it. An active power-up or power-down stays on screen
 - Saving your score and telling a friend are now two clearly different buttons
