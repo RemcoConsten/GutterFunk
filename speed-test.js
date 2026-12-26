@@ -54,10 +54,14 @@ const SAME_ = { LOW: 1, MEDIUM: 2, AUTO: 3, HIGH: 3 };
 const okay = r => r.state === 'GOOD' || r.state === 'SO-SO', least = l => l.filter(r => r.avg && r.state !== 'SKIPPED').sort((a, b) => a.avg - b.avg)[0];
 const HARD = 'ROOF';                                                 // usually the heaviest lane
 // how many throws and how long, before it starts
-const PLAN = { SHORT: 6, 'ONE LANE': 5, FULL: 25 }, EACH = 15.5, minutes = s => s < 75 ? 'about a minute' : `about ${String(Math.round(s / 30) / 2).replace('.5', ' and a half').replace(/^0 and/, '')} minutes`;
+const PLAN = { SHORT: 6, 'ONE LANE': 5, FULL: 25 }, throws = k => PLAN[k] + (G.RAYS.length > 4 ? k === 'FULL' ? 3 : 1 : 0), EACH = 15.5, minutes = s => s < 75 ? 'about a minute' : `about ${String(Math.round(s / 30) / 2).replace('.5', ' and a half').replace(/^0 and/, '')} minutes`;
 // the advice: first the highest QUALITY that stays smooth, then the most RAYS that stay smooth with it. Smooth means: every throw with those two was. Nothing smooth? Then the one with the best slow moments
 const PICS = ['LOW', 'MEDIUM', 'AUTO', 'HIGH'];
-function advise(rows) {
+// ULTRA is only advised with room to spare, in every throw with it: the graphics chip is done in 10 ms, or, if the browser does not tell, 90 pictures per second
+const roomy = r => r.low >= 55 && (g => g.length ? Math.max(...g) <= 10 : r.avg >= 90)(r.parts.filter(p => p.gpu.length > 2).map(p => mean(p.gpu)).filter(t => t > 0.2));      // some drivers always say 0
+const tight = (rows, r) => r.lv > 3 && rows.some(q => q.lv > 3 && q.pic === r.pic && !q.busy && q.avg && !roomy(q));
+function advise(all) {
+  const rows = all.filter(r => !tight(all, r));
   const sets = new Map(); for (const r of rows) if (!r.busy && (r.state === 'HEAVY' || okay(r))) { const k = r.pic + r.lv; sets.has(k) ? sets.get(k).push(r) : sets.set(k, [r]); }
   const L = [...sets.values()].map(l => l.reduce((a, b) => (a.state === 'GOOD') === (b.state === 'GOOD') ? (b.low < a.low ? b : a) : a.state === 'GOOD' ? b : a)), good = L.filter(r => r.state === 'GOOD');
   return good.sort((x, y) => PICS.indexOf(y.pic) - PICS.indexOf(x.pic) || y.lv - x.lv)[0] || L.filter(okay).sort((x, y) => y.low - x.low)[0];
@@ -69,11 +73,11 @@ const label = r => `Q ${short(r.pic)}, R ${short(G.RAYS[r.lv])}`, again = async 
 async function shortRun(S) {
   const L = [], go = async (lv, pic) => { const r = await measure({ head: `${HARD}, FROM LIGHT TO HEAVY`, text: label({ lv, pic }), lane: HARD, pic, lv }); L.push(r); return r.state === 'GOOD'; };
   let pic = 'MEDIUM'; if (await go(0, 'MEDIUM')) { if (await go(0, 'HIGH')) pic = 'HIGH'; } else { pic = 'LOW'; if (!await go(0, 'LOW')) pic = ''; }
-  for (let lv = 1; pic && lv < 4; lv++) if (!await go(lv, pic)) break;
+  for (let lv = 1; pic && lv < G.RAYS.length; lv++) if (!await go(lv, pic)) break;
   await again(S, L);
 }
 async function laneRun(S) {
-  const L = [], p = G.now().pic; for (let l = 0; l < 4; l++) L.push(await measure({ head: `${LANE_NAME(S.lane)}, ALL RAYS, QUALITY ${p}`, text: 'RAYS ' + G.RAYS[l], lane: S.lane, pic: p, lv: l }));
+  const L = [], p = G.now().pic; for (let l = 0; l < G.RAYS.length; l++) L.push(await measure({ head: `${LANE_NAME(S.lane)}, ALL RAYS, QUALITY ${p}`, text: 'RAYS ' + G.RAYS[l], lane: S.lane, pic: p, lv: l }));
   await again(S, L);
 }
 async function fullRun(S) {
@@ -82,7 +86,7 @@ async function fullRun(S) {
   let lv = 2; const h = () => `EVERY LANE, RAYS ${G.RAYS[lv]}, QUALITY ${p}`;
   for (const lane of lanes) { let r = await measure({ head: h(), text: LANE_NAME(lane), lane, pic: p, lv }); if (lv === 2 && !B.length && !okay(r)) { lv = 1; r = await measure({ head: h(), text: LANE_NAME(lane), lane, pic: p, lv }); } B.push(r); }
   const a = least(A)?.lane || lanes[0], b = least(B)?.lane || a;
-  for (let l = 0; l < 4; l++) for (const q of ['LOW', 'MEDIUM', 'HIGH']) grid.push(await measure({ head: l ? `RAYS ON: SLOWEST LANE IS ${LANE_NAME(b)}` : `RAYS OFF: SLOWEST LANE IS ${LANE_NAME(a)}`, text: label({ lv: l, pic: q }), lane: l ? b : a, pic: q, lv: l }));
+  for (let l = 0; l < G.RAYS.length; l++) for (const q of ['LOW', 'MEDIUM', 'HIGH']) grid.push(await measure({ head: l ? `RAYS ON: SLOWEST LANE IS ${LANE_NAME(b)}` : `RAYS OFF: SLOWEST LANE IS ${LANE_NAME(a)}`, text: label({ lv: l, pic: q }), lane: l ? b : a, pic: q, lv: l }));
   const best = S.best = advise(grid); if (!best) return;
   for (const x of [{ lane: a, lv: 0, pic: best.pic }, ...best.lv ? [best] : []]) await measure({ head: 'BUSY: 18 THINGS ON THE LANE, FOG, FIREWORKS', text: label(x), lane: x.lane, pic: x.pic, lv: x.lv, busy: true });
   await again(S, grid);
@@ -94,7 +98,7 @@ export function open(door) {                                         // the scre
   const no = { dare: 'Leave the dare first, then start the speed test.', throw: 'Finish this throw first, then start the speed test.' }[G.now().busy], e = document.createElement('div'); e.id = 'srep'; document.body.append(e);
   e.innerHTML = `<div class="in"><h3>SPEED TEST</h3><p class="big">${no || 'The game plays the same throw with different settings and measures how fast it goes. At the end you get advice. You can stop at any time.'}</p>${no ? '' : `<p class="big">Your ${device} may get warm during this test. That's normal. Just give it a little break before you run it again.</p><p class="big">Nothing counts, and your match and settings come back afterwards. Leave the game open and don't touch it.</p>`}<div class="bt"></div></div>`;
   const b = (t, f, stay, say) => { const q = document.createElement('button'), box = document.createElement('div'); q.textContent = t; q.onclick = () => { if (!stay) e.remove(); f(q); }; box.append(q); if (say) { const p = document.createElement('span'); p.textContent = say; box.className = 'w'; box.append(p); } e.querySelector('.bt').append(box); return box; };
-  const time = k => minutes(PLAN[k] * EACH), go = (k, lane) => speedRun(k, lane).catch(x => { console.error(x); speedShow(`<h3>SPEED TEST</h3><p class="big">The test could not start: ${plain(x?.message || x)}</p>`, `GUTTER FUNK SPEED TEST\nCould not start: ${x?.stack || x}`); });
+  const time = k => minutes(throws(k) * EACH), go = (k, lane) => speedRun(k, lane).catch(x => { console.error(x); speedShow(`<h3>SPEED TEST</h3><p class="big">The test could not start: ${plain(x?.message || x)}</p>`, `GUTTER FUNK SPEED TEST\nCould not start: ${x?.stack || x}`); });
   if (!no) {
     b('SHORT', () => go('SHORT'), false, `${time('SHORT')}. The heaviest lane, up to where it gets too much`);
     b('ONE LANE', () => { const p = e.querySelector('.bt'); p.textContent = ''; for (const l of G.lanes) b(LANE_NAME(l), () => go('ONE LANE', l)); b('BACK', () => {}); }, true, `${time('ONE LANE')}. You pick the lane`);
@@ -104,10 +108,10 @@ export function open(door) {                                         // the scre
   b('BACK', () => {});
 }
 async function speedRun(kind, lane) {
-  const broke = (() => { try { return JSON.parse(localStorage.getItem('gf-speed-try')); } catch { return null; } })(), old = G.now().lv, S = { kind, lane, took: [], rows: [], bad: [], near: [], nearT: 0, used: 0, limit: PLAN[kind] * EACH * 2000, last: performance.now(), n: 0, cap: 60, pic: G.now().pic, hint: G.now().hint };
+  const broke = (() => { try { return JSON.parse(localStorage.getItem('gf-speed-try')); } catch { return null; } })(), old = G.now().lv, S = { kind, lane, took: [], rows: [], bad: [], near: [], nearT: 0, used: 0, limit: throws(kind) * EACH * 2000, last: performance.now(), n: 0, cap: 60, pic: G.now().pic, hint: G.now().hint };
   if (broke) { S.bad.push([broke[0], broke[1]]); S.broke = broke[2]; }
   S.fail = why => { S.dead = why === 'heavy' ? null : why; S.cond = null; S.part = null; S.no?.(why); S.no = null; };
-  const total = PLAN[kind], bar = document.createElement('div'); bar.id = 'sbar'; bar.innerHTML = '<div><span></span><button>STOP</button></div>'; bar.querySelector('button').onclick = () => { S.fail('stop'); bar.querySelector('span').textContent = 'STOPPING'; };
+  const total = throws(kind), bar = document.createElement('div'); bar.id = 'sbar'; bar.innerHTML = '<div><span></span><button>STOP</button></div>'; bar.querySelector('button').onclick = () => { S.fail('stop'); bar.querySelector('span').textContent = 'STOPPING'; };
   let doing = '', since = 0; const show = () => { if (S.dead || !doing) return; const each = S.took.length ? mean(S.took) : EACH * 1000, left = Math.max(0, each - (performance.now() - since)) + Math.max(0, total - S.n) * each, t = Math.ceil(left / 5000) * 5; bar.querySelector('span').textContent = `${doing}, ${t < 60 ? t + ' s' : Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')} left`; }, clock = setInterval(() => { show(); if (!document.hidden && !S.dead && ++seen * 1000 > S.limit * 2) S.fail('time'); }, 1000); let seen = 0;
   // after every throw the report so far is kept, in case the page disappears
   S.keep = () => { const e = S.end, b = S.best; S.end = 'gone'; S.best ||= advise(S.rows); try { kept('gf-speed-last', JSON.stringify([speedHtml(S), speedText(S)])); } catch { /* the test itself goes on */ } S.end = e; S.best = b; };
@@ -134,7 +138,7 @@ function speedFacts(S) {
   return [`${S.kind} | ${new Date().toLocaleString('en-GB').slice(0, 17)} | ${Math.round(S.used / 1000)} s | ${who !== '?' ? who : navigator.userAgent.slice(0, 120)}`, `Chip: ${x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'} | screen ${innerWidth}x${innerHeight} x${+devicePixelRatio.toFixed(2)}`, `The browser draws ${S.hz} times a second with the 3D standing still${G.LITE ? '. The game itself also keeps phones and tablets at about 60, to save heat' : ''}`, `Christmas ${G.now().xmas ? 'ON' : 'OFF'} | hint ${S.hint ? 'ON' : 'OFF'} | your QUALITY ${S.pic}${S.pic === 'AUTO' ? ' (kept still during the test)' : ''} | uniforms ${G.renderer.capabilities.maxFragmentUniforms}, textures ${G.renderer.capabilities.maxTextures}`,
     ...S.broke ? [`An earlier speed test broke off at: ${S.broke}. That and heavier was skipped`] : [], ...S.end ? [`Ended early: ${{ stop: 'STOP was pressed', time: 'time was up', lost: 'the 3D picture was lost', error: 'error: ' + S.oops, gone: 'the page was closed or loaded again' }[S.end]}`] : [], ...S.undone ? [`Your match could not be put back completely: ${S.undone}`] : []];
 }
-const verdict = S => S.best ? `${S.best.state === 'GOOD' ? 'Our advice' : 'Nothing stayed smooth all the time. Our advice is the smoothest'}: QUALITY ${S.best.pic}, RAYS ${G.RAYS[S.best.lv]}` : 'No setting was measured to the end';
+const verdict = S => S.best ? `${S.best.state === 'GOOD' ? 'Our advice' : 'Nothing stayed smooth all the time. Our advice is the smoothest'}: QUALITY ${S.best.pic}, RAYS ${G.RAYS[S.best.lv]}${S.rows.some(r => r.lv > 3 && r.state === 'GOOD' && tight(S.rows, r)) ? '. ULTRA ran well too, but we did not see enough room to spare to advise it' : ''}` : 'No setting was measured to the end';
 const stuck = S => !S.half && S.hz > 66 && S.rows.some(r => r.avg > 58.5 && r.avg < 61.5) && !S.rows.some(r => r.avg >= 61.5);      // exactly 60 on a faster screen
 const starred = (S, n) => n >= S.cap * 0.97 || stuck(S) && n > 58.5, cap_ = (S, n) => n ? Math.round(n) + (starred(S, n) ? '*' : '') : '-';
 const gapsOf = r => r.parts.flatMap((p, i) => p.gaps.map(g => [r, i, ...g])).sort((a, b) => b[2] - a[2]), gapText = ([, i, dt, at, js, draw, first, mem]) => `${PARTS[i][0]} +${at.toFixed(1)}s ${Math.round(dt)} ms (js ${Math.round(js)}, draw ${Math.round(draw)}${first ? `, new shaders ${first}` : ''}${Math.abs(mem) > 3 ? `, memory ${mem > 0 ? '+' : ''}${Math.round(mem)} MB` : ''})`;

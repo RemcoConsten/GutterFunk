@@ -369,8 +369,9 @@ const ramp = new T.DataTexture(new Uint8Array([0, 0, 0, 0, 74, 150, 214, 255]), 
 ramp.minFilter = ramp.magFilter = T.NearestFilter;
 ramp.needsUpdate = true;
 const toons = [];
-let rtOn = false, rayLv = 0;                                 // RAYS: OFF, LOW (only the floor is traced), MEDIUM (floor at half size, the rest with one bounce), HIGH (everything)
-const RAYS = ['OFF', 'LOW', 'MEDIUM', 'HIGH'], setRays = l => { rayLv = l; rtOn = l > 0; };
+let rtOn = false, rayLv = 0;                                 // RAYS: OFF, LOW (only the floor is traced), MEDIUM (floor at half size, the rest with one bounce), HIGH (everything), ULTRA (HIGH, and the floor mirrors the real scene. Computers only)
+const COMPUTER = !LITE && !/Android|iPhone|iPad/.test(navigator.userAgent) && !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);      // an iPad says it is a Mac
+const RAYS = ['OFF', 'LOW', 'MEDIUM', 'HIGH', ...COMPUTER ? ['ULTRA'] : []], setRays = l => { rayLv = l; rtOn = l > 0; };
 const uX = { value: 0 }, uHue = { value: 0 }, time = { value: 0 }, pulse = { value: 0 }, sunView = { value: new T.Vector3() }, dotPx = { value: 7 };
 /* one material factory: cel by default, physically based (phys: roughness, metalness, clearcoat, anisotropy...) when asked.
    Both share the patch: halftone shade (cel only), subsurface scattering, rim, ground occlusion, traced light when RAYS is on */
@@ -1515,6 +1516,8 @@ vec3 rtNeon(vec3 p,vec3 n,int self){
   }
   return c;
 }`;
+// ULTRA: a tree in three layers
+const TREE_RAYS = 'cone(ro,rd,b+vec3(0.,h*.2,0.),vec3(0.,h*.36,0.),h*.29,h*.06,i,H);cone(ro,rd,b+vec3(0.,h*.43,0.),vec3(0.,h*.31,0.),h*.22,h*.04,i,H);cone(ro,rd,b+vec3(0.,h*.65,0.),vec3(0.,h*.31,0.),h*.15,.01,i,H);';
 const RT_TRACE = () => `
 uniform vec3 mSky,mGround,mSun,mFog;
 uniform sampler2D tLane,tApp,tFloor,tMask,tPit,tBall,tAtlas;
@@ -1561,7 +1564,7 @@ Hit hitScene(vec3 ro,vec3 rd,int self){
   }
   if(uX>.5)for(int i=0;i<NT;i++){
     vec4 B=tB(i);float h=B.w;vec3 b=B.xyz,o=b+vec3(0.,h*.5,0.)-ro;float tc=dot(o,rd);if(dot(o,o)-tc*tc>h*h*.35)continue;
-    float t0=H.t;cone(ro,rd,b+vec3(0.,h*.3,0.),vec3(0.,h*.68,0.),h*.24,.02,i,H);if(H.t<t0)H.m=103;
+    float t0=H.t;${rayLv < 4 ? 'cone(ro,rd,b+vec3(0.,h*.3,0.),vec3(0.,h*.68,0.),h*.24,.02,i,H);' : TREE_RAYS}if(H.t<t0)H.m=103;
   }
   vec3 d=rd+vec3(1e-6),m=1./d;
   for(int i=0;i<NF;i++){
@@ -1623,7 +1626,7 @@ vec3 trace(vec3 ro,vec3 rd,int self,float dist){
   vec3 col=vec3(0.),thr=vec3(1.);
   // pixel footprint, widened by curved mirrors so distant detail picks a blurrier mip instead of sparkling
   float fp=dist*px,spread=px+(self<0?0.:2.*fp/(self==100?.109:.05));
-  for(int b=0;b<${rayLv < 3 ? 1 : 2};b++){
+  for(int b=0;b<${[1, 1, 1, 2, 3][rayLv]};b++){
     Hit H=hitScene(ro,rd,self);
     if(H.t>900.){col+=thr*skyCol(rd);break;}
     vec3 p=ro+rd*H.t,em;dist+=H.t;fp+=spread*H.t;
@@ -1634,7 +1637,7 @@ vec3 trace(vec3 ro,vec3 rd,int self,float dist){
     if(p.z<-15.5&&abs(p.x)<1.){vec3 l=vec3(0.,1.15,-17.75)-p;float r=length(l);li+=${hdr(0xfff0d8, 1.9 / Math.PI)}*cel(dot(H.n,l/r))*pow(max(r,.1),-1.6)*smoothstep(4.,2.,r);
       l=vec3(0.,.7,-18.2)-p;r=length(l);li+=rFlash*cel(dot(H.n,l/r))*pow(max(r,.1),-1.6);}
     li+=rtNeon(p,H.n,id);
-    float F=b==${rayLv < 3 ? 0 : 1}?0.:H.m==100?.14+.6*pow(1.-max(dot(-rd,H.n),0.),4.):H.m==101?.07+.4*pow(1.-max(dot(-rd,H.n),0.),4.):H.m<2?.12+.48*pow(1.+min(rd.y,0.),2.6):0.;
+    float F=b==${[0, 0, 0, 1, 2][rayLv]}?0.:H.m==100?.14+.6*pow(1.-max(dot(-rd,H.n),0.),4.):H.m==101?.07+.4*pow(1.-max(dot(-rd,H.n),0.),4.):H.m<2?.12+.48*pow(1.+min(rd.y,0.),2.6):0.;
     vec3 c=mix(al*li*rtAO(p,H.n,id)+em,mFog,smoothstep(13.,62.,dist)*step(em.r+em.g+em.b,2.));
     col+=thr*c*(1.-F);thr*=F;
     if(F<=0.)break;
@@ -1669,7 +1672,7 @@ const rayFloorCode = () => 'uniform float time,dotPx,uX;' + SKY.replace('uniform
 rayFloor.rotation.copy(mirror.rotation); rayFloor.position.copy(mirror.position);
 rayFloor.renderOrder = -1; rayFloor.visible = false; scene.add(rayFloor);
 // LOW and MEDIUM trace the floor on its own, in a smaller picture. The lane, its shine and everything on it stay full size
-const RAY_SIZE = [0, 1 / 3, 1 / 2, 1], raySmall = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }), rayPx = { value: 0 }, rayDot = { value: 0 }, rayRes = { value: new T.Vector2() };
+const RAY_SIZE = [0, 1 / 3, 1 / 2, 1, 1], raySmall = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }), rayPx = { value: 0 }, rayDot = { value: 0 }, rayRes = { value: new T.Vector2() };
 Object.assign(rayFloor.material.uniforms, { tRay: { value: raySmall.texture }, rayRes });
 const rayPlane = new T.Mesh(mirror.geometry, new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...rt, px: rayPx, dotPx: rayDot }, vertexShader: rayFloor.material.vertexShader, fragmentShader: 'void main(){}' })), rayScene = new T.Scene();
 rayPlane.rotation.copy(mirror.rotation); rayPlane.position.copy(mirror.position); rayPlane.scale.set(1.03, 1.03, 1); rayScene.add(rayPlane);      // a bit wider, so that the edges have something to blend with
@@ -1678,6 +1681,11 @@ const rayPlaneCode = () => 'uniform float time,dotPx,uX;varying vec3 w;' + SKY.r
   gl_FragColor=vec4(trace(w+vec3(0.,.001,0.),normalize(reflect(-V,vec3(0.,1.,0.))+vec3(ripple*2.,0.,0.)),-1,distance(w,cameraPosition)),1.);}`;
 const rayGlass = () => 'uniform float uX;uniform sampler2D tRay;uniform vec2 rayRes;' + POLISH('c=texture2D(tRay,gl_FragCoord.xy/rayRes).rgb;', true);
 function drawRayFloor() { rayPx.value = rt.px.value / RAY_SIZE[rayLv]; rayDot.value = dotPx.value * RAY_SIZE[rayLv]; renderer.setRenderTarget(raySmall); renderer.render(rayScene, cam); renderer.setRenderTarget(null); }
+
+// ULTRA: the floor is a full-size mirror of everything that is really there, instead of the simple shapes that the rays know. The ball and the pins stay traced, also in the mirror
+const mirrorPlain = mirror.material.fragmentShader, mirrorUltra = 'uniform float uX;uniform sampler2D tDiffuse;varying vec4 u;' + POLISH(`vec2 p=u.xy/u.w;p.x+=ripple;
+      float dj=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5;for(int i=0;i<7;i++)c+=min(texture2D(tDiffuse,p+vec2(0.,(float(i)-3.+dj)*.0005)).rgb,vec3(2.));c/=7.;`, true);
+function pickMirror() { const f = rayLv > 3 ? mirrorUltra : mirrorPlain; if (mirror.material.fragmentShader !== f) { mirror.material.fragmentShader = f; mirror.material.needsUpdate = true; } }
 
 const sweepI = solids.findIndex(b => b.m === sweepMesh), rtUp = new T.Vector3();
 const RCOL = { snowman: 0xf6faff, aircon: 0xe9e6da, cart: 0xc8cfdc, rover: 0xf2f4fa, chair: 0xd84a30, table: 0x12b8d5, ladder: 0xffb52e, sofa: 0x7a2bff, fridge: 0x7fe0d8, tub: 0xf4f6ff, slab: 0x07060c, toilet: 0xffffff, arcade: 0x5a1fd0, piano: 0x231318, cactus: 0x2f9a48, cake: 0xffb3dc, cone: 0xff5a10, duck: 0xffd21a, gate: 0xffe600, melon: 0x3aa838, beach: 0xff8a8a, spinner: 0xff1f8f, brick: 0xc2452e, beam: 0xffe600, drum: 0x2f86d8, carton: 0xc89458, domino: 0xfaf6ea, tyre: 0x1c1a22, bottle: 0x2fae5a, marble: 0x3fb8ff, roomba: 0x2a2838, peel: 0xffe11a, bouncer: 0xff1f8f, ramp: 0xffc21a, tramp: 0x2f86ff, hoop: 0xff7a00 };
@@ -1891,7 +1899,7 @@ async function rebuild(btn, change) {
 }
 // RAYS are for every device whose graphics chip can build these shaders. That is asked after building them, not guessed from its limits
 let rayFail = false;
-const rayBuilt = () => { const gl = renderer.getContext(); return [...toons, rayFloor.material, ...rayLv < 3 ? [rayPlane.material] : []].every(m => { const p = renderer.properties.get(m).currentProgram; return !p || gl.getProgramParameter(p.program, gl.LINK_STATUS); }); };
+const rayBuilt = () => { const gl = renderer.getContext(); return [...toons, rayLv > 3 ? mirror.material : rayFloor.material, ...rayLv < 3 ? [rayPlane.material] : []].every(m => { const p = renderer.properties.get(m).currentProgram; return !p || gl.getProgramParameter(p.program, gl.LINK_STATUS); }); };
 renderer.debug.onShaderError = (gl, program, vs, fs) => {
   console.error('Shader error:', gl.getProgramInfoLog(program), gl.getShaderInfoLog(vs), gl.getShaderInfoLog(fs));
   if (!rtOn || rayFail) return;
@@ -1918,8 +1926,8 @@ async function fitRays() {
 async function fitShaders() {
   if (rayFail && rtOn) return; rayFail = false;
   applyMood();
-  sun.castShadow = true; rtCasters(); mirror.visible = !rtOn; rayFloor.visible = rtOn;
-  if (rtOn) { rayFloor.material.fragmentShader = rayLv < 3 ? rayGlass() : rayFloorCode(); rayFloor.material.needsUpdate = true; }
+  sun.castShadow = true; rtCasters(); mirror.visible = !rtOn || rayLv > 3; rayFloor.visible = rtOn && rayLv < 4; pickMirror();
+  if (rtOn) { rayFloor.material.fragmentShader = rayLv > 3 ? 'void main(){}' : rayLv < 3 ? rayGlass() : rayFloorCode(); rayFloor.material.needsUpdate = true; }
   if (rtOn && rayLv < 3) { rayPlane.material.fragmentShader = rayPlaneCode(); rayPlane.material.needsUpdate = true; }
   toons.forEach(m => { m.needsUpdate = true; });
   quality = picQ(); resize();
@@ -1929,8 +1937,9 @@ async function fitShaders() {
   if (rtOn && !rayBuilt()) rayFail = true;
   if (!rayFail) bakeLight(1);
 }
+const rayNote = l => { $('ray').nextElementSibling.textContent = l > 3 ? 'Experimental, for strong graphics cards. Not sure? Run the SPEED TEST' : 'Real reflections. Your graphics card will notice'; };
 function labels() {
-  $('ray').textContent = 'RAYS: ' + RAYS[rayLv]; $('ray').className = rtOn ? 'on' : '';
+  $('ray').textContent = 'RAYS: ' + RAYS[rayLv]; $('ray').className = rtOn ? 'on' : ''; rayNote(rayLv);
   $('xm').textContent = 'CHRISTMAS: ' + (xmas ? 'ON' : 'OFF'); $('xm').className = xmas ? 'on' : '';
 }
 $('xm').onclick = () => {
@@ -1943,7 +1952,7 @@ $('xm').onclick = () => {
 };
 let rayWant = -1, rayWait = 0;                                 // three quick presses build the shaders once, not three times
 const rayApply = () => { if (compiling) { rayWait = setTimeout(rayApply, 200); return; } const l = rayWant; rayWant = -1; if (l === rayLv) labels(); else rebuild($('ray'), () => { setRays(l); rayChoice(l); }); };
-$('ray').onclick = () => { initAudio(); squeak(900); rayWant = ((rayWant < 0 ? rayLv : rayWant) + 1) % RAYS.length; $('ray').textContent = 'RAYS: ' + RAYS[rayWant]; $('ray').className = rayWant ? 'on' : ''; clearTimeout(rayWait); rayWait = setTimeout(rayApply, 700); };
+$('ray').onclick = () => { initAudio(); squeak(900); rayWant = ((rayWant < 0 ? rayLv : rayWant) + 1) % RAYS.length; $('ray').textContent = 'RAYS: ' + RAYS[rayWant]; $('ray').className = rayWant ? 'on' : ''; rayNote(rayWant); clearTimeout(rayWait); rayWait = setTimeout(rayApply, 700); };
 
 /* Ball on lane: Coulomb friction at the contact patch. b = {x,z,vx,vz,wx,wz}.
    The impulse is capped at the value that exactly cancels slip, K/(1+K)·m·u, which is the switch to pure roll.
@@ -3392,7 +3401,7 @@ const TOUR = [
   ['#hand', 'YOUR POWER-UPS', () => (touchy ? 'Tap a card to use it. Hold it a bit longer to read what it does, then nothing is used.' : 'Hover over a card to read what it does. Click it, then throw.') + ' Coloured ones help you, dark ones go to ' + (players[1 - pi]?.name || 'the other one') + '. You get new ones as you play. Yes, it is cheating. It is allowed.', () => $('hand').children.length],
   ['#job', 'A JOB', () => 'Do what the yellow note says in this frame and you get paid. No contract, no pension. Strange things on the lane? ' + (touchy ? 'Tap' : 'Point at') + ' them to see what they do.', () => !$('job').hidden && $('job').offsetWidth],
   ['#gear', 'YOUR BAG, AND THE SHOP', () => 'Everything you own is in your BAG: balls, insides, trails, hats for the pins. Tap it to use it, also halfway a match. Next to it is the SHOP. We pay you in empty cans. It is a real currency, do not google it. Fill your cart, then go to the CHECKOUT.'],
-  ['#disp', 'EXTRA BLING', () => 'Turn on RAYS: that is ray tracing, for proper shiny floors. LOW, MEDIUM or HIGH. Then put QUALITY on high. ' + (touchy ? 'Your phone may double as a hand warmer.' : 'Your computer may start to sound like a hairdryer.') + ' The game remembers it, and turns RAYS off by itself if it did not start well. Flip the FPS switch to see how fast it runs. Too slow? Put RAYS or QUALITY lower, or press SPEED TEST: it tries them all and tells you what fits. And HINT: then the arrow also counts the worn oil. Christmas mode is in here as well.'],
+  ['#disp', 'EXTRA BLING', () => 'Turn on RAYS: that is ray tracing, for proper shiny floors. LOW, MEDIUM or HIGH' + (COMPUTER ? ', and ULTRA for show-offs' : '') + '. Then put QUALITY on high. ' + (touchy ? 'Your phone may double as a hand warmer.' : 'Your computer may start to sound like a hairdryer.') + ' The game remembers it, and turns RAYS off by itself if it did not start well. Flip the FPS switch to see how fast it runs. Too slow? Put RAYS or QUALITY lower, or press SPEED TEST: it tries them all and tells you what fits. And HINT: then the arrow also counts the worn oil. Christmas mode is in here as well.'],
   ['#btns', 'THE OTHER BUTTONS', () => ($('full').hidden ? '' : 'FULL SCREEN: hides your work.\n') + 'SOUND: for when the boss walks by.\nTOUR: this, again. Hello.\nRESTART: that last throw never happened.\nLEAVE: we will tell the pins you said bye.']
 ];
 const steps = () => TOUR.filter(t => !t[3] || t[3]());
@@ -3956,7 +3965,7 @@ let quality = Math.min(devicePixelRatio, 2);
 function resize() {
   const W = Math.max(2, Math.round(innerWidth * quality)), H = Math.max(2, Math.round(innerHeight * quality));      // whole pixels: a fractional target shifts depth lookups by a row and inks stripes on the floor
   renderer.setPixelRatio(1); renderer.setSize(W, H, false); composer.setPixelRatio(1); composer.setSize(W, H);
-  const px = quality * 0.6; mirror.getRenderTarget().setSize(innerWidth * px | 0, innerHeight * px | 0);
+  const px = quality * (rayLv > 3 ? 1 : 0.6); mirror.getRenderTarget().setSize(innerWidth * px | 0, innerHeight * px | 0);
   dotPx.value = 5 * quality;
   if (rtOn && rayLv < 3) raySmall.setSize(Math.ceil(W * RAY_SIZE[rayLv]), Math.ceil(H * RAY_SIZE[rayLv])); rayRes.value.set(W, H);
   cam.aspect = inkMat.uniforms.aspect.value = innerWidth / innerHeight;
@@ -3966,7 +3975,7 @@ function resize() {
 let ease = LITE ? 1 : 0, beatN = 0, sizeDue = false, pace_ = [];
 const lowQ = () => Math.min(devicePixelRatio, touchy ? Math.max(1.3, devicePixelRatio * 0.5) : 0.85);
 const PICS = ['AUTO', 'HIGH', 'MEDIUM', 'LOW']; let pic = 'AUTO'; try { const q = localStorage.getItem('gf-pic'); if (PICS.includes(q)) pic = q; } catch { /* storage blocked */ }
-const picQ = () => Math.min(devicePixelRatio, rayLv > 2 ? 1.5 : 2, pic === 'MEDIUM' ? 1.4 : pic === 'LOW' ? (touchy ? 1.1 : 0.8) : LITE && pic === 'AUTO' ? 1.7 : 2);
+const picQ = () => Math.min(devicePixelRatio, rayLv === 3 ? 1.5 : 2, pic === 'MEDIUM' ? 1.4 : pic === 'LOW' ? (touchy ? 1.1 : 0.8) : LITE && pic === 'AUTO' ? 1.7 : 2);
 function setPic(p) { pic = p; try { localStorage.setItem('gf-pic', p); } catch { /* storage blocked */ } quality = picQ(); sizeDue = true; ease = LITE || pic === 'MEDIUM' || pic === 'LOW' ? 1 : 0; cinema.enabled = bloom.enabled = pic !== 'LOW'; pace_ = []; picText(); }
 const picText = () => { $('pic').textContent = 'QUALITY: ' + pic; };
 { const W = $('wipe_'), say = ['START OVER', 'WIPE EVERYTHING?', 'KEVIN WILL LAUGH. SURE?']; let n = 0, t = 0; W.onclick = () => { initAudio(); clearTimeout(t); if (++n < 3) { squeak(500 + n * 200); W.textContent = say[n]; t = setTimeout(() => { n = 0; W.textContent = say[0]; }, 4500); return; } n = 0; try { localStorage.removeItem('gf-save'); } catch { /* storage blocked */ } Object.assign(SV, { cans: 0, life: 0, rival: 0, stars: {}, quests: [], done: 0, own: ['STOCK'], skin: 'STOCK', trail: 'MIXED', skin2: 'STOCK', trail2: 'MIXED', ownT: ['MIXED'], fit: 'SURPRISE', ownF: ['SURPRISE'], core: 'STOCK', core2: 'STOCK', ownC: ['STOCK'], bag: [], best: 0 }); delete SV.lastQ; golden = false; keep(); paintBall(); dressPins(); newGame(); homeText(); trombone(); W.textContent = 'WHO ARE YOU AGAIN?'; t = setTimeout(() => { W.textContent = say[0]; }, 2500); }; }
@@ -4217,7 +4226,7 @@ $('go_').onclick = go; $('no_').onclick = () => { squeak(500); setupOff(); }; $(
 for (const i of ['p1', 'p2']) { $(i).addEventListener('focus', () => $(i).select()); $(i).addEventListener('keydown', e => { if (e.code === 'Enter') { e.preventDefault(); go(); } if (e.code === 'Escape') setupOff(); }); }
 $('how').onclick = () => { initAudio(); squeak(700); open_('how', 'HOW TO PLAY', b => {
   const say = (h, l) => `<section><h3>${h}</h3><dl>${l.map(([a, c]) => `<dt>${a}</dt><dd>${c}</dd>`).join('')}</dl></section>`, mouse = say('WITH A MOUSE', [['1. MOVE', 'Drag the ball left or right'], ['2. CURVE', 'Hold the right button and slide, or use the wheel'], ['3. AIM', 'Point at the lane'], ['4. THROW', 'Hold the left button for power, then let go']]), touch = say('ON A PHONE', [['1. MOVE', 'Drag the ball sideways'], ['2. CURVE', 'Set the CURVE bar'], ['3. THROW', 'Swipe up the lane, towards your target'], ['OR', 'Hold the bar above CURVE and let go']]);
-  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['HINT', 'A switch under DISPLAY. On: the arrow also counts the worn oil. Off: you read the lane yourself'], ['RAYS', 'Under DISPLAY. Real reflections. LOW: only in the floor. MEDIUM: also real shadows, and the ball and pins shine. HIGH: everything, and a lot of work for your device. The game remembers your choice. If it did not start well, it turns RAYS off by itself'], ['FPS', 'A switch under DISPLAY. On: a small number in the corner says how many pictures per second you get. 60 is smooth, under 30 is not'], ['SPEED TEST', 'Under DISPLAY. Plays the same throw with different settings and tells you which RAYS and QUALITY fit your device. SHORT and ONE LANE take a minute and a half, FULL about six. Nothing in it counts, and your match comes back'], ['PALE STREAK', 'Your ball rolled the oil away. It curves more there, and more every time. The arrow does not know that, unless you turn on HINT'], ['BLUE SHINE', 'That is where the oil went. The ball slides there. Throw from the other side to push it back'], ['BAG', 'What you own. Tap it to use it, also halfway a match. The shop is next to it'], ['LANE OIL', 'In your bag during a match, for 12 cans. A machine makes the lane like new, for both players. Once a game'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('\u25BA TAKE THE TOUR', tourMatch), wt = document.createElement('p'); wt.className = 'walkt'; wt.textContent = 'Starts a match and shows you everything, step by step. One minute.'; w.id = 'walk'; b.append(w, wt, d, back()); }); };
+  const d = document.createElement('div'); d.className = 'how'; d.innerHTML = (touchy ? touch + mouse : mouse + touch) + say('ON THE SCREEN', [['POWER-UPS', 'The cards bottom right. Press one, then throw'], ['YELLOW NOTE', 'A job for this frame. Do it and you get paid'], ['CANS', 'Your money. Strikes, spares, jobs and quests pay. Spend it in the shop'], ['HINT', 'A switch under DISPLAY. On: the arrow also counts the worn oil. Off: you read the lane yourself'], ['RAYS', 'Under DISPLAY. Real reflections. LOW: only in the floor. MEDIUM: also real shadows, and the ball and pins shine. HIGH: everything, and a lot of work for your device. ' + (COMPUTER ? 'ULTRA: the floor mirrors everything that is really there. Experimental, and only for strong graphics cards. ' : '') + 'The game remembers your choice. If it did not start well, it turns RAYS off by itself'], ['FPS', 'A switch under DISPLAY. On: a small number in the corner says how many pictures per second you get. 60 is smooth, under 30 is not'], ['SPEED TEST', 'Under DISPLAY. Plays the same throw with different settings and tells you which RAYS and QUALITY fit your device. SHORT and ONE LANE take up to two minutes, FULL up to seven. Nothing in it counts, and your match comes back'], ['PALE STREAK', 'Your ball rolled the oil away. It curves more there, and more every time. The arrow does not know that, unless you turn on HINT'], ['BLUE SHINE', 'That is where the oil went. The ball slides there. Throw from the other side to push it back'], ['BAG', 'What you own. Tap it to use it, also halfway a match. The shop is next to it'], ['LANE OIL', 'In your bag during a match, for 12 cans. A machine makes the lane like new, for both players. Once a game'], ['THINGS IN THE WAY', 'Yes. On purpose. Turn CHAOS off if you hate fun']]); const w = btn('\u25BA TAKE THE TOUR', tourMatch), wt = document.createElement('p'); wt.className = 'walkt'; wt.textContent = 'Starts a match and shows you everything, step by step. One minute.'; w.id = 'walk'; b.append(w, wt, d, back()); }); };
 document.querySelectorAll('#pick button').forEach(b => { b.onclick = () => setup(b.dataset.n); }); $('dice').onclick = () => { reroll(); if (ac) squeak(700); named = false; try { localStorage.removeItem('gf-name'); } catch { /* storage blocked */ } }; reroll(); try { const n = localStorage.getItem('gf-name'); if (n) { $('p1').value = n; named = true; } } catch { /* storage blocked */ }
 $('home').onclick = () => { pauseOff(); wipe(); setTimeout(() => { $('over').classList.remove('on'); $('title').className = 'hud'; document.body.classList.add('intro'); title = true; MODE = 'turf'; newGame(); if (!named) reroll(); homeText(); }, 330); };
 const homeText = () => { $('d_turf').textContent = `Beat 8 rivals, one by one.
