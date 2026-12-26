@@ -8,7 +8,7 @@ Runs in your browser, on a computer or a phone. Free, no account, no ads, one du
 <p align="center">
 <a href="https://remcoconsten.github.io/GutterFunk/"><img alt="play: in your browser" src="https://img.shields.io/badge/play-in%20your%20browser-ff1f8f?style=flat-square"></a>
 <a href="https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/RemcoConsten/GutterFunk/actions/workflows/test.yml/badge.svg?branch=main"></a>
-<a href="CHANGELOG.md"><img alt="version: 1.0.0-rc.2" src="https://img.shields.io/badge/version-1.0.0--rc.2-6a24e0?style=flat-square"></a>
+<a href="CHANGELOG.md"><img alt="version: 1.0.0-rc.4" src="https://img.shields.io/badge/version-1.0.0--rc.4-6a24e0?style=flat-square"></a>
 <a href="#every-way-to-play"><img alt="installable: works offline" src="https://img.shields.io/badge/installable-works%20offline-12b886?style=flat-square&logo=pwa&logoColor=white"></a>
 <br>
 <a href="standalone/GutterFunk.exe"><img alt="Windows: exe" src="https://img.shields.io/badge/Windows-exe-0078d4?style=flat-square"></a>
@@ -156,11 +156,14 @@ Progress is saved in your own browser.
 | **Off** | The normal picture. This is how the game starts |
 | **Low** | Real reflections in the floor only. Made for phones |
 | **Medium** | A sharper floor, real shadows, and a shine on the ball and pins |
-| **High** | Everything. For computers with a good graphics card |
+| **High** | Nearly everything. For computers with a good graphics card |
+| **Ultra** | Experimental. The floor mirrors everything that is really there, and reflections show up in reflections. For computers with a strong graphics card, not for phones |
 
 The game remembers your choice. If Rays did not start well, the game turns them off the next time you open it.
 
 We tried this on one phone, a Samsung Galaxy S25. Low ran at about 60 pictures per second there. Medium and High were too heavy on some lanes. Your phone may think differently, and that is what the speed test is for.
+
+Ultra is not fully tested yet, and nobody has measured how fast it runs. It is never on unless you pick it. On computers the speed test tries it too, the short one only if High ran smoothly. It only advises Ultra if your computer has clear room to spare.
 
 ### The speed test
 
@@ -168,9 +171,9 @@ Open **Display** and press **Speed test**. The game plays the same throw with di
 
 | Test | Takes about | What it does |
 |---|---|---|
-| **Short** | A minute and a half | The heaviest lane |
-| **One lane** | A minute and a half | You pick the lane |
-| **Full** | Six and a half minutes | Every lane and every setting |
+| **Short** | A minute and a half, on a computer up to two minutes | The heaviest lane |
+| **One lane** | A minute and a half, on a computer up to two minutes | You pick the lane |
+| **Full** | Six and a half minutes, on a computer up to seven | Every lane and every setting |
 
 At the end you get advice: first the highest *Quality* that stays smooth, then the most *Rays* that still fit. Press **Use these settings**, or **Keep mine**. You can stop at any time. Nothing in the test counts, your match comes back afterwards, and nothing is sent anywhere.
 
