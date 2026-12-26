@@ -1328,6 +1328,12 @@ world.narrowphase.createFrictionEquationsFromContact = function (contact, out) {
   for (let i = n; i < out.length; i++) { out[i].contact = contact; out[i].mu = this.currentContactMaterial.friction; }
   return made;
 };
+// a ball clearly outside a box cannot touch it: skip the long sum. Between a ball and the long boxes of the lane that was most of the work after the pins fell
+const sphereBox = world.narrowphase.sphereBox, turnBack = new C.Quaternion(), fromBox = new C.Vec3();
+world.narrowphase.sphereBox = function (si, sj, xi, xj, qi, qj, ...rest) {
+  xi.vsub(xj, fromBox); qj.conjugate(turnBack); turnBack.vmult(fromBox, fromBox); const h = sj.halfExtents, m = si.radius + 1e-4;
+  return Math.abs(fromBox.x) <= h.x + m && Math.abs(fromBox.y) <= h.y + m && Math.abs(fromBox.z) <= h.z + m && sphereBox.call(this, si, sj, xi, xj, qi, qj, ...rest);
+};
 const mBall = new C.Material('ball'), mPin = new C.Material('pin'), mLane = new C.Material('lane'), mPad = new C.Material('pad');
 const pair = (a, b, friction, restitution, contactEquationRelaxation = 4) => world.addContactMaterial(new C.ContactMaterial(a, b, { friction, restitution, contactEquationStiffness: 2e7, contactEquationRelaxation }));
 pair(mBall, mLane, 0, 0);          // ball/lane friction is solved analytically in laneFriction()
@@ -1858,9 +1864,9 @@ function bakeSome() {                                        // same capture as 
   if (n < 12) { if (n & 1) return; const hide = [mirror, rayFloor, arrow, head, ballMesh, ...trails].map(m => [m, m.visible]), auto = renderer.shadowMap.autoUpdate; hide.forEach(([m]) => { m.visible = false; }); renderer.shadowMap.autoUpdate = false; probeCam.updateMatrixWorld(); renderer.setRenderTarget(probe, n >> 1); renderer.render(scene, probeCam.children[n >> 1]); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = auto; hide.forEach(([m, v]) => { m.visible = v; }); return; }
   const old = scene.environment; scene.environment = pmrem.fromCubemap(probe.texture).texture; old.dispose(); bakeStep = -1;
 }
-function applyMood() {
+function applyMood(logo = true) {
   const m = mood();
-  uX.value = mirror.material.uniforms.uX.value = xmas ? 1 : 0; drawLogo();
+  uX.value = mirror.material.uniforms.uX.value = xmas ? 1 : 0; if (logo) drawLogo();
   dyes.forEach(([c, base, k]) => c.set(tint(base)).multiplyScalar(k));
   ground.material.color.set(xmas ? 0xe2ecff : 0x3b3550); showArrow();
   uHue.value = m.hue > 50 ? m.hue : (m.hue > 3.14 ? m.hue - 6.283 : m.hue) * 0.55; SUN_DIR.set(...m.dir).normalize(); const Q = 1 / Math.PI; rt.mSky.value.set(m.sky).multiplyScalar(m.amb * Q); rt.mGround.value.set(m.ground).multiplyScalar(m.amb * Q); rt.mSun.value.set(m.sun).multiplyScalar(m.sunP * Q); rt.mFog.value.set(m.fog);
@@ -2561,7 +2567,7 @@ function toAim() {
   if (!title && freshRack && pinsWalk === players[pi]) { pinsWalk = null; rackMove = 0.13; after(0.9, () => { stamp(any('WE SAW THAT ONE TWICE', 'NOT THIS AGAIN', 'THE PINS ARE ON TO YOU')); toast('PINS ON THE MOVE', 'Same throw twice? They step aside now. Time it', 'bad'); }); }
   if (!title && lastFrame !== cur * 2 + pi) {                         // new frame: new weather, new signs, new tune
     lastFrame = cur * 2 + pi; const l = xmas ? XMOODS : MOODS; if (cur || Math.random() < 0.7) moodI = draw(xmas ? 'xmood' : 'mood', l.map((_, i) => i)); signs.length = 0; for (let i = 0; i < 4; i++) signs.push(draw(xmas ? 'xsign' : 'sign', xmas ? XSIGNS : SIGNS)); signDraw.forEach((f, i) => booted && !title ? after(0.15 + i * 0.12, f) : f());
-    compose(); applyMood(); if (!rtOn || cur) bakeStep = title || !booted ? -1 : 0; if (bakeStep < 0 && (!rtOn || cur)) bakeLight(1);
+    compose(); applyMood(title); if (!rtOn || cur) bakeStep = title || !booted ? -1 : 0; if (bakeStep < 0 && (!rtOn || cur)) bakeLight(1);
   }
   trailPts = []; drawTrail(); $('panel').classList.remove('off'); drawPanel(); $('spd').textContent = '0 km/h';
   showArrow();
@@ -2637,6 +2643,7 @@ function boardRow(fr, on) {
 }
 const fit = (e, w, vw, max) => { e.style.fontSize = Math.max(15, Math.min(max, innerWidth * vw / 100, innerWidth * 0.86 / (w.length * 0.47 + 1.2))) + 'px'; };
 function stamp(w) { const e = $('stamp'); e.textContent = w; fit(e, w, 7, 84); e.className = 'hud'; void e.offsetWidth; e.className = 'hud go'; }
+$('sp').addEventListener('animationend', e => { if (e.animationName === 'hold' && e.target === $('sp')) e.target.className = ''; });      // the big word is gone: its letters stop moving too
 function splash(word, bg, big, sad) {
   const s = $('sp'), w = s.querySelector('.word');
  w.style.fontSize = Math.min(big ? 270 : 170, innerWidth * (big ? 0.19 : 0.14), innerWidth * 0.84 / (word.length * 0.5 + 0.6)) + 'px'; w.innerHTML = [...word].map((c, i) => `<span style="--c:${css(COLS[i % 5])};--r:${rnd(-9, 9).toFixed(1)}deg;--y:${rnd(-0.07, 0.07).toFixed(3)}em;animation-delay:${i * 0.05}s,${0.4 + i * 0.05}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
