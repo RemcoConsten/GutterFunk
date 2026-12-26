@@ -124,6 +124,7 @@ Press **Download** (or *View raw*) if GitHub does not play them.
 - **An online leaderboard** for Turf War: all time, this week and today. Playing never needs an account. You only pick a nickname if you want to save your score on it, or press RANDOM NAME. Every name has its own row with its best game, up to 5 names per device, so you can pass your phone around
 - **A bag.** Everything you own is in it: balls, insides, trails, outfits for the pins and the cards you packed. Press BAG, tap something, and you use it, also halfway a match. The shop is next to it. With 2 players, each of you has a bag
 - **An arrow that says nothing.** It shows your throw on a fresh lane. What the worn oil does is up to you to read. Too hard? Turn on HINT under DISPLAY, and the arrow counts it
+- **Ray tracing, also on phones.** Real reflections in the floor, if your device can handle them. Off until you turn on RAYS. A speed test tells you what your device can take
 - **65 side quests** and 12 power-ups
 - **Things in the way.** You will find out
 - **Christmas mode.** For every lane, with its own music. Also works in July
@@ -139,11 +140,41 @@ Chaos and the lane are in the window you get before a match. The rest is behind 
 |---|---|
 | **Chaos** | Off gives you plain bowling |
 | **Quality** | Auto, high, medium or low. Pick a lower one if your phone gets warm |
-| **Rays** | Ray traced reflections, for computers with a good graphics card |
+| **Rays** | Ray traced reflections, for computers and strong phones. Off by default. More below |
+| **FPS** | Shows in the corner how many pictures per second you get. 60 is smooth, under 30 is not |
+| **Hint** | On: the arrow also counts the worn oil |
+| **Speed test** | Finds the *Quality* and *Rays* that suit your device. More below |
 | **Lane** | Your rival picks, you pick, or it is a surprise |
 | **Start over** | In the main menu. Wipes your progress. It asks first |
 
 Progress is saved in your own browser.
+
+### Rays
+
+| Setting | What you get |
+|---|---|
+| **Off** | The normal picture. This is how the game starts |
+| **Low** | Real reflections in the floor only. Made for phones |
+| **Medium** | A sharper floor, real shadows, and a shine on the ball and pins |
+| **High** | Everything. For computers with a good graphics card |
+
+The game remembers your choice. If Rays did not start well, the game turns them off the next time you open it.
+
+We tried this on one phone, a Samsung Galaxy S25. Low ran at about 60 pictures per second there. Medium and High were too heavy on some lanes. Your phone may think differently, and that is what the speed test is for.
+
+### The speed test
+
+Open **Display** and press **Speed test**. The game plays the same throw with different settings and measures how smoothly that goes. Leave the game open and do not touch it.
+
+| Test | Takes about | What it does |
+|---|---|---|
+| **Short** | A minute and a half | The heaviest lane |
+| **One lane** | A minute and a half | You pick the lane |
+| **Full** | Six and a half minutes | Every lane and every setting |
+
+At the end you get advice: first the highest *Quality* that stays smooth, then the most *Rays* that still fit. Press **Use these settings**, or **Keep mine**. You can stop at any time. Nothing in the test counts, your match comes back afterwards, and nothing is sent anywhere.
+
+Your device may get warm. That is normal. Give it a little break before you run the test again. If it also gets really warm while you play, choose a lower *Rays* or *Quality*.
 
 ### What the leaderboard sends
 
@@ -173,7 +204,7 @@ For example: `play.html?xmas=0&lane=MOON`
 
 [Open an issue](https://github.com/RemcoConsten/GutterFunk/issues/new/choose) and say what you were bowling on. Want to change something yourself? Read [CONTRIBUTING](CONTRIBUTING.md). What changed when is in the [CHANGELOG](CHANGELOG.md).
 
-**Black screen or a message about 3D?** Turn on hardware acceleration in your browser, or try another one. **Slow?** Set *Picture* to low and leave *Rays* off.
+**Black screen or a message about 3D?** Turn on hardware acceleration in your browser, or try another one. **Slow?** Run the [speed test](#the-speed-test), or set *Quality* to low and leave *Rays* off.
 
 ## License
 
